@@ -2,117 +2,84 @@ package generator;
 
 import cloudinfragen.Infrastructure;
 import java.io.File;
+import java.io.FileWriter;
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.util.*;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 /**
- * Demo pour charger un JSON depuis un fichier et générer du Terraform.
- * 
- * Usage: java JsonFileDemo <input.json> [output.tf]
+ * Demo that takes JSON file input and generates Terraform
+ * Usage: java JsonFileDemo <input.json> <output.tf>
  */
 public class JsonFileDemo {
     
-    @SuppressWarnings("unchecked")
     public static void main(String[] args) {
-        if (args.length < 1) {
-            System.out.println("Usage: java JsonFileDemo <input.json> [output.tf]");
-            System.out.println("\nExemple:");
-            System.out.println("  java JsonFileDemo docs/examples/example1.json output.tf");
+        if (args.length < 2) {
+            System.err.println("Usage: java JsonFileDemo <input.json> <output.tf>");
             System.exit(1);
         }
         
+        String inputJsonPath = args[0];
+        String outputTfPath = args[1];
+        
         try {
-            String inputFile = args[0];
-            String outputFile = args.length > 1 ? args[1] : "output.tf";
-            
             System.out.println("=".repeat(80));
             System.out.println("CloudInfraGen - JSON File Demo");
             System.out.println("=".repeat(80));
-            System.out.println("Fichier d'entrée : " + inputFile);
-            System.out.println("Fichier de sortie : " + outputFile);
-            System.out.println();
             
-            // Charger le JSON (format simple : Map)
-            // Note: Pour un vrai parser JSON, ajoutez Jackson au pom.xml
-            Map<String, Object> nlpOutput = loadSimpleJson(inputFile);
+            // Read JSON file
+            System.out.println("\n[Step 1] Reading JSON file: " + inputJsonPath);
+            ObjectMapper mapper = new ObjectMapper();
+            @SuppressWarnings("unchecked")
+            Map<String, Object> nlpOutput = mapper.readValue(new File(inputJsonPath), Map.class);
+            System.out.println("✓ JSON file loaded successfully");
             
-            // Étape 1: Générer le modèle EMF
-            System.out.println("[Étape 1] Génération du modèle EMF...");
+            // Generate EMF Model
+            System.out.println("\n[Step 2] Generating EMF Model from JSON...");
             ModelGenerator modelGen = new ModelGenerator();
             Infrastructure infra = modelGen.createModel(nlpOutput);
             
-            System.out.println("✓ Modèle créé:");
+            System.out.println("✓ Model created:");
             System.out.println("  Provider: " + infra.getProvider());
-            System.out.println("  Ressources: " + infra.getResources().size());
-            System.out.println("  Note: Validation effectuée avant création (fail-fast)");
+            System.out.println("  Resources: " + infra.getResources().size());
+            System.out.println("  Note: Model validation was performed during creation (fail-fast)");
             
-            // Étape 2: Générer Terraform
-            System.out.println("\n[Étape 2] Génération du code Terraform...");
+            // Generate Terraform
+            System.out.println("\n[Step 3] Generating Terraform Code...");
             TerraformGenerator tfGen = new TerraformGenerator();
-            String terraform = tfGen.generate(infra);
+            String terraformCode = tfGen.generate(infra);
             
-            // Étape 3: Sauvegarder
-            System.out.println("\n[Étape 3] Sauvegarde du code Terraform...");
-            Files.write(Paths.get(outputFile), terraform.getBytes());
-            System.out.println("✓ Code Terraform sauvegardé dans : " + outputFile);
+            // Write Terraform to file
+            System.out.println("\n[Step 4] Writing Terraform to: " + outputTfPath);
+            try (FileWriter writer = new FileWriter(outputTfPath)) {
+                writer.write(terraformCode);
+            }
+            System.out.println("✓ Terraform file created successfully");
             
-            // Afficher un aperçu
+            // Save model to XMI (optional)
+            String modelPath = outputTfPath.replace(".tf", ".xmi");
+            try {
+                modelGen.saveModel(infra, modelPath);
+                System.out.println("✓ Model saved to: " + modelPath);
+            } catch (Exception e) {
+                System.out.println("⚠ Warning: Could not save model: " + e.getMessage());
+            }
+            
             System.out.println("\n" + "=".repeat(80));
-            System.out.println("Aperçu du code Terraform généré:");
-            System.out.println("=".repeat(80));
-            String[] lines = terraform.split("\n");
-            int previewLines = Math.min(30, lines.length);
-            for (int i = 0; i < previewLines; i++) {
-                System.out.println(lines[i]);
-            }
-            if (lines.length > previewLines) {
-                System.out.println("... (" + (lines.length - previewLines) + " lignes supplémentaires)");
-            }
+            System.out.println("✓ Generation completed successfully!");
+            System.out.println("  Provider: " + infra.getProvider());
+            System.out.println("  Resources: " + infra.getResources().size());
+            System.out.println("  Output: " + outputTfPath);
             System.out.println("=".repeat(80));
             
-            System.out.println("\n✓ Génération terminée avec succès!");
-            System.out.println("  Vous pouvez maintenant valider le code avec: terraform validate");
-            
+        } catch (IOException e) {
+            System.err.println("\n❌ Error reading/writing files: " + e.getMessage());
+            e.printStackTrace();
+            System.exit(1);
         } catch (Exception e) {
-            System.err.println("❌ Erreur: " + e.getMessage());
+            System.err.println("\n❌ Error during generation: " + e.getMessage());
             e.printStackTrace();
             System.exit(1);
         }
     }
-    
-    /**
-     * Charge un JSON simple depuis un fichier.
-     * Format attendu: JSON valide avec structure Map<String, Object>
-     * 
-     * Note: Cette implémentation est basique. Pour un vrai parser JSON,
-     * ajoutez Jackson au pom.xml et utilisez ObjectMapper.
-     */
-    @SuppressWarnings("unchecked")
-    private static Map<String, Object> loadSimpleJson(String filePath) throws IOException {
-        // Pour l'instant, on utilise une approche simple
-        // En production, utilisez Jackson ou Gson
-        
-        // Lire le fichier
-        String content = new String(Files.readAllBytes(Paths.get(filePath)));
-        
-        // Parser JSON basique (pour démo)
-        // En production, utilisez une vraie bibliothèque JSON
-        System.out.println("⚠️  Note: Utilisez une bibliothèque JSON (Jackson) pour un vrai parsing.");
-        System.out.println("   Pour l'instant, créez le Map manuellement dans le code.");
-        
-        // Retourner un exemple (à remplacer par un vrai parser)
-        throw new UnsupportedOperationException(
-            "Pour utiliser ce script, ajoutez Jackson au pom.xml:\n" +
-            "<dependency>\n" +
-            "    <groupId>com.fasterxml.jackson.core</groupId>\n" +
-            "    <artifactId>jackson-databind</artifactId>\n" +
-            "    <version>2.15.2</version>\n" +
-            "</dependency>\n\n" +
-            "Puis utilisez: ObjectMapper mapper = new ObjectMapper();\n" +
-            "Map<String, Object> result = mapper.readValue(new File(filePath), Map.class);"
-        );
-    }
 }
-
