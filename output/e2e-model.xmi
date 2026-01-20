@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="ASCII"?>
+<cloudinfragen:Infrastructure xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:cloudinfragen="http://www.cloudinfragen.com/metamodel" provider="AWS">
+  <resources xsi:type="cloudinfragen:SecurityGroup" id="c30f607e-ca42-43e1-9baf-50ce4dcb021f" name="sg-e2e" region="us-east-1" vpc="bc16eb92-c807-4157-b907-8ba01c6c60a2"/>
+  <resources xsi:type="cloudinfragen:VPC" id="bc16eb92-c807-4157-b907-8ba01c6c60a2" name="vpc-e2e" region="us-east-1" cidrBlock="10.0.0.0/16" securityGroups="c30f607e-ca42-43e1-9baf-50ce4dcb021f">
+    <subnets id="e08439c4-639e-42e2-8ad7-0c79b1eb01f2" name="subnet-e2e" region="us-east-1" cidr="10.0.2.0/24" typeSubnet="private" availabilityZone="us-east-1a"/>
+  </resources>
+  <resources xsi:type="cloudinfragen:DatabaseInstance" id="ce2c408a-0440-4e3c-b425-112fe025acc0" name="db-e2e" region="us-east-1" engine="postgres" version="14.5" storageSize="50" subnet="e08439c4-639e-42e2-8ad7-0c79b1eb01f2" securityGroups="c30f607e-ca42-43e1-9baf-50ce4dcb021f"/>
+</cloudinfragen:Infrastructure>

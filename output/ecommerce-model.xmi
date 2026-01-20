@@ -1,33 +1,39 @@
 <?xml version="1.0" encoding="ASCII"?>
 <cloudinfragen:Infrastructure xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:cloudinfragen="http://www.cloudinfragen.com/metamodel" provider="AWS">
-  <resources xsi:type="cloudinfragen:VPC" id="5d752be7-4559-4327-b141-e1769649f942" name="ecommerce-vpc" cidrBlock="10.0.0.0/16">
-    <tags>Environment=Production</tags>
-    <subnets id="c22e4f34-a466-445e-bfba-26a034d18128" name="public-subnet-1a" cidr="10.0.1.0/24" typeSubnet="public" availabilityZone="us-east-1a"/>
-    <subnets id="0c5a33b2-3d43-48bc-a158-1e69438ba37f" name="public-subnet-1b" cidr="10.0.2.0/24" typeSubnet="public" availabilityZone="us-east-1b"/>
-    <subnets id="37525a2f-3a48-4993-9a2a-9e8c122f6189" name="private-subnet-1a" cidr="10.0.11.0/24" typeSubnet="private" availabilityZone="us-east-1a"/>
-    <subnets id="9de7e25b-70d7-482e-a5e2-2defdb0108e5" name="private-subnet-1b" cidr="10.0.12.0/24" typeSubnet="private" availabilityZone="us-east-1b"/>
-  </resources>
-  <resources xsi:type="cloudinfragen:SecurityGroup" id="57102af2-f12c-4385-9697-5d3f59e03b43" name="web-sg">
+  <resources xsi:type="cloudinfragen:SecurityGroup" id="4d21eff7-3b49-4723-b968-ccd0991e84ec" name="web-sg" region="us-east-1" vpc="a09346ac-188d-49b9-97cb-cbaa274be9d4">
     <inboundRules>HTTP:80</inboundRules>
     <inboundRules>HTTPS:443</inboundRules>
-    <outboundRules>ALL:0</outboundRules>
+    <inboundRules>SSH:22</inboundRules>
+    <outboundRules>All:0-65535</outboundRules>
   </resources>
-  <resources xsi:type="cloudinfragen:SecurityGroup" id="687c794d-5591-4149-8aba-c5be8736219d" name="db-sg">
-    <inboundRules>MySQL:3306</inboundRules>
+  <resources xsi:type="cloudinfragen:VPC" id="a09346ac-188d-49b9-97cb-cbaa274be9d4" name="ecommerce-vpc" region="us-east-1" cidrBlock="10.0.0.0/16" securityGroups="4d21eff7-3b49-4723-b968-ccd0991e84ec 5ad5044a-da89-4b19-96e6-6a64640fbc96">
+    <tags>Environment=Production</tags>
+    <tags>Project=ECommerce</tags>
+    <subnets id="6dd8f9db-adbe-4212-a970-944339874ff5" name="public-subnet-1" region="us-east-1" cidr="10.0.1.0/24" typeSubnet="public" availabilityZone="us-east-1a">
+      <tags>Tier=Public</tags>
+    </subnets>
+    <subnets id="f8eb4ea2-393a-4928-9be9-9364013a4af8" name="private-subnet-1" region="us-east-1" cidr="10.0.10.0/24" typeSubnet="private" availabilityZone="us-east-1a">
+      <tags>Tier=Private</tags>
+      <tags>AZ=us-east-1a</tags>
+    </subnets>
+    <subnets id="da798096-0acc-4b8b-8a0d-e3aad4629356" name="private-subnet-2" region="us-east-1" cidr="10.0.11.0/24" typeSubnet="private" availabilityZone="us-east-1b">
+      <tags>Tier=Private</tags>
+      <tags>AZ=us-east-1b</tags>
+    </subnets>
   </resources>
-  <resources xsi:type="cloudinfragen:LoadBalancer" id="84f78135-7eae-48bc-b2eb-a408f192d181" name="web-alb" type="LoadBalancer"/>
-  <resources xsi:type="cloudinfragen:ComputeInstance" id="0907d85e-44dd-4a78-ba7d-6fa8c4850db1" name="web-server-template" os="amazon-linux-2" securityGroups="57102af2-f12c-4385-9697-5d3f59e03b43">
+  <resources xsi:type="cloudinfragen:ComputeInstance" id="b4a88d9e-256b-4900-a807-e6c1b2f85fdc" name="web-server-1" region="us-east-1" os="linux" keypair="prod-key" subnet="6dd8f9db-adbe-4212-a970-944339874ff5" securityGroups="4d21eff7-3b49-4723-b968-ccd0991e84ec">
     <tags>Role=WebServer</tags>
-  </resources>
-  <resources xsi:type="cloudinfragen:AutoScalingGroup" id="89c34e86-7438-4805-a82e-dac3b34fbfb8" name="web-asg" minSize="2" maxSize="6" desiredCapacity="3" template="0907d85e-44dd-4a78-ba7d-6fa8c4850db1"/>
-  <resources xsi:type="cloudinfragen:DatabaseInstance" id="f3d6fd6b-8be0-4d35-b3c5-1dbf32d06f7a" name="ecommerce-db" engine="mysql" version="8.0.35" storageSize="100" multiAZ="true" securityGroups="687c794d-5591-4149-8aba-c5be8736219d">
     <tags>Environment=Production</tags>
   </resources>
-  <resources xsi:type="cloudinfragen:NoSQLDatabase" id="cdd49919-1ee4-40f5-8e85-187fcb82214a" name="shopping-cart" engine="dynamodb" throughputCapacity="10" replicaCount="1"/>
-  <resources xsi:type="cloudinfragen:StorageBucket" id="955be3b8-c3ad-401f-95e5-ecf739a3d819" name="product-images" versioning="true"/>
-  <resources xsi:type="cloudinfragen:Function" id="78cdcaf3-17f5-447c-83d7-1f7ed3c86411" name="order-processor" runtime="python3.11" trigger="api-gateway"/>
-  <resources xsi:type="cloudinfragen:MonitoringService" id="8b5dc468-75af-4fb9-84ab-2a16006b14a9" name="cloudwatch">
-    <metrics>CPUUtilization</metrics>
-    <metrics>RequestCount</metrics>
+  <resources xsi:type="cloudinfragen:DatabaseInstance" id="ed5acd3a-4d61-45f6-8117-696ebf9aa686" name="ecommerce-db" region="us-east-1" engine="mysql" version="8.0.35" storageSize="100" multiAZ="true" subnet="f8eb4ea2-393a-4928-9be9-9364013a4af8" securityGroups="5ad5044a-da89-4b19-96e6-6a64640fbc96">
+    <tags>Role=Database</tags>
+    <tags>Environment=Production</tags>
+  </resources>
+  <resources xsi:type="cloudinfragen:StorageBucket" id="803703d7-8278-4382-a7bf-13ca057dd003" name="ecommerce-assets-bucket" region="us-east-1" versioning="true" encrypted="true">
+    <tags>Purpose=StaticAssets</tags>
+  </resources>
+  <resources xsi:type="cloudinfragen:SecurityGroup" id="5ad5044a-da89-4b19-96e6-6a64640fbc96" name="db-sg" region="us-east-1" vpc="a09346ac-188d-49b9-97cb-cbaa274be9d4">
+    <inboundRules>MySQL:3306</inboundRules>
+    <outboundRules>All:0-65535</outboundRules>
   </resources>
 </cloudinfragen:Infrastructure>

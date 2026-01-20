@@ -1,0 +1,19 @@
+{
+  "provider" : "AWS",
+  "resources" : [ {
+    "cidrBlock" : "10.0.0.0/16",
+    "name" : "test-vpc",
+    "type" : "VPC"
+  }, {
+    "name" : "test-subnet",
+    "vpc" : "test-vpc",
+    "cidr" : "10.0.1.0/24",
+    "type" : "Subnet",
+    "typeSubnet" : "public"
+  }, {
+    "name" : "test-sg",
+    "vpc" : "test-vpc",
+    "type" : "SecurityGroup",
+    "inboundRules" : [ "HTTP:80", "HTTPS:443" ]
+  } ]
+}

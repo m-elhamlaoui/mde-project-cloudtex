@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="ASCII"?>
+<cloudinfragen:Infrastructure xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:cloudinfragen="http://www.cloudinfragen.com/metamodel" provider="AWS">
+  <resources xsi:type="cloudinfragen:VPC" id="506b9190-4c49-43e3-ac52-ca08a1a5e852" name="main-vpc" cidrBlock="10.0.0.0/16">
+    <subnets id="416f861a-c963-429c-9571-73a0dfba2313" name="public-subnet" cidr="10.0.1.0/24" typeSubnet="public" availabilityZone="us-east-1a"/>
+  </resources>
+  <resources xsi:type="cloudinfragen:SecurityGroup" id="bdaa84c4-6a0d-4530-9f0d-b8627fc028ea" name="web-sg">
+    <inboundRules>HTTP:80</inboundRules>
+    <inboundRules>HTTPS:443</inboundRules>
+  </resources>
+  <resources xsi:type="cloudinfragen:ComputeInstance" id="476a1b24-aa27-49d3-8f78-3c779edfe8be" name="web-server" os="linux" securityGroups="bdaa84c4-6a0d-4530-9f0d-b8627fc028ea"/>
+  <resources xsi:type="cloudinfragen:StorageBucket" id="89fe5a5e-a700-4728-a75b-089fd7199cf4" name="assets-bucket" versioning="true"/>
+  <resources xsi:type="cloudinfragen:DatabaseInstance" id="c24f44c8-2e82-4480-91e0-065ebcd28fbf" name="app-database" engine="mysql" version="8.0" storageSize="20" securityGroups="bdaa84c4-6a0d-4530-9f0d-b8627fc028ea"/>
+</cloudinfragen:Infrastructure>
