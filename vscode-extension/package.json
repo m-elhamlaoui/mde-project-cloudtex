@@ -2,7 +2,8 @@
   "name": "cloudinfragen",
   "displayName": "CloudInfraGen",
   "description": "Generate cloud infrastructure models and Terraform code from natural language",
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "publisher": "undefined_publisher",
   "engines": {
     "vscode": "^1.74.0"
   },
@@ -11,7 +12,7 @@
   ],
   "activationEvents": [
     "onCommand:cloudinfragen.generate",
-    "onCommand:cloudinfragen.generateFromFile",
+    "onCommand:cloudinfragen.generateFromNLP",
     "onLanguage:nlp"
   ],
   "main": "./out/extension.js",
@@ -48,35 +49,15 @@
         "title": "Generate Infrastructure from JSON"
       },
       {
-        "command": "cloudinfragen.generateFromFile",
-        "title": "Generate Infrastructure from File"
-      },
-      {
-        "command": "cloudinfragen.validateSetup",
-        "title": "Validate Java/Maven Setup"
-      },
-      {
-        "command": "cloudinfragen.showOutput",
-        "title": "Show Output Channel"
-      },
-      {
         "command": "cloudinfragen.generateFromNLP",
         "title": "Generate Terraform",
         "icon": "$(play)"
       },
       {
-        "command": "cloudinfragen.openSplitView",
-        "title": "Open Split View"
+        "command": "cloudinfragen.showOutput",
+        "title": "Show Output Channel"
       }
     ],
-    "views": {
-      "cloudinfragen": [
-        {
-          "id": "cloudinfragen.preview",
-          "name": "Infrastructure Preview"
-        }
-      ]
-    },
     "configuration": {
       "title": "CloudInfraGen",
       "properties": {
@@ -94,6 +75,21 @@
           "type": "string",
           "default": "${workspaceFolder}/..",
           "description": "Path to CloudInfraGen Java project (relative to extension folder)"
+        },
+        "cloudinfragen.enableDebugLogging": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable debug logs in the Developer Tools console"
+        },
+        "cloudinfragen.llmUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:8000",
+          "description": "URL of the LLM service for generating infrastructure JSON from NLP"
+        },
+        "cloudinfragen.llmTimeoutMs": {
+          "type": "number",
+          "default": 15000,
+          "description": "Timeout in milliseconds for LLM service requests"
         }
       }
     }
@@ -105,17 +101,20 @@
     "pretest": "npm run compile && npm run lint",
     "lint": "eslint src --ext ts",
     "test": "node ./out/test/runTest.js",
+    "test:unit": "node ./out/test/suite/index.js",
     "package": "vsce package"
   },
   "devDependencies": {
+    "@types/glob": "^8.1.0",
+    "@types/mocha": "^10.0.10",
     "@types/node": "^18.0.0",
     "@types/vscode": "^1.74.0",
     "@typescript-eslint/eslint-plugin": "^5.45.0",
     "@typescript-eslint/parser": "^5.45.0",
+    "@vscode/test-electron": "^2.3.0",
+    "@vscode/vsce": "^2.22.0",
     "eslint": "^8.28.0",
-    "typescript": "^4.9.4",
-    "@vscode/vsce": "^2.22.0"
-  },
-  "dependencies": {}
+    "mocha": "^11.7.5",
+    "typescript": "^4.9.5"
+  }
 }
-

@@ -1,0 +1,94 @@
+{
+  "provider": "AWS",
+  "resources": [
+    {
+      "type": "VPC",
+      "name": "ProdVPC",
+      "region": "us-east-1",
+      "cidrBlock": "10.0.0.0/16",
+      "enableDnsSupport": true,
+      "enableDnsHostnames": true
+    },
+    {
+      "type": "Subnet",
+      "name": "publicSubnet1",
+      "cidr": "10.0.1.0/24",
+      "typeSubnet": "public",
+      "availabilityZone": "us-east-1a",
+      "vpc": "ProdVPC"
+    },
+    {
+      "type": "Subnet",
+      "name": "privateSubnet1",
+      "cidr": "10.0.2.0/24",
+      "typeSubnet": "private",
+      "availabilityZone": "us-east-1b",
+      "vpc": "ProdVPC"
+    },
+    {
+      "type": "SecurityGroup",
+      "name": "webSG",
+      "vpc": "ProdVPC",
+      "inboundRules": ["HTTP:80", "HTTPS:443"],
+      "outboundRules": ["ALL"]
+    },
+    {
+      "type": "SecurityGroup",
+      "name": "dbSG",
+      "vpc": "ProdVPC",
+      "inboundRules": ["MySQL:3306"],
+      "outboundRules": ["ALL"]
+    },
+    {
+      "type": "ComputeInstance",
+      "name": "webServer1",
+      "os": "linux",
+      "keypair": "prod-key",
+      "subnet": "publicSubnet1",
+      "securityGroups": ["webSG"]
+    },
+    {
+      "type": "ComputeInstance",
+      "name": "dbServer1",
+      "os": "linux",
+      "keypair": "prod-key",
+      "subnet": "privateSubnet1",
+      "securityGroups": ["dbSG"]
+    },
+    {
+      "type": "AutoScalingGroup",
+      "name": "webASG",
+      "minSize": 2,
+      "maxSize": 5,
+      "desiredCapacity": 3,
+      "template": "webServer1",
+      "subnets": ["publicSubnet1"],
+      "securityGroups": ["webSG"]
+    },
+    {
+      "type": "LoadBalancer",
+      "name": "lb",
+      "lbType": "application",
+      "vpc": "ProdVPC",
+      "subnets": ["publicSubnet1"],
+      "securityGroups": ["webSG"]
+    },
+    {
+      "type": "StorageBucket",
+      "name": "logsBucket",
+      "versioning": true,
+      "publicAccess": false,
+      "encrypted": true
+    },
+    {
+      "type": "DatabaseInstance",
+      "name": "prodDB",
+      "engine": "mysql",
+      "version": "8.0",
+      "storageSize": 50,
+      "multiAZ": true,
+      "subnet": "privateSubnet1",
+      "securityGroups": ["dbSG"]
+    }
+  ]
+}

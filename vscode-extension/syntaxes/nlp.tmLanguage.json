@@ -3,6 +3,9 @@
   "name": "CloudInfraGen NLP",
   "patterns": [
     {
+      "include": "#comments"
+    },
+    {
       "include": "#keywords"
     },
     {
@@ -21,7 +24,13 @@
       "include": "#numbers"
     },
     {
-      "include": "#comments"
+      "include": "#operators"
+    },
+    {
+      "include": "#ports"
+    },
+    {
+      "include": "#ipaddress"
     }
   ],
   "repository": {
@@ -29,7 +38,12 @@
       "patterns": [
         {
           "name": "keyword.control.nlp",
-          "match": "\\b(create|add|deploy|configure|setup|with|in|on|for|to|from|using|via|connect|link|attach|enable|disable|allow|deny)\\b",
+          "match": "\\b(create|add|deploy|configure|setup|with|in|on|for|to|from|using|via|connect|link|attach|enable|disable|allow|deny|zone|region|tier|group|cluster|namespace)\\b",
+          "caseSensitive": false
+        },
+        {
+          "name": "keyword.other.nlp",
+          "match": "\\b(Provider|Region|CIDR|IP|Port|Name|Description|Tags|Min|Max|Desired|Engine|Version|Storage|Encrypted|MultiAZ|PublicAccess|Runtime|Trigger)\\b",
           "caseSensitive": false
         }
       ]
@@ -127,6 +141,30 @@
           "name": "comment.block.nlp",
           "begin": "/\\*",
           "end": "\\*/"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.nlp",
+          "match": ":|,|\\||\\(|\\)|\\{|\\}|\\[|\\]"
+        }
+      ]
+    },
+    "ports": {
+      "patterns": [
+        {
+          "name": "constant.numeric.port.nlp",
+          "match": "(?::|port\\s+)\\d{1,5}\\b"
+        }
+      ]
+    },
+    "ipaddress": {
+      "patterns": [
+        {
+          "name": "constant.numeric.ip.nlp",
+          "match": "\\b(?:\\d{1,3}\\.){3}\\d{1,3}(?:/\\d{1,2})?\\b"
         }
       ]
     }
