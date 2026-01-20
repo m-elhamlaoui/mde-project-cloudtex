@@ -1,0 +1,48 @@
+Create AWS infrastructure in us-east-1:
+
+1. VPC:
+   - name: ProdVPC
+   - CIDR: 10.0.0.0/16
+
+2. Subnets:
+   - name: publicSubnet1
+     CIDR: 10.0.1.0/24
+     type: public
+     availability zone: us-east-1a
+     attached to: ProdVPC
+   - name: privateSubnet1
+     CIDR: 10.0.2.0/24
+     type: private
+     availability zone: us-east-1b
+     attached to: ProdVPC
+
+3. Security Groups:
+   - name: webSG
+     attached to: ProdVPC
+     inbound rules: HTTP:80, HTTPS:443
+     outbound rules: ALL
+   - name: dbSG
+     attached to: ProdVPC
+     inbound rules: MySQL:3306
+     outbound rules: ALL
+
+4. Compute Instances:
+   - name: webServer1
+     subnet: publicSubnet1
+     security groups: webSG
+     keypair: prod-key
+
+5. Database Instances:
+   - name: prodDB
+     engine: mysql
+     storage size: 50 GB
+     multi-AZ: true
+     subnet: privateSubnet1
+     security groups: dbSG
+
+6. Load Balancer:
+   - name: lb
+     type: application
+     vpc: ProdVPC
+     subnets: publicSubnet1
+     security groups: webSG
