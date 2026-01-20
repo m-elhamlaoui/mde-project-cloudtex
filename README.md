@@ -52,7 +52,7 @@ CloudInfraGen fonctionne sur **3 couches complémentaires** :
 - **Validation fail-fast** : Contraintes métier respectées
 
 #### 2. **Extension VS Code (Interface utilisateur)** - `vscode-extension/`
-- **Éditeur intelligent** : Syntax highlighting, autocomplétion, snippets
+- **Éditeur intelligent** : Syntax highlighting, autocomplétion, validation en temps réel
 - **CodeLens interactif** : Boutons "Générer Terraform" directement dans l'éditeur
 - **Split view** : Visualisation côte-à-côte NLP ↔ Terraform
 - **Intégration IA** : Parser NLP avancé
@@ -145,7 +145,7 @@ npm install && npm run compile
 
 Créez un fichier `infrastructure.nlp` :
 ```nlp
-Créer une infrastructure AWS production-ready :
+Créer une infrastructure e-commerce complète :
 
 VPC principal avec CIDR 10.0.0.0/16 et DNS activé
 Subnet public dans us-east-1a pour les load balancers
