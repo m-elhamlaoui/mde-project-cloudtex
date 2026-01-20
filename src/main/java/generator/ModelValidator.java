@@ -22,7 +22,6 @@ public class ModelValidator {
             validateResource(res);
         }
     }
-
     private void validateResource(CloudResource res) {
         // Validate required attributes for all resources
         if (res.getId() == null || res.getId().isEmpty()) {
