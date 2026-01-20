@@ -371,3 +371,6 @@ local.*
 NOTES.md
 TODO.md
 scratch.md
+# VS Code extension test downloads
+vscode-extension/.vscode-test/
+vscode-extension/.vscode-test/**
