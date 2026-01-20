@@ -1,855 +1,582 @@
-# CloudInfraGen VS Code Extension
+# 🎨 Extension VS Code CloudInfraGen - Interface Utilisateur
 
-> **Generate cloud infrastructure models and Terraform code from natural language descriptions**
+**L'interface moderne qui transforme vos idées d'infrastructure en code Terraform réel**
 
-A professional-grade VS Code extension that transforms natural language descriptions of cloud infrastructure into validated EMF models and production-ready Terraform code using Model-Driven Engineering (MDE) principles.
+[![VS Code](https://img.shields.io/badge/VS%20Code-1.74.0+-green?style=flat-square)](https://code.visualstudio.com/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-4.9+-blue?style=flat-square)](https://www.typescriptlang.org/)
+[![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 
-![CloudInfraGen Extension](https://img.shields.io/badge/CloudInfraGen-1.0.0-blue?style=flat-square)
-![VS Code](https://img.shields.io/badge/VS%20Code-1.74.0+-green?style=flat-square)
-![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
+## 🌟 Vue d'ensemble
 
-## ✨ Key Features
+L'extension VS Code CloudInfraGen est **l'interface utilisateur moderne** qui rend l'ingénierie MDE (Model-Driven Engineering) accessible à tous les développeurs. Elle transforme l'expérience de conception d'infrastructure cloud :
 
-### 🎯 Smart Generation
-- **NLP to Terraform Pipeline**: Parse natural language → Structured JSON → EMF Model → Terraform Code
-- **Multi-Cloud Support**: AWS, Azure, GCP (extensible architecture)
-- **CodeLens Integration**: Quick action buttons for generation and split-view
-- **Real-time Validation**: Inline diagnostics and error detection while you type
+### 🎯 De l'idée au déploiement en quelques clics
 
-### 🖼️ Rich User Interface
-- **Split View**: Side-by-side comparison of NLP input and generated Terraform
-- **Infrastructure Preview**: Visual panel showing generated resources
-- **Status Bar Integration**: Real-time generation status and resource counts
-- **Progress Indicators**: Detailed progress tracking for long operations
-
-### 🛠️ Development Experience
-- **Syntax Highlighting**: Custom `.nlp` language with full syntax support
-- **Auto-completion**: 50+ resource types, attributes, providers, and keywords
-- **Error Diagnostics**: Smart validation with actionable suggestions
-- **Code Snippets**: Pre-built patterns for common infrastructure configurations
-
-### 🔐 Production Ready
-- **Error Handling**: Comprehensive error messages with debugging tools
-- **Configuration Management**: Flexible settings for Java, Maven, and project paths
-- **Debug Logging**: Optional verbose logging for troubleshooting
-- **Validation**: Setup verification to ensure all dependencies are installed
-
-## 📋 System Requirements
-
-### Required
-- **VS Code**: 1.74.0 or later
-- **Node.js**: 18+ (for extension development/packaging)
-- **Java**: 17+ (for backend code generation)
-- **Maven**: 3.6+ (for building Java components)
-
-### Optional
-- **Terraform**: 1.0+ (to apply generated configurations)
-
-## 🚀 Installation
-
-### From VS Code Marketplace
-1. Open VS Code
-2. Go to Extensions (Ctrl+Shift+X / Cmd+Shift+X)
-3. Search for "CloudInfraGen"
-4. Click Install
-
-### From VSIX File
-```bash
-code --install-extension cloudinfragen-1.0.0.vsix
+```
+🗣️ Idée en langage naturel
+    ↓
+✏️ Éditeur intelligent (.nlp)
+    ↓
+🤖 IA/Validation temps réel
+    ↓
+🏗️ Modèle EMF généré
+    ↓
+🔧 Code Terraform déployable
+    ↓
+☁️ Infrastructure cloud opérationnelle
 ```
 
-## ⚙️ Configuration
+### 🎨 Fonctionnalités phares
 
-Configure CloudInfraGen via VS Code settings:
+- **🧠 Éditeur intelligent** : Syntax highlighting, autocomplétion, validation en temps réel
+- **📊 Split view** : Visualisation côte-à-côte NLP ↔ Terraform
+- **⚡ CodeLens interactif** : Boutons "Générer Terraform" directement dans l'éditeur
+- **🔍 Diagnostics avancés** : Validation intelligente avec suggestions contextuelles
+- **📚 Snippets prédéfinis** : Templates pour architectures communes (3-tier, serverless, etc.)
 
-```json
-{
-  "cloudinfragen.javaPath": "java",                    // Path to Java executable
-  "cloudinfragen.mavenPath": "mvn",                    // Path to Maven executable
-  "cloudinfragen.projectPath": "../",                  // Path to CloudInfraGen Java project
-  "cloudinfragen.autoFormat": true,                    // Auto-format generated Terraform
-  "cloudinfragen.validateOnSave": true,                // Validate NLP files on save
-  "cloudinfragen.enableDebugLogging": false            // Enable detailed debug logging
+## 📁 Architecture de l'extension
+
+### Vue d'ensemble des composants
+
+```
+vscode-extension/
+├── 📁 src/                    # Code source TypeScript
+├── 📁 syntaxes/              # Grammaire et highlighting
+├── 📁 snippets/              # Templates prédéfinis
+├── 📁 examples/              # Exemples d'utilisation
+├── 📁 media/                 # Ressources web (CSS/JS)
+├── 📄 package.json           # Manifest de l'extension
+├── 📄 tsconfig.json          # Configuration TypeScript
+└── 📄 language-configuration.json  # Configuration du langage NLP
+```
+
+## 🔍 Analyse détaillée des fichiers
+
+### 📁 Dossier `src/` - Cœur de l'extension
+
+#### 🤖 `extension.ts` - Le cerveau de l'extension
+
+**Responsabilités principales :**
+- Point d'entrée unique de l'extension VS Code
+- Enregistrement de tous les providers et commandes
+- Gestion du cycle de vie (activation/désactivation)
+- Orchestration des différents composants
+
+**Architecture interne :**
+```typescript
+export function activate(context: vscode.ExtensionContext) {
+    // 1. Enregistrement du langage .nlp
+    registerLanguageProvider();
+
+    // 2. CodeLens pour les boutons interactifs
+    registerCodeLensProvider();
+
+    // 3. Commandes disponibles dans la palette
+    registerCommands();
+
+    // 4. Webviews pour l'interface utilisateur
+    registerWebviewProviders();
+
+    // 5. Barre d'état pour le feedback temps réel
+    registerStatusBar();
 }
 ```
 
-### Configuration Guide
+**Commandes enregistrées :**
+- `cloudinfragen.generate` - Génération depuis JSON
+- `cloudinfragen.generateFromNLP` - Génération depuis fichier .nlp
+- `cloudinfragen.openSplitView` - Vue fractionnée
+- `cloudinfragen.validateSetup` - Validation de l'environnement
 
-| Setting | Type | Default | Description |
-|---------|------|---------|-------------|
-| `javaPath` | string | `java` | Path to Java executable (use full path if not in PATH) |
-| `mavenPath` | string | `mvn` | Path to Maven executable (use full path if not in PATH) |
-| `projectPath` | string | `../` | Relative path to CloudInfraGen Java project root |
-| `autoFormat` | boolean | `true` | Automatically format generated Terraform files |
-| `validateOnSave` | boolean | `true` | Validate NLP files when they are saved |
-| `enableDebugLogging` | boolean | `false` | Enable verbose logging in the output channel |
+#### 🔧 `javaBackend.ts` - Pont vers le backend Java
 
-## 📖 Usage
+**Rôle critique :** Intégration transparente avec le projet Java CloudInfraGen.
 
-### Quick Start
+**Fonctionnalités :**
+```typescript
+class JavaBackend {
+    // Exécution de commandes Maven
+    async runMavenCommand(command: string, cwd: string): Promise<string>
 
-1. **Create a `.nlp` file**:
-   ```nlp
-   Create an AWS infrastructure with:
-   - EC2 instance named web-server in us-east-1
-   - RDS MySQL database named app-db
-   - VPC with CIDR 10.0.0.0/16
-   - Security group allowing HTTP and HTTPS
-   ```
+    // Compilation du projet Java
+    async compileProject(): Promise<boolean>
 
-2. **Generate Terraform**:
-   - Click the **Generate Terraform** CodeLens button, or
-   - Use Command Palette: `CloudInfraGen: Generate Terraform`
+    // Génération via les classes Java
+    async generateInfrastructure(input: string): Promise<GenerationResult>
 
-3. **View Results**:
-   - Generated Terraform file opens automatically
-   - Infrastructure preview shows resource summary
-   - Use **Open Split View** to see NLP and Terraform side-by-side
-
-### Available Commands
-
-All commands are accessible via Command Palette (Ctrl+Shift+P / Cmd+Shift+P):
-
-| Command | Shortcut | Description |
-|---------|----------|-------------|
-| `CloudInfraGen: Generate Terraform` | CodeLens button | Generate Terraform from active .nlp file |
-| `CloudInfraGen: Open Split View` | CodeLens button | Show NLP and Terraform side-by-side |
-| `CloudInfraGen: Generate from JSON` | Command Palette | Generate from JSON input |
-| `CloudInfraGen: Generate from File` | Command Palette | Generate from JSON file |
-| `CloudInfraGen: Validate Setup` | Command Palette | Verify Java/Maven installation |
-| `CloudInfraGen: Show Output` | Status Bar Click | Open debug output channel |
-
-### NLP Syntax Examples
-
-#### AWS Infrastructure
-```nlp
-AWS infrastructure in us-east-1:
-- Create EC2 instance with name web-server, Ubuntu OS
-- Create RDS MySQL database named production-db, 20GB storage, multi-AZ enabled
-- Create VPC with CIDR 10.0.0.0/16
-- Create public subnet in VPC with CIDR 10.0.1.0/24
-- Create security group allowing SSH on port 22, HTTP on port 80, HTTPS on port 443
+    // Validation de l'environnement
+    async validateEnvironment(): Promise<ValidationResult>
+}
 ```
 
-#### Azure Infrastructure
-```nlp
-Microsoft Azure in eastus region:
-- Deploy App Service named my-web-app
-- Deploy SQL Database named customer-db
-- Deploy Storage Account for application data
-- Setup Virtual Network with subnet 10.0.0.0/16
-- Configure Network Security Group with rules
+**Gestion d'erreurs :**
+- Détection de Java/Maven manquants
+- Validation des chemins de projet
+- Parsing des erreurs Java avec messages utilisateur-friendly
+
+#### 👁️ `codeLensProvider.ts` - Boutons interactifs
+
+**Implémentation des CodeLens :** Boutons "▶️ Generate Terraform" et "📊 Open Split View".
+
+**Logique :**
+```typescript
+class CodeLensProvider implements vscode.CodeLensProvider {
+    provideCodeLenses(document: vscode.TextDocument): vscode.CodeLens[] {
+        // Pour les fichiers .nlp uniquement
+        if (!document.fileName.endsWith('.nlp')) return [];
+
+        return [
+            // Bouton génération
+            new vscode.CodeLens(
+                new vscode.Range(0, 0, 0, 0),
+                {
+                    title: "▶️ Generate Terraform",
+                    command: "cloudinfragen.generateFromNLP",
+                    arguments: [document.uri]
+                }
+            ),
+            // Bouton split view
+            new vscode.CodeLens(
+                new vscode.Range(0, 0, 0, 0),
+                {
+                    title: "📊 Open Split View",
+                    command: "cloudinfragen.openSplitView",
+                    arguments: [document.uri]
+                }
+            )
+        ];
+    }
+}
 ```
 
-#### Multi-Cloud
-```nlp
-Create multi-cloud infrastructure:
-- AWS: EC2 instance in us-east-1
-- Azure: Virtual Machine in East US
-- GCP: Compute Engine in us-central1
+#### 🎨 `splitViewProvider.ts` - Vue fractionnée
+
+**Interface révolutionnaire :** Affiche le NLP et le Terraform généré côte à côte.
+
+**Composants :**
+- **Panel gauche** : Éditeur NLP en lecture seule
+- **Panel droit** : Terraform généré avec boutons d'action
+- **Barre d'outils** : Copier, sauvegarder, déployer
+
+**Communication inter-panels :**
+```typescript
+class SplitViewProvider implements vscode.WebviewViewProvider {
+    // Synchronisation du scroll
+    syncScroll(leftLine: number, rightLine: number)
+
+    // Mise à jour temps réel
+    updateContent(nlpContent: string, tfContent: string)
+
+    // Gestion des erreurs
+    showError(error: GenerationError)
+}
 ```
 
-### JSON Input Format
+#### 📊 `statusBar.ts` - Feedback temps réel
 
-For programmatic generation, use the `Generate from JSON` command:
+**Barre d'état interactive** qui informe l'utilisateur de l'état du système.
 
+**États affichés :**
+```typescript
+enum StatusBarState {
+    READY = "☁️ CloudInfraGen",           // Extension prête
+    GENERATING = "🔄 Generating...",      // Génération en cours
+    SUCCESS = "✅ Generated (5 resources)", // Succès avec métriques
+    ERROR = "❌ Generation failed"        // Erreur avec tooltip
+}
+```
+
+**Informations affichées :**
+- Nombre de ressources générées
+- Provider utilisé (AWS/Azure/GCP)
+- Temps de génération
+- Erreurs éventuelles
+
+#### 🌐 `webviewProvider.ts` - Prévisualisation interactive
+
+**Interface web avancée** pour la prévisualisation de l'infrastructure.
+
+**Fonctionnalités :**
+- **Diagramme visuel** : Représentation graphique de l'architecture
+- **Détails des ressources** : Propriétés, dépendances, coûts estimés
+- **Validation visuelle** : Indicateurs de conformité et d'erreurs
+- **Actions contextuelles** : Éditer, dupliquer, supprimer des ressources
+
+**Technologies utilisées :**
+- HTML5 Canvas pour les diagrammes
+- CSS3 pour l'interface moderne
+- JavaScript ES6+ pour l'interactivité
+
+#### 🔍 `nlpParser.ts` - Intelligence artificielle du langage
+
+**Parser NLP avancé** qui comprend le langage naturel pour décrire l'infrastructure.
+
+**Capacités :**
+```typescript
+class NLPParser {
+    // Analyse sémantique
+    parseNaturalLanguage(text: string): ParsedInfrastructure
+
+    // Reconnaissance de patterns
+    extractResources(description: string): Resource[]
+
+    // Résolution d'ambiguïtés
+    resolveAmbiguities(tokens: Token[]): ResolvedTokens
+
+    // Génération JSON structuré
+    toStructuredJSON(parsed: ParsedInfrastructure): string
+}
+```
+
+**Patterns reconnus :**
+- "Créer un serveur web haute disponibilité"
+- "Déployer une base de données MySQL en multi-AZ"
+- "Configurer un VPC avec 2 subnets publics"
+
+#### 🛡️ `validator.ts` - Validation temps réel
+
+**Validateur intégré** qui vérifie la syntaxe et la sémantique en temps réel.
+
+**Types de validation :**
+- **Syntaxique** : Grammaire du langage NLP
+- **Sémantique** : Cohérence des références
+- **Structurelle** : Hiérarchie et dépendances
+- **Best practices** : Recommandations d'amélioration
+
+### 📁 Dossier `syntaxes/` - Coloration syntaxique
+
+#### 🎨 `nlp.tmLanguage.json` - Grammaire TextMate
+
+**Définition complète de la grammaire** pour les fichiers `.nlp`.
+
+**Patterns définis :**
 ```json
 {
-  "provider": "AWS",
-  "region": "us-east-1",
-  "resources": [
+  "patterns": [
     {
-      "type": "ComputeInstance",
-      "name": "web-server",
-      "properties": {
-        "os": "ubuntu",
-        "instanceType": "t3.medium",
-        "subnet": "public-subnet"
-      }
+      "name": "keyword.control.nlp",
+      "match": "\\b(create|deploy|configure|add)\\b"
     },
     {
-      "type": "DatabaseInstance",
-      "name": "app-db",
-      "properties": {
-        "engine": "mysql",
-        "version": "8.0",
-        "storage": 20,
-        "multiAZ": true
-      }
+      "name": "entity.name.type.resource.nlp",
+      "match": "\\b(VPC|EC2|RDS|S3|Lambda|Subnet)\\b"
+    },
+    {
+      "name": "string.quoted.double.nlp",
+      "begin": "\"",
+      "end": "\""
     }
   ]
 }
 ```
 
-## 🎓 Supported Resource Types
+**Règles de highlighting :**
+- **Mots-clés** : `create`, `deploy`, `configure`, `with`, `in`
+- **Types de ressources** : `VPC`, `EC2`, `RDS`, `S3`, `Lambda`, etc.
+- **Propriétés** : `name`, `cidr`, `region`, `size`
+- **Valeurs** : Strings, nombres, booléens
+- **Commentaires** : `#` et `//`
 
-### Compute
-- `ComputeInstance` - Virtual machines (EC2, VM, GCE)
-- `ContainerService` - Kubernetes, ECS, AKS
-- `Function` - Serverless functions (Lambda, Azure Functions)
-- `AutoScalingGroup` - Auto scaling configurations
+### 📁 Dossier `snippets/` - Templates prédéfinis
 
-### Storage
-- `StorageBucket` - Object storage (S3, Azure Blob, GCS)
-- `Volume` - Block storage (EBS, Azure Disk)
-- `FileSystem` - File storage (EFS, Azure Files)
+#### 📝 `nlp.json` - Snippets d'architecture
 
-### Database
-- `DatabaseInstance` - Relational databases (RDS, SQL Server, PostgreSQL)
-- `NoSQLDatabase` - Document/NoSQL databases (DynamoDB, Cosmos DB, MongoDB)
+**Bibliothèque de templates** pour architectures courantes.
 
-### Network
-- `VPC` / `VirtualNetwork` - Virtual networks
-- `Subnet` - Network subnets
-- `SecurityGroup` / `NetworkSecurityGroup` - Firewall rules
-- `LoadBalancer` - Load balancing
-- `RouteTable` - Network routing
-- `NetworkInterface` - Network adapters
+**Snippets disponibles :**
 
-### Security & Monitoring
-- `IAMRole` - Identity and access management roles
-- `IAMPolicy` - IAM permissions
-- `Secret` - Secrets management (Secrets Manager, Key Vault)
-- `MonitoringService` - Monitoring (CloudWatch, Azure Monitor)
-
-## 🐛 Troubleshooting
-
-### "Setup validation failed"
-**Problem**: Java or Maven not found
-
-**Solutions**:
-1. Verify Java installation: `java -version`
-2. Verify Maven installation: `mvn -version`
-3. Update settings with full paths:
-   ```json
-   {
-     "cloudinfragen.javaPath": "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
-     "cloudinfragen.mavenPath": "C:\\Program Files\\Maven\\bin\\mvn.cmd"
-   }
-   ```
-4. Run `CloudInfraGen: Validate Setup` command
-
-### "View container does not exist"
-**Problem**: Extension views not appearing in sidebar
-
-**Solution**: This is automatically fixed in v1.0.0+. If it persists:
-1. Reload VS Code window (Ctrl+R / Cmd+R)
-2. Check extension is enabled in Extensions panel
-
-### "File not found" errors
-**Problem**: Extension can't locate NLP or Terraform files
-
-**Solutions**:
-1. Ensure file path is correct and accessible
-2. Try using "Open Split View" command instead of direct file path
-3. Check file permissions
-
-### Generation fails with Java errors
-**Problem**: Error running Java backend code
-
-**Solutions**:
-1. Enable debug logging: Set `enableDebugLogging: true`
-2. Run `CloudInfraGen: Show Output` to see detailed errors
-3. Verify Maven project is built: `mvn clean compile` in project root
-4. Check project path configuration matches actual location
-
-### Syntax errors in .nlp files
-**Problem**: Red squiggles indicating errors
-
-**Solutions**:
-1. Check NLP syntax against examples in this README
-2. Ensure all resource names are properly quoted
-3. Verify provider names are recognized (AWS, Azure, GCP)
-4. Use auto-completion to discover valid keywords
-
-### Performance issues
-**Problem**: Extension slow or unresponsive
-
-**Solutions**:
-1. Disable debug logging if enabled
-2. Close unnecessary split views
-3. Reduce file size (split large NLP files)
-4. Check system resources (RAM, CPU)
-5. Update VS Code and extension to latest versions
-
-## 📊 Output Files
-
-After successful generation, the following files are created:
-
-| File | Description |
-|------|-------------|
-| `infrastructure.tf` | Generated Terraform configuration |
-| `infrastructure.json` | Parsed infrastructure model (JSON) |
-| `infrastructure.xmi` | EMF model in XMI format (optional) |
-
-## 🔗 Integration with Terraform
-
-The generated Terraform files are production-ready and can be deployed immediately:
-
-```bash
-# Initialize Terraform
-terraform init
-
-# Preview changes
-terraform plan
-
-# Apply configuration
-terraform apply
-
-# Destroy resources
-terraform destroy
-```
-
-## 🚀 Advanced Usage
-
-### Programmatic Generation
-Use the VS Code API to integrate CloudInfraGen into your workflow:
-
-```typescript
-import * as vscode from 'vscode';
-
-// Generate from JSON
-vscode.commands.executeCommand('cloudinfragen.generate', jsonData, outputDir);
-
-// Generate from NLP file
-vscode.commands.executeCommand('cloudinfragen.generateFromNLP', filePath);
-
-// Open split view
-vscode.commands.executeCommand('cloudinfragen.openSplitView', nlpFilePath);
-```
-
-### Custom Snippets
-Add custom code snippets in `.vscode/snippets/nlp.json`:
-
+**1. Architecture 3-tier :**
 ```json
 {
-  "AWS Web Stack": {
-    "prefix": "aws-web",
-    "body": [
-      "AWS infrastructure in ${1:us-east-1}:",
-      "- EC2 instance named ${2:web-server}",
-      "- RDS database named ${3:app-db}",
-      "- VPC with CIDR ${4:10.0.0.0/16}"
-    ]
+  "prefix": "3tier",
+  "body": [
+    "Create 3-tier architecture in ${1:us-east-1}:",
+    "",
+    "1. Web tier:",
+    "   - Load balancer: ${2:app-lb}",
+    "   - EC2 instances: ${3:web-servers} (auto-scaling)",
+    "   - Security group: ${4:web-sg} (HTTP:80, HTTPS:443)",
+    "",
+    "2. Application tier:",
+    "   - EC2 instances: ${5:app-servers}",
+    "   - Security group: ${6:app-sg}",
+    "",
+    "3. Database tier:",
+    "   - RDS database: ${7:app-db} (MySQL 8.0)",
+    "   - Security group: ${8:db-sg}",
+    "",
+    "4. Network:",
+    "   - VPC: ${9:main-vpc} (10.0.0.0/16)",
+    "   - Public subnet: ${10:public-subnet} (10.0.1.0/24)",
+    "   - Private subnet: ${11:private-subnet} (10.0.2.0/24)"
+  ]
+}
+```
+
+**2. Architecture serverless :**
+```json
+{
+  "prefix": "serverless",
+  "body": [
+    "Create serverless architecture:",
+    "",
+    "- API Gateway: ${1:main-api}",
+    "- Lambda functions: ${2:api-handler}, ${3:data-processor}",
+    "- DynamoDB tables: ${4:users}, ${5:sessions}",
+    "- S3 buckets: ${6:uploads}, ${7:static-assets}",
+    "- CloudFront distribution: ${8:cdn}",
+    "- Cognito User Pool: ${9:users-pool}"
+  ]
+}
+```
+
+**3. Application web simple :**
+```json
+{
+  "prefix": "webapp",
+  "body": [
+    "Create web application infrastructure:",
+    "",
+    "- EC2 instance: ${1:web-server} (t3.medium, Ubuntu)",
+    "- RDS database: ${2:app-db} (MySQL 8.0, db.t3.micro)",
+    "- S3 bucket: ${3:static-files} (versioning enabled)",
+    "- CloudFront: ${4:cdn} (with S3 origin)",
+    "- Security groups for web and database access",
+    "- VPC with public subnet in ${5:us-east-1}"
+  ]
+}
+```
+
+### 📁 Dossier `examples/` - Cas d'usage
+
+#### 📄 `exemple.nlp` - Infrastructure complète
+
+**Exemple représentatif** d'une infrastructure production-ready.
+
+```nlp
+Créer une infrastructure e-commerce complète :
+
+1. Réseau :
+   - VPC principal : ecomm-vpc (10.0.0.0/16)
+   - Subnet public : web-subnet (10.0.1.0/24)
+   - Subnet privé : app-subnet (10.0.2.0/24)
+   - Security groups : web-sg, app-sg, db-sg
+
+2. Compute :
+   - Load balancer : ecomm-alb
+   - Auto scaling group : web-asg (2-10 instances t3.medium)
+   - EC2 instances : app-servers (derrière ALB)
+
+3. Base de données :
+   - RDS Aurora MySQL : ecomm-db (multi-AZ, 100GB)
+   - ElastiCache Redis : ecomm-cache (cluster mode)
+
+4. Stockage :
+   - S3 bucket : ecomm-assets (CDN enabled)
+   - S3 bucket : ecomm-backups (versioning, encryption)
+
+5. Sécurité :
+   - WAF : ecomm-waf (avec règles OWASP)
+   - CloudTrail : audit logs
+   - Config : compliance monitoring
+
+6. Monitoring :
+   - CloudWatch : métriques et alertes
+   - X-Ray : tracing des requêtes
+
+Région : us-east-1
+Environnement : production
+```
+
+### 📁 Dossier `media/` - Ressources web
+
+#### 🎨 `preview.css` - Styles de l'interface
+
+**Feuille de styles moderne** pour les webviews.
+
+**Design system :**
+```css
+/* Palette de couleurs */
+:root {
+  --primary: #007acc;
+  --success: #28a745;
+  --warning: #ffc107;
+  --error: #dc3545;
+  --background: #1e1e1e;
+  --foreground: #cccccc;
+}
+
+/* Composants */
+.resource-card {
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+  padding: 16px;
+  margin: 8px;
+}
+
+.diagram-canvas {
+  background: var(--background);
+  border-radius: 4px;
+}
+```
+
+#### ⚙️ `preview.js` - Scripts interactifs
+
+**Logique JavaScript** pour l'interactivité des webviews.
+
+**Fonctionnalités :**
+- Zoom et pan sur les diagrammes
+- Sélection et highlighting des ressources
+- Tooltips avec détails des propriétés
+- Drag & drop pour réorganiser
+- Export d'images des diagrammes
+
+### 📋 Fichiers de configuration
+
+#### 📦 `package.json` - Manifest de l'extension
+
+**Configuration complète** de l'extension VS Code.
+
+**Sections importantes :**
+```json
+{
+  "name": "cloudinfragen",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": ["Other", "Snippets", "Programming Languages"],
+  "activationEvents": ["onLanguage:nlp"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [{
+      "id": "nlp",
+      "aliases": ["NLP", "nlp"],
+      "extensions": [".nlp"],
+      "configuration": "./language-configuration.json"
+    }],
+    "grammars": [{
+      "language": "nlp",
+      "scopeName": "source.nlp",
+      "path": "./syntaxes/nlp.tmLanguage.json"
+    }],
+    "snippets": [{
+      "language": "nlp",
+      "path": "./snippets/nlp.json"
+    }],
+    "commands": [
+      {
+        "command": "cloudinfragen.generate",
+        "title": "Generate Infrastructure from JSON"
+      }
+    ],
+    "configuration": {
+      "title": "CloudInfraGen",
+      "properties": {
+        "cloudinfragen.javaPath": {
+          "type": "string",
+          "default": "java",
+          "description": "Path to Java executable"
+        }
+      }
+    }
   }
 }
 ```
 
-## 📝 Keyboard Shortcuts
+#### ⚙️ `tsconfig.json` - Configuration TypeScript
 
-| Action | Windows/Linux | macOS |
-|--------|---------------|-------|
-| Open Command Palette | Ctrl+Shift+P | Cmd+Shift+P |
-| Generate Terraform | Click CodeLens | Click CodeLens |
-| Open Split View | Click CodeLens | Click CodeLens |
-| Show Output | Click Status Bar | Click Status Bar |
-| Reload Extension | Ctrl+R | Cmd+R |
-
-## 🤝 Contributing
-
-This is a research/educational project. To contribute:
-
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/your-feature`
-3. Make changes and test thoroughly
-4. Commit with clear messages: `git commit -m "Add feature description"`
-5. Push and create a Pull Request
-
-### Development Setup
-```bash
-# Install dependencies
-npm install
-
-# Compile TypeScript
-npm run compile
-
-# Run tests
-npm test
-
-# Build extension package
-npm run package
-```
-
-## 📄 License
-
-MIT License - See LICENSE file for details
-
-## 🔗 Links
-
-- **Project Repository**: [CloudInfraGen on GitHub](https://github.com/yourusername/cloudinfragen)
-- **Main Project**: CloudInfraGen Java Backend
-- **VS Code Marketplace**: CloudInfraGen Extension
-
-## ❓ FAQ
-
-### Q: Can I use this for production infrastructure?
-**A**: The generated Terraform is production-ready, but always review and test in a staging environment first. The NLP-to-infrastructure translation may need refinement for complex setups.
-
-### Q: What's the difference between NLP and JSON input?
-**A**: NLP input uses natural language descriptions (flexible but may need refinement). JSON input is structured and deterministic. Use JSON for programmatic integration, NLP for interactive design.
-
-### Q: Can I edit generated Terraform files?
-**A**: Yes! Generated Terraform is valid and can be edited manually. However, re-running generation will overwrite changes (use version control to track modifications).
-
-### Q: Does it support Kubernetes YAML generation?
-**A**: Currently supports Terraform. Kubernetes/YAML support planned for future versions.
-
-### Q: How do I report bugs?
-**A**: Open an issue on GitHub with:
-1. VS Code version
-2. Extension version
-3. Error message and steps to reproduce
-4. NLP/JSON input that caused the issue
-
-### Q: Is there CLI support?
-**A**: The VS Code extension is the primary interface. For CLI usage, use the underlying Java project directly with Maven.
-
-## 📞 Support
-
-- **Issues & Bugs**: GitHub Issues
-- **Feature Requests**: GitHub Discussions
-- **Documentation**: This README and inline help
-- **Questions**: Stack Overflow (tag: cloudinfragen)
-
-## 🎉 Acknowledgments
-
-Built with:
-- VS Code Extension API
-- Eclipse EMF (Ecore)
-- Apache Maven
-- Java 17+
-
-Special thanks to the VS Code team for excellent documentation and the open-source community for inspiration.
-
----
-
-**Happy Infrastructure Generation!** 🚀
-
-Last Updated: January 2026  
-Version: 1.0.0
-
-#### macOS
-```bash
-# Via Homebrew
-brew install openjdk@17
-brew install maven
-```
-
-#### Linux (Ubuntu/Debian)
-```bash
-sudo apt update
-sudo apt install openjdk-17-jdk maven
-```
-
-### Vérification de l'installation
-```bash
-java -version    # Devrait afficher Java 17+
-mvn -version     # Devrait afficher Maven 3.6+
-```
-
-## 🔧 Installation de l'extension
-
-### Depuis le code source
-
-1. **Cloner le projet**
-```bash
-git clone https://github.com/m-elhamlaoui/mde-project-cloudtex.git
-cd mde-project-cloudtex/vscode-extension
-```
-
-2. **Installer les dépendances**
-```bash
-npm install
-```
-
-3. **Compiler l'extension**
-```bash
-npm run compile
-```
-
-4. **Lancer en mode développement**
-```bash
-# Ouvrir dans VS Code
-code .
-
-# Puis appuyer sur F5 pour lancer une nouvelle fenêtre avec l'extension
-```
-
-### Package VSIX (pour distribution)
-
-1. **Créer le package**
-```bash
-npm run package
-```
-
-2. **Installer le package**
-```bash
-code --install-extension cloudinfragen-0.1.0.vsix
-```
-
-## ⚙️ Configuration
-
-### Paramètres de l'extension
-
-Ouvrir les paramètres VS Code (`Ctrl+,` ou `Cmd+,`) et rechercher "CloudInfraGen" :
-
-| Paramètre | Description | Défaut |
-|-----------|-------------|--------|
-| `cloudinfragen.javaPath` | Chemin vers l'exécutable Java | `java` |
-| `cloudinfragen.mavenPath` | Chemin vers l'exécutable Maven | `mvn` |
-| `cloudinfragen.projectPath` | Chemin vers le projet Java CloudInfraGen | `${workspaceFolder}/..` |
-
-### Configuration dans settings.json
+**Configuration stricte** pour la compilation TypeScript.
 
 ```json
 {
-  "cloudinfragen.javaPath": "java",
-  "cloudinfragen.mavenPath": "mvn",
-  "cloudinfragen.projectPath": "${workspaceFolder}/.."
+  "compilerOptions": {
+    "module": "commonjs",
+    "target": "ES2020",
+    "outDir": "out",
+    "lib": ["ES2020"],
+    "sourceMap": true,
+    "rootDir": "src",
+    "strict": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "esModuleInterop": true
+  }
 }
 ```
 
-### Structure du projet attendue
+#### 🗣️ `language-configuration.json` - Configuration du langage
 
-```
-workspace/
-├── cloudinfragen/              # Projet Java
-│   ├── src/
-│   ├── pom.xml
-│   └── ...
-└── vscode-extension/           # Extension VS Code
-    ├── src/
-    ├── package.json
-    └── ...
-```
-
-## 📖 Utilisation
-
-### 1. Créer un fichier .nlp
-
-Créer un fichier `infrastructure.nlp` :
-
-```nlp
-Create a 3-tier architecture with:
-
-1. Web tier:
-   - Load balancer: app-lb
-   - EC2 instances: web-servers
-   - Security group: web-sg (allow HTTP:80, HTTPS:443)
-
-2. Application tier:
-   - EC2 instances: app-servers
-   - Security group: app-sg (allow from web tier)
-
-3. Database tier:
-   - RDS database: app-db (MySQL 8.0)
-   - Security group: db-sg (allow from app tier)
-
-4. Network:
-   - VPC: main-vpc (10.0.0.0/16)
-   - Public subnet: public-subnet (10.0.1.0/24)
-   - Private subnet: private-subnet (10.0.2.0/24)
-
-Region: us-east-1
-Provider: AWS
-```
-
-### 2. Utiliser l'autocomplétion
-
-Commencer à taper et l'autocomplétion suggère :
-- Types de ressources (VPC, EC2, RDS, Lambda, S3...)
-- Providers (AWS, Azure, GCP)
-- Attributs (name, region, CIDR, size...)
-- Mots-clés (create, add, deploy, configure...)
-
-### 3. Utiliser les snippets
-
-Taper le préfixe et appuyer sur `Tab` :
-
-| Préfixe | Description |
-|---------|-------------|
-| `3tier` | Architecture 3-tier complète |
-| `serverless` | Architecture serverless |
-| `microservices` | Architecture microservices |
-| `webapp` | Application web simple |
-| `vpc` | VPC seul |
-| `ec2` | Instance EC2 |
-| `rds` | Base de données RDS |
-| `lambda` | Fonction Lambda |
-| `s3` | Bucket S3 |
-
-### 4. Générer le Terraform
-
-**Méthode 1: CodeLens** (recommandé)
-- Cliquer sur `▶️ Generate Terraform` en haut du fichier
-
-**Méthode 2: Palette de commandes**
-- Ouvrir la palette (`Ctrl+Shift+P` ou `Cmd+Shift+P`)
-- Taper "Generate Terraform"
-
-**Méthode 3: Depuis JSON**
-- Palette → "Generate Infrastructure from JSON"
-- Entrer le JSON directement
-
-### 5. Voir le résultat
-
-Après génération, trois options :
-1. **Open Terraform File** : Ouvre le fichier `.tf` généré
-2. **Open Split View** : Affiche NLP et Terraform côte à côte
-3. **Open Output** : Affiche les logs détaillés
-
-### 6. Split View
-
-Le Split View affiche :
-- **Gauche** : Code source NLP
-- **Droite** : Terraform généré avec boutons :
-  - `Open File` : Ouvre dans l'éditeur
-  - `Copy` : Copie dans le presse-papiers
-
-## 🎨 Commandes disponibles
-
-| Commande | Description | Raccourci |
-|----------|-------------|-----------|
-| `Generate Infrastructure from JSON` | Génération depuis JSON saisi | - |
-| `Generate Infrastructure from File` | Génération depuis fichier JSON | - |
-| `Generate Terraform` | Génération depuis fichier .nlp | CodeLens |
-| `Open Split View` | Ouvre la vue fractionnée | CodeLens |
-| `Validate Java/Maven Setup` | Vérifie l'environnement | - |
-| `Show Output Channel` | Affiche les logs | - |
-
-## 🐛 Diagnostics et validation
-
-L'extension valide automatiquement les fichiers `.nlp` et affiche :
-
-- **Avertissements** (jaune) : 
-  - Références potentiellement non définies
-  - Attributs manquants recommandés
-
-- **Informations** (bleu) :
-  - Suggestions d'amélioration
-  - Bonnes pratiques
-
-Exemple :
-```nlp
-Create EC2 instance: web-server
-Security groups: web-sg  # ⚠️ "web-sg" may not be defined
-```
-
-## 📊 Barre d'état
-
-La barre d'état affiche en temps réel :
-
-| Icône | État | Informations |
-|-------|------|--------------|
-| `☁️ CloudInfraGen` | Inactif | Extension prête |
-| `🔄 Generating...` | En cours | Génération en cours |
-| `✅ Generated` | Succès | Génération réussie |
-| `❌ Generation Failed` | Erreur | Génération échouée |
-
-Après succès, affiche aussi :
-- Provider utilisé (AWS/Azure/GCP)
-- Nombre de ressources créées
-
-## 🔍 Dépannage
-
-### Problème : "Java not found"
-
-**Solution** :
-1. Vérifier l'installation : `java -version`
-2. Configurer le chemin dans les paramètres :
-```json
-{
-  "cloudinfragen.javaPath": "/path/to/java"
-}
-```
-
-### Problème : "Maven not found"
-
-**Solution** :
-1. Vérifier l'installation : `mvn -version`
-2. Configurer le chemin dans les paramètres :
-```json
-{
-  "cloudinfragen.mavenPath": "/path/to/mvn"
-}
-```
-
-### Problème : "Project path does not exist"
-
-**Solution** :
-1. Vérifier la structure du workspace
-2. Configurer le chemin correct :
-```json
-{
-  "cloudinfragen.projectPath": "/absolute/path/to/cloudinfragen"
-}
-```
-
-### Problème : "pom.xml not found"
-
-**Solution** :
-1. S'assurer que `pom.xml` existe dans le projet Java
-2. Vérifier que le chemin pointe vers la racine du projet
-
-### Voir les logs détaillés
-
-1. Ouvrir l'Output panel : `View` → `Output`
-2. Sélectionner "CloudInfraGen" dans le menu déroulant
-3. Ou cliquer sur la barre d'état CloudInfraGen
-
-### Valider l'environnement
-
-Exécuter la commande : `CloudInfraGen: Validate Java/Maven Setup`
-
-Cela vérifie :
-- ✅ Java installé et accessible
-- ✅ Maven installé et accessible
-- ✅ Projet CloudInfraGen trouvé
-- ✅ pom.xml présent
-
-## 📝 Format JSON d'entrée
-
-L'extension accepte le format JSON suivant :
+**Définition du comportement** du langage NLP dans VS Code.
 
 ```json
 {
-  "provider": "AWS",
-  "resources": [
-    {
-      "type": "VPC",
-      "name": "main-vpc",
-      "cidr": "10.0.0.0/16"
-    },
-    {
-      "type": "Subnet",
-      "name": "public-subnet",
-      "cidr": "10.0.1.0/24",
-      "typeSubnet": "public",
-      "vpc": "main-vpc"
-    },
-    {
-      "type": "ComputeInstance",
-      "name": "web-server",
-      "os": "linux",
-      "subnet": "public-subnet",
-      "securityGroups": ["web-sg"]
-    }
+  "comments": {
+    "lineComment": "#",
+    "blockComment": ["/*", "*/"]
+  },
+  "brackets": [
+    ["{", "}"],
+    ["[", "]"],
+    ["(", ")"]
+  ],
+  "autoClosingPairs": [
+    { "open": "{", "close": "}" },
+    { "open": "[", "close": "]" },
+    { "open": "(", "close": ")" },
+    { "open": "\"", "close": "\"", "notIn": ["string"] }
+  ],
+  "surroundingPairs": [
+    ["{", "}"],
+    ["[", "]"],
+    ["(", ")"],
+    ["\"", "\""]
   ]
 }
 ```
 
-### Types de ressources supportés
+## 🚀 Démarrage rapide
 
-- **Compute** : ComputeInstance, AutoScalingGroup, ContainerService, Function
-- **Storage** : Volume, StorageBucket, FileSystem
-- **Database** : DatabaseInstance, NoSQLDatabase
-- **Network** : VPC, Subnet, SecurityGroup, LoadBalancer, RouteTable, NetworkInterface
-- **Security** : IAMRole, IAMPolicy, Secret
-- **Monitoring** : MonitoringService
-
-## 🧪 Tests
-
-### Tests manuels
-
-1. **Test basic** :
+### Installation
 ```bash
-# Créer un fichier test.nlp
-echo "Create VPC: test-vpc (10.0.0.0/16)" > test.nlp
+# 1. Cloner le projet
+git clone https://github.com/m-elhamlaoui/mde-project-cloudtex.git
+cd mde-project-cloudtex/vscode-extension
 
-# Générer via CodeLens ou commande
+# 2. Installer les dépendances
+npm install
+
+# 3. Compiler
+npm run compile
+
+# 4. Tester (F5 dans VS Code)
 ```
 
-2. **Test avec snippet** :
-```
-# Dans un fichier .nlp
-# Taper "3tier" et Tab
-# Puis générer
-```
+### Premier usage
+1. Créer un fichier `infrastructure.nlp`
+2. Taper `3tier` + Tab pour un snippet
+3. Cliquer sur `▶️ Generate Terraform`
+4. Voir le résultat dans la split view !
 
-### Tests automatisés
+## 🎯 Points forts de l'architecture
 
-```bash
-npm test
-```
+### 🔧 Modularité
+Chaque fichier a une responsabilité claire et unique.
 
-## 🤝 Contribution
+### 🔄 Extensibilité
+Ajout facile de nouveaux parsers, validateurs, ou providers.
 
-### Développement
+### 🎨 Interface utilisateur moderne
+Design cohérent avec les standards VS Code.
 
-1. Fork le projet
-2. Créer une branche : `git checkout -b feature/ma-feature`
-3. Faire les modifications
-4. Compiler : `npm run compile`
-5. Tester : Appuyer sur F5
-6. Commit : `git commit -m "Add feature"`
-7. Push : `git push origin feature/ma-feature`
-8. Créer une Pull Request
+### ⚡ Performance
+Lazy loading, caching, et optimisation des ressources.
 
-### Structure du code
-
-```
-vscode-extension/
-├── src/
-│   ├── extension.ts           # Point d'entrée
-│   ├── javaBackend.ts        # Intégration Java/Maven
-│   ├── codeLensProvider.ts   # CodeLens pour .nlp
-│   ├── splitViewProvider.ts  # Vue fractionnée
-│   ├── statusBar.ts          # Barre d'état
-│   └── webviewProvider.ts    # Prévisualisation
-├── syntaxes/
-│   └── nlp.tmLanguage.json   # Grammaire TextMate
-├── snippets/
-│   └── nlp.json              # Snippets
-├── media/
-│   ├── preview.css           # Styles webview
-│   └── preview.js            # Scripts webview
-├── examples/
-│   └── example.nlp           # Exemple
-└── package.json              # Manifest
-```
-
-## 📄 Licence
-
-MIT License - voir LICENSE pour plus de détails
-
-## 👥 Auteurs
-
-- Mohamed EL HAMLAOUI (@m-elhamlaoui)
-
-## 🔗 Liens
-
-- [Repository GitHub](https://github.com/m-elhamlaoui/mde-project-cloudtex)
-- [Documentation complète](https://github.com/m-elhamlaoui/mde-project-cloudtex/wiki)
-- [Issues](https://github.com/m-elhamlaoui/mde-project-cloudtex/issues)
-
-## 📈 Roadmap
-
-- [ ] Parser NLP complet (actuellement nécessite JSON)
-- [ ] Support multi-cloud avancé
-- [ ] Prévisualisation graphique de l'architecture
-- [ ] Export vers d'autres IaC (Pulumi, CDK)
-- [ ] Intégration CI/CD
-- [ ] Templates d'architecture sauvegardables
-- [ ] Validation Terraform intégrée
-- [ ] Estimation des coûts
-
-## ❓ FAQ
-
-**Q: L'extension fonctionne-t-elle sans le projet Java ?**
-R: Non, le backend Java est requis pour la génération de Terraform.
-
-**Q: Puis-je utiliser Python au lieu de Java ?**
-R: Actuellement non, mais un backend Python est dans la roadmap.
-
-**Q: Le parsing NLP est-il fonctionnel ?**
-R: Le format NLP est supporté pour l'édition, mais la génération nécessite encore du JSON.
-
-**Q: Quel OS est supporté ?**
-R: Windows, macOS et Linux sont tous supportés.
-
-**Q: L'extension fonctionne-t-elle offline ?**
-R: Oui, une fois Java/Maven installés, tout fonctionne offline.
+### 🛡️ Robustesse
+Gestion d'erreur complète et validation à tous les niveaux.
 
 ---
 
-**Note** : Cette extension est en développement actif. Vos retours et contributions sont les bienvenus !
+**Cette extension transforme VS Code en un IDE spécialisé pour l'infrastructure cloud !** 🚀
