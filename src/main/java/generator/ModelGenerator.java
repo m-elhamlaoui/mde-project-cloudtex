@@ -1,200 +1,104 @@
 package generator;
 
 import cloudinfragen.*;
-import generator.validation.NlpModelValidator;
-import generator.validation.ValidationException;
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.eclipse.emf.ecore.resource.impl.ResourceSetImpl;
 import org.eclipse.emf.ecore.xmi.impl.XMIResourceFactoryImpl;
-import org.eclipse.emf.ecore.xmi.impl.XMLResourceFactoryImpl;
-
 import java.io.IOException;
 import java.util.*;
 
 /**
- * Generates EMF model instances from validated NLP JSON output.
- * 
- * This generator implements professional MDE engineering practices:
- * - Fail-fast validation before model creation
- * - Enum-based resource type handling (no string logic)
- * - Proper EMF containment enforcement
- * - Deterministic, reproducible models
- * 
- * Architecture:
- * 1. Validate NLP JSON (NlpModelValidator)
- * 2. Create all resources (name-indexed)
- * 3. Establish relationships and containment
- * 4. Return validated EMF model
+ * Strict Ecore-based model generator for CloudInfraGen.
+ * Handles containment hierarchies as defined in the metamodel.
  */
 public class ModelGenerator {
-    
-    private final CloudinfragenFactory factory;
-    private final ResourceSet resourceSet;
-    private final NlpModelValidator validator;
-    
+    private final CloudinfragenFactory factory = CloudinfragenFactory.eINSTANCE;
+    private final ResourceSet resourceSet = new ResourceSetImpl();
+    private final Map<String, CloudResource> resourceMap = new HashMap<>();
+
     public ModelGenerator() {
-        factory = CloudinfragenFactory.eINSTANCE;
-        resourceSet = new ResourceSetImpl();
         resourceSet.getResourceFactoryRegistry().getExtensionToFactoryMap()
             .put("xmi", new XMIResourceFactoryImpl());
-        resourceSet.getResourceFactoryRegistry().getExtensionToFactoryMap()
-            .put("xml", new XMLResourceFactoryImpl());
-        validator = new NlpModelValidator();
     }
-    
-    /**
-     * Creates an Infrastructure model from validated NLP JSON structure.
-     * 
-     * This method implements "correct by construction": invalid NLP input
-     * cannot produce an invalid EMF model because validation happens first.
-     * 
-     * @param nlpJson Map representing the NLP output
-     * @return Infrastructure model instance (guaranteed valid)
-     * @throws ValidationException if NLP input is invalid
-     */
-    public Infrastructure createModel(Map<String, Object> nlpJson) {
-        // STEP 1: Validate NLP JSON (FAIL FAST)
-        validator.validate(nlpJson);
-        
-        // STEP 2: Create Infrastructure root
+
+    public Infrastructure createModel(Map<String, Object> input) {
         Infrastructure infra = factory.createInfrastructure();
-        String provider = (String) nlpJson.getOrDefault("provider", "AWS");
-        infra.setProvider(provider);
+        infra.setProvider((String) input.getOrDefault("provider", "AWS"));
         
         @SuppressWarnings("unchecked")
-        List<Map<String, Object>> resources = (List<Map<String, Object>>) nlpJson.get("resources");
-        if (resources == null || resources.isEmpty()) {
-            return infra;
-        }
-        
-        // STEP 3: Create all resources (name-indexed for deterministic lookup)
-        Map<String, CloudResource> resourceMap = new HashMap<>();
-        Map<String, Map<String, Object>> resourceDataMap = new HashMap<>();
-        
-        for (Map<String, Object> resourceData : resources) {
-            String name = (String) resourceData.get("name");
-            if (name == null) {
-                continue; // Should not happen after validation
-            }
-            
-            CloudResource resource = createResource(resourceData);
-            if (resource != null) {
-                resourceMap.put(name, resource);
-                resourceDataMap.put(name, resourceData);
-                infra.getResources().add(resource);
+        List<Map<String, Object>> resources = (List<Map<String, Object>>) input.get("resources");
+        if (resources == null) return infra;
+
+        // First pass: create all resources
+        for (Map<String, Object> resData : resources) {
+            CloudResource res = createResource(resData);
+            if (res != null) {
+                String name = (String) resData.getOrDefault("name", res.getName());
+                resourceMap.put(name, res);
             }
         }
-        
-        // STEP 4: Establish relationships and EMF containment
-        establishRelationshipsAndContainment(resources, resourceMap, resourceDataMap, infra);
-        
+
+        // Second pass: establish relationships and add to infrastructure
+        for (Map<String, Object> resData : resources) {
+            String name = (String) resData.getOrDefault("name", resData.get("type"));
+            CloudResource res = resourceMap.get(name);
+            if (res != null) {
+                establishRelationships(res, resData);
+            }
+        }
+
+        // Third pass: add top-level resources to infrastructure
+        // Note: Subnets are contained in VPCs, so they're not added directly
+        for (CloudResource res : resourceMap.values()) {
+            if (!(res instanceof Subnet)) {
+                infra.getResources().add(res);
+            }
+        }
+
         return infra;
     }
-    
-    /**
-     * Creates a CloudResource from validated resource data.
-     * Uses ResourceType enum for type-safe handling.
-     */
+
     private CloudResource createResource(Map<String, Object> data) {
-        String typeStr = (String) data.get("type");
-        ResourceType type = ResourceType.fromNlpString(typeStr);
+        String type = (String) data.get("type");
+        if (type == null) return null;
         
-        String name = (String) data.get("name");
+        String name = (String) data.getOrDefault("name", type.toLowerCase());
         String id = UUID.randomUUID().toString();
-        
-        CloudResource resource = createResourceByType(type, data, id, name);
-        
-        // Set common attributes
-        if (resource != null) {
-            if (data.containsKey("region")) {
-                resource.setRegion((String) data.get("region"));
-            }
-            @SuppressWarnings("unchecked")
-            List<String> tags = (List<String>) data.getOrDefault("tags", new ArrayList<>());
-            resource.getTags().addAll(tags);
-        }
-        
-        return resource;
-    }
-    
-    /**
-     * Creates a resource instance based on ResourceType enum.
-     * This eliminates string-based switch logic.
-     */
-    private CloudResource createResourceByType(
-            ResourceType type, 
-            Map<String, Object> data, 
-            String id, 
-            String name) {
-        
+        CloudResource resource = null;
+
         switch (type) {
-            case COMPUTE_INSTANCE:
+            case "ComputeInstance":
                 ComputeInstance ci = factory.createComputeInstance();
                 ci.setId(id);
                 ci.setName(name);
-                if (data.containsKey("os")) {
-                    ci.setOs((String) data.get("os"));
-                }
-                if (data.containsKey("image")) {
-                    ci.setKeypair((String) data.get("image"));
-                }
-                return ci;
-                
-            case AUTO_SCALING_GROUP:
+                ci.setOs((String) data.getOrDefault("os", "linux"));
+                ci.setKeypair((String) data.getOrDefault("keypair", "default-key"));
+                resource = ci;
+                break;
+
+            case "AutoScalingGroup":
                 AutoScalingGroup asg = factory.createAutoScalingGroup();
                 asg.setId(id);
                 asg.setName(name);
                 asg.setMinSize((Integer) data.getOrDefault("minSize", 1));
-                asg.setMaxSize((Integer) data.getOrDefault("maxSize", 1));
-                if (data.containsKey("desiredCapacity")) {
-                    asg.setDesiredCapacity((Integer) data.get("desiredCapacity"));
-                }
-                return asg;
-                
-            case CONTAINER_SERVICE:
-                ContainerService cs = factory.createContainerService();
-                cs.setId(id);
-                cs.setName(name);
-                cs.setClusterName((String) data.getOrDefault("clusterName", name));
-                cs.setImage((String) data.getOrDefault("image", "nginx:latest"));
-                cs.setNumberOfContainers((Integer) data.getOrDefault("numberOfContainers", 1));
-                return cs;
-                
-            case FUNCTION:
-                Function func = factory.createFunction();
-                func.setId(id);
-                func.setName(name);
-                func.setRuntime((String) data.getOrDefault("runtime", "python3.9"));
-                func.setTrigger((String) data.getOrDefault("trigger", "http"));
-                return func;
-                
-            case VOLUME:
-                Volume vol = factory.createVolume();
-                vol.setId(id);
-                vol.setName(name);
-                vol.setSize((Integer) data.getOrDefault("size", 20));
-                vol.setEncrypted((Boolean) data.getOrDefault("encrypted", false));
-                return vol;
-                
-            case STORAGE_BUCKET:
-                StorageBucket bucket = factory.createStorageBucket();
-                bucket.setId(id);
-                bucket.setName(name);
-                bucket.setVersioning((Boolean) data.getOrDefault("versioning", false));
-                bucket.setPublicAccess((Boolean) data.getOrDefault("publicAccess", false));
-                return bucket;
-                
-            case FILE_SYSTEM:
-                FileSystem fs = factory.createFileSystem();
-                fs.setId(id);
-                fs.setName(name);
-                fs.setCapacityGB((Integer) data.getOrDefault("capacityGB", 100));
-                fs.setEncrypted((Boolean) data.getOrDefault("encrypted", false));
-                return fs;
-                
-            case DATABASE_INSTANCE:
+                asg.setMaxSize((Integer) data.getOrDefault("maxSize", 3));
+                asg.setDesiredCapacity((Integer) data.getOrDefault("desiredCapacity", 2));
+                resource = asg;
+                break;
+
+            case "StorageBucket":
+                StorageBucket sb = factory.createStorageBucket();
+                sb.setId(id);
+                sb.setName(name);
+                sb.setVersioning((Boolean) data.getOrDefault("versioning", false));
+                sb.setPublicAccess((Boolean) data.getOrDefault("publicAccess", false));
+                sb.setEncrypted((Boolean) data.getOrDefault("encrypted", true));
+                resource = sb;
+                break;
+
+            case "DatabaseInstance":
                 DatabaseInstance db = factory.createDatabaseInstance();
                 db.setId(id);
                 db.setName(name);
@@ -202,43 +106,45 @@ public class ModelGenerator {
                 db.setVersion((String) data.getOrDefault("version", "8.0"));
                 db.setStorageSize((Integer) data.getOrDefault("storageSize", 20));
                 db.setMultiAZ((Boolean) data.getOrDefault("multiAZ", false));
-                return db;
-                
-            case NOSQL_DATABASE:
-                NoSQLDatabase nosql = factory.createNoSQLDatabase();
-                nosql.setId(id);
-                nosql.setName(name);
-                nosql.setEngine((String) data.getOrDefault("engine", "dynamodb"));
-                nosql.setThroughputCapacity((Integer) data.getOrDefault("throughputCapacity", 5));
-                nosql.setReplicaCount((Integer) data.getOrDefault("replicaCount", 1));
-                return nosql;
-                
-            case VPC:
+                resource = db;
+                break;
+
+            case "VPC":
                 VPC vpc = factory.createVPC();
                 vpc.setId(id);
                 vpc.setName(name);
-                vpc.setCidrBlock((String) data.getOrDefault("cidr", "10.0.0.0/16"));
-                return vpc;
-                
-            case SUBNET:
+                // Accept both "cidrBlock" and "cidr" for compatibility
+                String cidrBlock = (String) data.get("cidrBlock");
+                if (cidrBlock == null) {
+                    cidrBlock = (String) data.get("cidr");
+                }
+                vpc.setCidrBlock(cidrBlock != null ? cidrBlock : "10.0.0.0/16");
+                vpc.setEnableDnsSupport((Boolean) data.getOrDefault("enableDnsSupport", true));
+                vpc.setEnableDnsHostnames((Boolean) data.getOrDefault("enableDnsHostnames", true));
+                resource = vpc;
+                break;
+
+            case "Subnet":
                 Subnet subnet = factory.createSubnet();
                 subnet.setId(id);
                 subnet.setName(name);
                 subnet.setCidr((String) data.getOrDefault("cidr", "10.0.1.0/24"));
                 subnet.setTypeSubnet((String) data.getOrDefault("typeSubnet", "public"));
                 subnet.setAvailabilityZone((String) data.getOrDefault("availabilityZone", "us-east-1a"));
-                return subnet;
-                
-            case ROUTE_TABLE:
+                resource = subnet;
+                break;
+
+            case "RouteTable":
                 RouteTable rt = factory.createRouteTable();
                 rt.setId(id);
                 rt.setName(name);
                 @SuppressWarnings("unchecked")
                 List<String> routes = (List<String>) data.getOrDefault("routes", new ArrayList<>());
                 rt.getRoutes().addAll(routes);
-                return rt;
-                
-            case SECURITY_GROUP:
+                resource = rt;
+                break;
+
+            case "SecurityGroup":
                 SecurityGroup sg = factory.createSecurityGroup();
                 sg.setId(id);
                 sg.setName(name);
@@ -248,214 +154,212 @@ public class ModelGenerator {
                 @SuppressWarnings("unchecked")
                 List<String> outbound = (List<String>) data.getOrDefault("outboundRules", new ArrayList<>());
                 sg.getOutboundRules().addAll(outbound);
-                return sg;
-                
-            case LOAD_BALANCER:
+                resource = sg;
+                break;
+
+            case "LoadBalancer":
                 LoadBalancer lb = factory.createLoadBalancer();
                 lb.setId(id);
                 lb.setName(name);
-                lb.setType((String) data.getOrDefault("type", "application"));
-                return lb;
-                
-            case NETWORK_INTERFACE:
-                NetworkInterface ni = factory.createNetworkInterface();
-                ni.setId(id);
-                ni.setName(name);
-                ni.setPrivateIP((String) data.getOrDefault("privateIP", ""));
-                ni.setPublicIP((String) data.getOrDefault("publicIP", ""));
-                return ni;
-                
-            case IAM_ROLE:
-                IAMRole role = factory.createIAMRole();
-                role.setId(id);
-                role.setName(name);
-                role.setAssumeRolePolicy((String) data.getOrDefault("assumeRolePolicy", ""));
-                return role;
-                
-            case IAM_POLICY:
-                IAMPolicy policy = factory.createIAMPolicy();
-                policy.setId(id);
-                policy.setName(name);
-                @SuppressWarnings("unchecked")
-                List<String> actions = (List<String>) data.getOrDefault("actions", new ArrayList<>());
-                policy.getActions().addAll(actions);
-                @SuppressWarnings("unchecked")
-                List<String> policyResources = (List<String>) data.getOrDefault("resources", new ArrayList<>());
-                policy.getResources().addAll(policyResources);
-                return policy;
-                
-            case SECRET:
-                Secret secret = factory.createSecret();
-                secret.setId(id);
-                secret.setName(name);
-                secret.setKey((String) data.getOrDefault("key", ""));
-                secret.setEncrypted((Boolean) data.getOrDefault("encrypted", true));
-                return secret;
-                
-            case MONITORING_SERVICE:
-                MonitoringService ms = factory.createMonitoringService();
-                ms.setId(id);
-                ms.setName(name);
-                @SuppressWarnings("unchecked")
-                List<String> metrics = (List<String>) data.getOrDefault("metrics", new ArrayList<>());
-                ms.getMetrics().addAll(metrics);
-                return ms;
-                
-            default:
-                throw new IllegalStateException("Unhandled resource type: " + type);
-        }
-    }
-    
-    /**
-     * Establishes all relationships and EMF containment.
-     * 
-     * This method properly enforces EMF containment rules:
-     * - Subnets are contained in VPCs (not just referenced)
-     * - All references are validated and set
-     * - No index-based alignment (uses name-based lookup)
-     */
-    private void establishRelationshipsAndContainment(
-            List<Map<String, Object>> resources,
-            Map<String, CloudResource> resourceMap,
-            Map<String, Map<String, Object>> resourceDataMap,
-            Infrastructure infra) {
-        
-        // First, handle VPC containment (Subnets must be contained in VPCs)
-        for (Map<String, Object> resourceData : resources) {
-            String typeStr = (String) resourceData.get("type");
-            if (typeStr == null) continue;
-            
-            ResourceType type = ResourceType.fromNlpString(typeStr);
-            
-            if (type == ResourceType.SUBNET) {
-                String subnetName = (String) resourceData.get("name");
-                String vpcName = (String) resourceData.get("vpc");
-                
-                if (subnetName != null && vpcName != null) {
-                    Subnet subnet = (Subnet) resourceMap.get(subnetName);
-                    VPC vpc = (VPC) resourceMap.get(vpcName);
-                    
-                    if (subnet != null && vpc != null) {
-                        // CRITICAL: Enforce EMF containment
-                        // Remove subnet from Infrastructure.resources
-                        infra.getResources().remove(subnet);
-                        
-                        // Add subnet to VPC.subnets (this sets containment)
-                        vpc.getSubnets().add(subnet);
-                        
-                        // EMF automatically sets subnet.vpc via bidirectional reference
+                // Accept both "lbType" and "type" for backward compatibility
+                // CRITICAL: Check "lbType" FIRST because "type" key is used for resource kind ("LoadBalancer")
+                // Only use "type" as fallback if "lbType" is not present
+                String lbType = (String) data.get("lbType");
+                if (lbType == null) {
+                    // Fallback: check "type" but only if it's not the resource kind
+                    String typeValue = (String) data.get("type");
+                    // Only use typeValue if it's not "LoadBalancer" (resource kind)
+                    if (typeValue != null && !typeValue.equals("LoadBalancer")) {
+                        lbType = typeValue;
                     }
+                }
+                lb.setType(lbType != null ? lbType : "application");
+                resource = lb;
+                break;
+
+            case "Volume":
+                Volume vol = factory.createVolume();
+                vol.setId(id);
+                vol.setName(name);
+                vol.setSize((Integer) data.getOrDefault("size", 10));
+                vol.setEncrypted((Boolean) data.getOrDefault("encrypted", true));
+                vol.setVolumeType((String) data.getOrDefault("volumeType", "gp3"));
+                resource = vol;
+                break;
+        }
+
+        if (resource != null) {
+            resource.setRegion((String) data.getOrDefault("region", "us-east-1"));
+            @SuppressWarnings("unchecked")
+            List<String> tags = (List<String>) data.getOrDefault("tags", new ArrayList<>());
+            resource.getTags().addAll(tags);
+        }
+
+        return resource;
+    }
+
+    private void establishRelationships(CloudResource resource, Map<String, Object> data) {
+        if (resource instanceof ComputeInstance) {
+            ComputeInstance ci = (ComputeInstance) resource;
+            String subnetName = (String) data.get("subnet");
+            if (subnetName == null || !(resourceMap.get(subnetName) instanceof Subnet)) {
+                throw new IllegalArgumentException(
+                    "ComputeInstance '" + ci.getName() + "' missing/invalid subnet");
+            }
+            ci.setSubnet((Subnet) resourceMap.get(subnetName));
+
+            @SuppressWarnings("unchecked")
+            List<String> sgNames = (List<String>) data.getOrDefault("securityGroups", new ArrayList<>());
+            if (sgNames.isEmpty()) {
+                throw new IllegalArgumentException(
+                    "ComputeInstance '" + ci.getName() + "' missing securityGroups");
+            }
+            for (String sgName : sgNames) {
+                CloudResource sg = resourceMap.get(sgName);
+                if (!(sg instanceof SecurityGroup)) {
+                    throw new IllegalArgumentException(
+                        "ComputeInstance '" + ci.getName() + "' invalid securityGroup: " + sgName);
+                }
+                ci.getSecurityGroups().add((SecurityGroup) sg);
+            }
+        }
+
+        if (resource instanceof DatabaseInstance) {
+            DatabaseInstance db = (DatabaseInstance) resource;
+            String subnetName = (String) data.get("subnet");
+            if (subnetName != null && resourceMap.get(subnetName) instanceof Subnet) {
+                db.setSubnet((Subnet) resourceMap.get(subnetName));
+            }
+
+            @SuppressWarnings("unchecked")
+            List<String> sgNames = (List<String>) data.getOrDefault("securityGroups", new ArrayList<>());
+            for (String sgName : sgNames) {
+                CloudResource sg = resourceMap.get(sgName);
+                if (sg instanceof SecurityGroup) {
+                    db.getSecurityGroups().add((SecurityGroup) sg);
                 }
             }
         }
-        
-        // Then, establish all other relationships
-        for (Map<String, Object> resourceData : resources) {
-            String name = (String) resourceData.get("name");
-            if (name == null) continue;
+
+        if (resource instanceof Subnet) {
+            Subnet subnet = (Subnet) resource;
+            String vpcName = (String) data.get("vpc");
+            if (vpcName == null || !(resourceMap.get(vpcName) instanceof VPC)) {
+                throw new IllegalArgumentException(
+                    "Subnet '" + subnet.getName() + "' missing/invalid vpc");
+            }
+            VPC vpc = (VPC) resourceMap.get(vpcName);
+            // Due to containment, add subnet to VPC's subnets collection
+            vpc.getSubnets().add(subnet);
+        }
+
+        if (resource instanceof SecurityGroup) {
+            SecurityGroup sg = (SecurityGroup) resource;
+            String vpcName = (String) data.get("vpc");
+            if (vpcName == null || !(resourceMap.get(vpcName) instanceof VPC)) {
+                throw new IllegalArgumentException(
+                    "SecurityGroup '" + sg.getName() + "' missing/invalid vpc");
+            }
+            sg.setVpc((VPC) resourceMap.get(vpcName));
+        }
+
+        if (resource instanceof AutoScalingGroup) {
+            AutoScalingGroup asg = (AutoScalingGroup) resource;
             
-            CloudResource resource = resourceMap.get(name);
-            if (resource == null) continue;
+            // Set template (REQUIRED by metamodel)
+            String templateName = (String) data.get("template");
+            if (templateName == null || !(resourceMap.get(templateName) instanceof ComputeInstance)) {
+                throw new IllegalArgumentException(
+                    "AutoScalingGroup '" + asg.getName() + "' missing/invalid template");
+            }
+            asg.setTemplate((ComputeInstance) resourceMap.get(templateName));
             
-            establishResourceRelationships(resource, resourceData, resourceMap);
+            // Set subnets (REQUIRED - at least one)
+            @SuppressWarnings("unchecked")
+            List<String> subnetNames = (List<String>) data.getOrDefault("subnets", new ArrayList<>());
+            if (subnetNames.isEmpty()) {
+                throw new IllegalArgumentException(
+                    "AutoScalingGroup '" + asg.getName() + "' must have at least one subnet");
+            }
+            for (String subnetName : subnetNames) {
+                CloudResource subnet = resourceMap.get(subnetName);
+                if (subnet instanceof Subnet) {
+                    asg.getSubnets().add((Subnet) subnet);
+                }
+            }
+            
+            // Set security groups (REQUIRED - at least one)
+            @SuppressWarnings("unchecked")
+            List<String> sgNames = (List<String>) data.getOrDefault("securityGroups", new ArrayList<>());
+            if (sgNames.isEmpty()) {
+                throw new IllegalArgumentException(
+                    "AutoScalingGroup '" + asg.getName() + "' must have at least one security group");
+            }
+            for (String sgName : sgNames) {
+                CloudResource sg = resourceMap.get(sgName);
+                if (sg instanceof SecurityGroup) {
+                    asg.getSecurityGroups().add((SecurityGroup) sg);
+                }
+            }
+        }
+
+        if (resource instanceof LoadBalancer) {
+            LoadBalancer lb = (LoadBalancer) resource;
+            
+            // Set VPC (REQUIRED by metamodel)
+            String vpcName = (String) data.get("vpc");
+            if (vpcName == null || !(resourceMap.get(vpcName) instanceof VPC)) {
+                throw new IllegalArgumentException(
+                    "LoadBalancer '" + lb.getName() + "' missing/invalid vpc");
+            }
+            lb.setVpc((VPC) resourceMap.get(vpcName));
+
+            // Set subnets (REQUIRED - at least one)
+            @SuppressWarnings("unchecked")
+            List<String> subnetNames = (List<String>) data.getOrDefault("subnets", new ArrayList<>());
+            if (subnetNames.isEmpty()) {
+                throw new IllegalArgumentException(
+                    "LoadBalancer '" + lb.getName() + "' must have at least one subnet");
+            }
+            for (String subnetName : subnetNames) {
+                CloudResource subnet = resourceMap.get(subnetName);
+                if (subnet instanceof Subnet) {
+                    lb.getSubnets().add((Subnet) subnet);
+                }
+            }
+
+            @SuppressWarnings("unchecked")
+            List<String> sgNames = (List<String>) data.getOrDefault("securityGroups", new ArrayList<>());
+            for (String sgName : sgNames) {
+                CloudResource sg = resourceMap.get(sgName);
+                if (sg instanceof SecurityGroup) {
+                    lb.getSecurityGroups().add((SecurityGroup) sg);
+                }
+            }
+
+            @SuppressWarnings("unchecked")
+            List<String> instanceNames = (List<String>) data.getOrDefault("instances", new ArrayList<>());
+            for (String instanceName : instanceNames) {
+                CloudResource instance = resourceMap.get(instanceName);
+                if (instance instanceof ComputeInstance) {
+                    lb.getInstances().add((ComputeInstance) instance);
+                }
+            }
+
+            @SuppressWarnings("unchecked")
+            List<String> asgNames = (List<String>) data.getOrDefault("autoScalingGroups", new ArrayList<>());
+            for (String asgName : asgNames) {
+                CloudResource asg = resourceMap.get(asgName);
+                if (asg instanceof AutoScalingGroup) {
+                    lb.getAutoScalingGroups().add((AutoScalingGroup) asg);
+                }
+            }
         }
     }
-    
-    /**
-     * Establishes relationships for a specific resource.
-     */
-    private void establishResourceRelationships(
-            CloudResource resource,
-            Map<String, Object> data,
-            Map<String, CloudResource> resourceMap) {
-        
-        String typeStr = (String) data.get("type");
-        if (typeStr == null) return;
-        
-        ResourceType type = ResourceType.fromNlpString(typeStr);
-        
-        switch (type) {
-            case COMPUTE_INSTANCE:
-                ComputeInstance ci = (ComputeInstance) resource;
-                
-                // Link security groups (mandatory constraint)
-                @SuppressWarnings("unchecked")
-                List<String> sgNames = (List<String>) data.getOrDefault("securityGroups", new ArrayList<>());
-                for (String sgName : sgNames) {
-                    CloudResource sg = resourceMap.get(sgName);
-                    if (sg instanceof SecurityGroup) {
-                        ci.getSecurityGroups().add((SecurityGroup) sg);
-                    }
-                }
-                break;
-                
-            case DATABASE_INSTANCE:
-                DatabaseInstance db = (DatabaseInstance) resource;
-                
-                // Link security groups
-                @SuppressWarnings("unchecked")
-                List<String> dbSgNames = (List<String>) data.getOrDefault("securityGroups", new ArrayList<>());
-                for (String sgName : dbSgNames) {
-                    CloudResource sg = resourceMap.get(sgName);
-                    if (sg instanceof SecurityGroup) {
-                        db.getSecurityGroups().add((SecurityGroup) sg);
-                    }
-                }
-                break;
-                
-            case AUTO_SCALING_GROUP:
-                AutoScalingGroup asg = (AutoScalingGroup) resource;
-                
-                // Link template (mandatory constraint)
-                String templateName = (String) data.get("template");
-                if (templateName != null) {
-                    CloudResource template = resourceMap.get(templateName);
-                    if (template instanceof ComputeInstance) {
-                        asg.setTemplate((ComputeInstance) template);
-                    }
-                }
-                break;
-                
-            case FUNCTION:
-                Function func = (Function) resource;
-                
-                // Link IAM role
-                String roleName = (String) data.get("iamRole");
-                if (roleName != null) {
-                    CloudResource role = resourceMap.get(roleName);
-                    if (role instanceof IAMRole) {
-                        func.setIamRole((IAMRole) role);
-                    }
-                }
-                break;
-                
-            case NETWORK_INTERFACE:
-                NetworkInterface ni = (NetworkInterface) resource;
-                
-                // Note: NetworkInterface.subnet is changeable="false" in metamodel
-                // The subnet reference is set through EMF containment or bidirectional reference
-                // For now, validation ensures the subnet exists, but we don't set it here
-                // as it requires EMF eSet() API or proper containment setup
-                
-                // Link security groups
-                @SuppressWarnings("unchecked")
-                List<String> niSgNames = (List<String>) data.getOrDefault("securityGroups", new ArrayList<>());
-                for (String sgName : niSgNames) {
-                    CloudResource sg = resourceMap.get(sgName);
-                    if (sg instanceof SecurityGroup) {
-                        ni.getSecurityGroups().add((SecurityGroup) sg);
-                    }
-                }
-                break;
-        }
-    }
-    
-    /**
-     * Saves the model to XMI file.
-     */
+
     public void saveModel(Infrastructure infra, String filePath) throws IOException {
         Resource resource = resourceSet.createResource(URI.createFileURI(filePath));
         resource.getContents().add(infra);
-        resource.save(Collections.EMPTY_MAP);
+        resource.save(Collections.emptyMap());
     }
 }
