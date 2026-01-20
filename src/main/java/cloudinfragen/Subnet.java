@@ -31,7 +31,7 @@ public interface Subnet extends CloudResource {
 	 * @return the value of the '<em>Cidr</em>' attribute.
 	 * @see #setCidr(String)
 	 * @see cloudinfragen.CloudinfragenPackage#getSubnet_Cidr()
-	 * @model unique="false" required="true" ordered="false"
+	 * @model required="true"
 	 * @generated
 	 */
 	String getCidr();
@@ -53,7 +53,7 @@ public interface Subnet extends CloudResource {
 	 * @return the value of the '<em>Type Subnet</em>' attribute.
 	 * @see #setTypeSubnet(String)
 	 * @see cloudinfragen.CloudinfragenPackage#getSubnet_TypeSubnet()
-	 * @model unique="false" required="true" ordered="false"
+	 * @model required="true"
 	 * @generated
 	 */
 	String getTypeSubnet();
@@ -75,7 +75,7 @@ public interface Subnet extends CloudResource {
 	 * @return the value of the '<em>Availability Zone</em>' attribute.
 	 * @see #setAvailabilityZone(String)
 	 * @see cloudinfragen.CloudinfragenPackage#getSubnet_AvailabilityZone()
-	 * @model unique="false" ordered="false"
+	 * @model
 	 * @generated
 	 */
 	String getAvailabilityZone();
@@ -96,12 +96,23 @@ public interface Subnet extends CloudResource {
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @return the value of the '<em>Vpc</em>' container reference.
+	 * @see #setVpc(VPC)
 	 * @see cloudinfragen.CloudinfragenPackage#getSubnet_Vpc()
 	 * @see cloudinfragen.VPC#getSubnets
-	 * @model opposite="subnets" required="true" transient="false" changeable="false" ordered="false"
+	 * @model opposite="subnets" required="true" transient="false"
 	 * @generated
 	 */
 	VPC getVpc();
+
+	/**
+	 * Sets the value of the '{@link cloudinfragen.Subnet#getVpc <em>Vpc</em>}' container reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @param value the new value of the '<em>Vpc</em>' container reference.
+	 * @see #getVpc()
+	 * @generated
+	 */
+	void setVpc(VPC value);
 
 	/**
 	 * Returns the value of the '<em><b>Route Table</b></em>' reference.
@@ -109,11 +120,22 @@ public interface Subnet extends CloudResource {
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @return the value of the '<em>Route Table</em>' reference.
+	 * @see #setRouteTable(RouteTable)
 	 * @see cloudinfragen.CloudinfragenPackage#getSubnet_RouteTable()
 	 * @see cloudinfragen.RouteTable#getSubnets
-	 * @model opposite="subnets" changeable="false" ordered="false"
+	 * @model opposite="subnets"
 	 * @generated
 	 */
 	RouteTable getRouteTable();
+
+	/**
+	 * Sets the value of the '{@link cloudinfragen.Subnet#getRouteTable <em>Route Table</em>}' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @param value the new value of the '<em>Route Table</em>' reference.
+	 * @see #getRouteTable()
+	 * @generated
+	 */
+	void setRouteTable(RouteTable value);
 
 } // Subnet

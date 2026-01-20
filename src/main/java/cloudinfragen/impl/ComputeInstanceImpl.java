@@ -41,8 +41,8 @@ import org.eclipse.emf.ecore.util.InternalEList;
  *   <li>{@link cloudinfragen.impl.ComputeInstanceImpl#getOs <em>Os</em>}</li>
  *   <li>{@link cloudinfragen.impl.ComputeInstanceImpl#getKeypair <em>Keypair</em>}</li>
  *   <li>{@link cloudinfragen.impl.ComputeInstanceImpl#getSubnet <em>Subnet</em>}</li>
- *   <li>{@link cloudinfragen.impl.ComputeInstanceImpl#getVolumes <em>Volumes</em>}</li>
  *   <li>{@link cloudinfragen.impl.ComputeInstanceImpl#getSecurityGroups <em>Security Groups</em>}</li>
+ *   <li>{@link cloudinfragen.impl.ComputeInstanceImpl#getVolumes <em>Volumes</em>}</li>
  * </ul>
  *
  * @generated
@@ -169,16 +169,6 @@ public class ComputeInstanceImpl extends MinimalEObjectImpl.Container implements
 	protected Subnet subnet;
 
 	/**
-	 * The cached value of the '{@link #getVolumes() <em>Volumes</em>}' reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @see #getVolumes()
-	 * @generated
-	 * @ordered
-	 */
-	protected EList<Volume> volumes;
-
-	/**
 	 * The cached value of the '{@link #getSecurityGroups() <em>Security Groups</em>}' reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -187,6 +177,16 @@ public class ComputeInstanceImpl extends MinimalEObjectImpl.Container implements
 	 * @ordered
 	 */
 	protected EList<SecurityGroup> securityGroups;
+
+	/**
+	 * The cached value of the '{@link #getVolumes() <em>Volumes</em>}' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getVolumes()
+	 * @generated
+	 * @ordered
+	 */
+	protected EList<Volume> volumes;
 
 	/**
 	 * <!-- begin-user-doc -->
@@ -368,11 +368,11 @@ public class ComputeInstanceImpl extends MinimalEObjectImpl.Container implements
 	 * @generated
 	 */
 	@Override
-	public EList<Volume> getVolumes() {
-		if (volumes == null) {
-			volumes = new EObjectWithInverseResolvingEList<Volume>(Volume.class, this, CloudinfragenPackage.COMPUTE_INSTANCE__VOLUMES, CloudinfragenPackage.VOLUME__ATTACHED_TO);
-		}
-		return volumes;
+	public void setSubnet(Subnet newSubnet) {
+		Subnet oldSubnet = subnet;
+		subnet = newSubnet;
+		if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, CloudinfragenPackage.COMPUTE_INSTANCE__SUBNET, oldSubnet, subnet));
 	}
 
 	/**
@@ -386,6 +386,19 @@ public class ComputeInstanceImpl extends MinimalEObjectImpl.Container implements
 			securityGroups = new EObjectResolvingEList<SecurityGroup>(SecurityGroup.class, this, CloudinfragenPackage.COMPUTE_INSTANCE__SECURITY_GROUPS);
 		}
 		return securityGroups;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EList<Volume> getVolumes() {
+		if (volumes == null) {
+			volumes = new EObjectWithInverseResolvingEList<Volume>(Volume.class, this, CloudinfragenPackage.COMPUTE_INSTANCE__VOLUMES, CloudinfragenPackage.VOLUME__ATTACHED_TO);
+		}
+		return volumes;
 	}
 
 	/**
@@ -440,10 +453,10 @@ public class ComputeInstanceImpl extends MinimalEObjectImpl.Container implements
 			case CloudinfragenPackage.COMPUTE_INSTANCE__SUBNET:
 				if (resolve) return getSubnet();
 				return basicGetSubnet();
-			case CloudinfragenPackage.COMPUTE_INSTANCE__VOLUMES:
-				return getVolumes();
 			case CloudinfragenPackage.COMPUTE_INSTANCE__SECURITY_GROUPS:
 				return getSecurityGroups();
+			case CloudinfragenPackage.COMPUTE_INSTANCE__VOLUMES:
+				return getVolumes();
 		}
 		return super.eGet(featureID, resolve, coreType);
 	}
@@ -476,6 +489,17 @@ public class ComputeInstanceImpl extends MinimalEObjectImpl.Container implements
 			case CloudinfragenPackage.COMPUTE_INSTANCE__KEYPAIR:
 				setKeypair((String)newValue);
 				return;
+			case CloudinfragenPackage.COMPUTE_INSTANCE__SUBNET:
+				setSubnet((Subnet)newValue);
+				return;
+			case CloudinfragenPackage.COMPUTE_INSTANCE__SECURITY_GROUPS:
+				getSecurityGroups().clear();
+				getSecurityGroups().addAll((Collection<? extends SecurityGroup>)newValue);
+				return;
+			case CloudinfragenPackage.COMPUTE_INSTANCE__VOLUMES:
+				getVolumes().clear();
+				getVolumes().addAll((Collection<? extends Volume>)newValue);
+				return;
 		}
 		super.eSet(featureID, newValue);
 	}
@@ -506,6 +530,15 @@ public class ComputeInstanceImpl extends MinimalEObjectImpl.Container implements
 			case CloudinfragenPackage.COMPUTE_INSTANCE__KEYPAIR:
 				setKeypair(KEYPAIR_EDEFAULT);
 				return;
+			case CloudinfragenPackage.COMPUTE_INSTANCE__SUBNET:
+				setSubnet((Subnet)null);
+				return;
+			case CloudinfragenPackage.COMPUTE_INSTANCE__SECURITY_GROUPS:
+				getSecurityGroups().clear();
+				return;
+			case CloudinfragenPackage.COMPUTE_INSTANCE__VOLUMES:
+				getVolumes().clear();
+				return;
 		}
 		super.eUnset(featureID);
 	}
@@ -532,10 +565,10 @@ public class ComputeInstanceImpl extends MinimalEObjectImpl.Container implements
 				return KEYPAIR_EDEFAULT == null ? keypair != null : !KEYPAIR_EDEFAULT.equals(keypair);
 			case CloudinfragenPackage.COMPUTE_INSTANCE__SUBNET:
 				return subnet != null;
-			case CloudinfragenPackage.COMPUTE_INSTANCE__VOLUMES:
-				return volumes != null && !volumes.isEmpty();
 			case CloudinfragenPackage.COMPUTE_INSTANCE__SECURITY_GROUPS:
 				return securityGroups != null && !securityGroups.isEmpty();
+			case CloudinfragenPackage.COMPUTE_INSTANCE__VOLUMES:
+				return volumes != null && !volumes.isEmpty();
 		}
 		return super.eIsSet(featureID);
 	}

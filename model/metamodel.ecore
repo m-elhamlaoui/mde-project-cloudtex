@@ -3,204 +3,122 @@
     xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" name="cloudinfragen" nsURI="http://www.cloudinfragen.com/metamodel"
     nsPrefix="cloudinfragen">
   <eClassifiers xsi:type="ecore:EClass" name="Infrastructure">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="provider" ordered="false"
-        unique="false" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="resources" ordered="false"
-        upperBound="-1" eType="#//CloudResource" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="provider" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="resources" upperBound="-1"
+        eType="#//CloudResource" containment="true"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="CloudResource" abstract="true" interface="true">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="id" ordered="false" lowerBound="1"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" iD="true"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" ordered="false" unique="false"
-        lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="region" ordered="false"
-        unique="false" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="tags" ordered="false" upperBound="-1"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-  </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="ComputeInstance" eSuperTypes="#//CloudResource">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="os" ordered="false" unique="false"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="keypair" ordered="false"
-        unique="false" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="subnet" ordered="false"
-        unique="false" eType="#//Subnet" changeable="false"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="volumes" ordered="false"
-        upperBound="-1" eType="#//Volume" changeable="false" eOpposite="#//Volume/attachedTo"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="securityGroups" ordered="false"
-        lowerBound="1" upperBound="-1" eType="#//SecurityGroup" changeable="false"/>
-  </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="AutoScalingGroup" eSuperTypes="#//CloudResource">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="minSize" ordered="false"
-        unique="false" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"
-        defaultValueLiteral="1"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="maxSize" ordered="false"
-        unique="false" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"
-        defaultValueLiteral="1"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="desiredCapacity" ordered="false"
-        unique="false" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="template" ordered="false"
-        unique="false" lowerBound="1" eType="#//ComputeInstance"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="instances" ordered="false"
-        upperBound="-1" eType="#//ComputeInstance" changeable="false"/>
-  </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="Volume" eSuperTypes="#//CloudResource">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="size" ordered="false" unique="false"
-        lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="encrypted" ordered="false"
-        unique="false" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
-        defaultValueLiteral="false"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="attachedTo" ordered="false"
-        unique="false" eType="#//ComputeInstance" changeable="false" eOpposite="#//ComputeInstance/volumes"/>
-  </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="StorageBucket" eSuperTypes="#//CloudResource">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="versioning" ordered="false"
-        unique="false" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
-        defaultValueLiteral="false"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="publicAccess" ordered="false"
-        unique="false" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
-        defaultValueLiteral="false"/>
-  </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="FileSystem" eSuperTypes="#//CloudResource">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="mountPoint" ordered="false"
-        unique="false" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="capacityGB" ordered="false"
-        unique="false" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="encrypted" ordered="false"
-        unique="false" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
-        defaultValueLiteral="false"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="id" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
+        iD="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="region" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="tags" upperBound="-1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="VPC" eSuperTypes="#//CloudResource">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="cidrBlock" ordered="false"
-        unique="false" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="subnets" ordered="false"
-        lowerBound="1" upperBound="-1" eType="#//Subnet" containment="true" eOpposite="#//Subnet/vpc"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="routeTables" ordered="false"
-        upperBound="-1" eType="#//RouteTable" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="cidrBlock" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="enableDnsSupport" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+        defaultValueLiteral="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="enableDnsHostnames" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+        defaultValueLiteral="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="subnets" lowerBound="1"
+        upperBound="-1" eType="#//Subnet" containment="true" eOpposite="#//Subnet/vpc"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="routeTables" upperBound="-1"
+        eType="#//RouteTable" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="securityGroups" upperBound="-1"
+        eType="#//SecurityGroup" eOpposite="#//SecurityGroup/vpc"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Subnet" eSuperTypes="#//CloudResource">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="cidr" ordered="false" unique="false"
-        lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="typeSubnet" ordered="false"
-        unique="false" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="availabilityZone" ordered="false"
-        unique="false" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="vpc" ordered="false" unique="false"
-        lowerBound="1" eType="#//VPC" changeable="false" eOpposite="#//VPC/subnets"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="routeTable" ordered="false"
-        unique="false" eType="#//RouteTable" changeable="false" eOpposite="#//RouteTable/subnets"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="cidr" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="typeSubnet" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="availabilityZone" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="vpc" lowerBound="1" eType="#//VPC"
+        eOpposite="#//VPC/subnets"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="routeTable" eType="#//RouteTable"
+        eOpposite="#//RouteTable/subnets"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="RouteTable" eSuperTypes="#//CloudResource">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="routes" ordered="false"
-        unique="false" upperBound="-1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="subnets" ordered="false"
-        upperBound="-1" eType="#//Subnet" changeable="false" eOpposite="#//Subnet/routeTable"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="routes" upperBound="-1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="subnets" upperBound="-1"
+        eType="#//Subnet" eOpposite="#//Subnet/routeTable"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="SecurityGroup" eSuperTypes="#//CloudResource">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="inboundRules" ordered="false"
-        unique="false" upperBound="-1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="outboundRules" ordered="false"
-        unique="false" upperBound="-1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="inboundRules" upperBound="-1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="outboundRules" upperBound="-1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="vpc" lowerBound="1" eType="#//VPC"
+        eOpposite="#//VPC/securityGroups"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ComputeInstance" eSuperTypes="#//CloudResource">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="os" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="keypair" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="subnet" lowerBound="1"
+        eType="#//Subnet"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="securityGroups" lowerBound="1"
+        upperBound="-1" eType="#//SecurityGroup"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="volumes" upperBound="-1"
+        eType="#//Volume" eOpposite="#//Volume/attachedTo"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="AutoScalingGroup" eSuperTypes="#//CloudResource">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="minSize" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="maxSize" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="desiredCapacity" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="template" lowerBound="1"
+        eType="#//ComputeInstance"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="instances" upperBound="-1"
+        eType="#//ComputeInstance"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="subnets" lowerBound="1"
+        upperBound="-1" eType="#//Subnet"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="securityGroups" lowerBound="1"
+        upperBound="-1" eType="#//SecurityGroup"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="LoadBalancer" eSuperTypes="#//CloudResource">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="type" ordered="false" unique="false"
-        lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="autoScalingGroups" ordered="false"
-        upperBound="-1" eType="#//AutoScalingGroup" changeable="false"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="instances" ordered="false"
-        upperBound="-1" eType="#//ComputeInstance" changeable="false"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="subnets" ordered="false"
-        upperBound="-1" eType="#//Subnet" changeable="false"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="type" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="vpc" lowerBound="1" eType="#//VPC"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="subnets" lowerBound="1"
+        upperBound="-1" eType="#//Subnet"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="securityGroups" upperBound="-1"
+        eType="#//SecurityGroup"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="instances" upperBound="-1"
+        eType="#//ComputeInstance"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="autoScalingGroups" upperBound="-1"
+        eType="#//AutoScalingGroup"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="IAMEntity" eSuperTypes="#//CloudResource">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="entityType" ordered="false"
-        unique="false" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="actions" ordered="false"
-        unique="false" upperBound="-1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="resources" ordered="false"
-        unique="false" upperBound="-1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="assumeRolePolicy" ordered="false"
-        unique="false" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Volume" eSuperTypes="#//CloudResource">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="size" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="encrypted" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="volumeType" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="attachedTo" eType="#//ComputeInstance"
+        eOpposite="#//ComputeInstance/volumes"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="ContainerService" eSuperTypes="#//CloudResource">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="clusterName" ordered="false"
-        unique="false" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="numberOfContainers" ordered="false"
-        unique="false" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"
-        defaultValueLiteral="1"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="image" ordered="false"
-        unique="false" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="subnets" ordered="false"
-        upperBound="-1" eType="#//Subnet" changeable="false"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="securityGroups" ordered="false"
-        upperBound="-1" eType="#//SecurityGroup" changeable="false"/>
-  </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="Function" eSuperTypes="#//CloudResource">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="runtime" ordered="false"
-        unique="false" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="trigger" ordered="false"
-        unique="false" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="iamRole" ordered="false"
-        unique="false" eType="#//IAMRole"/>
+  <eClassifiers xsi:type="ecore:EClass" name="StorageBucket" eSuperTypes="#//CloudResource">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="versioning" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="publicAccess" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="encrypted" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="DatabaseInstance" eSuperTypes="#//CloudResource">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="engine" ordered="false"
-        unique="false" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="version" ordered="false"
-        unique="false" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="storageSize" ordered="false"
-        unique="false" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="multiAZ" ordered="false"
-        unique="false" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
-        defaultValueLiteral="false"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="subnet" ordered="false"
-        unique="false" eType="#//Subnet" changeable="false"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="securityGroups" ordered="false"
-        upperBound="-1" eType="#//SecurityGroup" changeable="false"/>
-  </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="NoSQLDatabase" eSuperTypes="#//CloudResource">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="engine" ordered="false"
-        unique="false" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="throughputCapacity" ordered="false"
-        unique="false" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="replicaCount" ordered="false"
-        unique="false" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
-  </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="NetworkInterface" eSuperTypes="#//CloudResource">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="privateIP" ordered="false"
-        unique="false" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="publicIP" ordered="false"
-        unique="false" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="subnet" ordered="false"
-        unique="false" lowerBound="1" eType="#//Subnet" changeable="false"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="securityGroups" ordered="false"
-        upperBound="-1" eType="#//SecurityGroup" changeable="false"/>
-  </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="IAMRole" eSuperTypes="#//CloudResource">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="assumeRolePolicy" ordered="false"
-        unique="false" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="policies" ordered="false"
-        upperBound="-1" eType="#//IAMPolicy" changeable="false"/>
-  </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="IAMPolicy" eSuperTypes="#//CloudResource">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="actions" ordered="false"
-        unique="false" upperBound="-1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="resources" ordered="false"
-        unique="false" upperBound="-1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-  </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="Secret" eSuperTypes="#//CloudResource">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="key" ordered="false" unique="false"
-        lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="encrypted" ordered="false"
-        unique="false" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
-        defaultValueLiteral="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="engine" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="version" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="storageSize" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="multiAZ" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="subnet" eType="#//Subnet"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="securityGroups" upperBound="-1"
+        eType="#//SecurityGroup"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="MonitoringService" eSuperTypes="#//CloudResource">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="metrics" ordered="false"
-        unique="false" upperBound="-1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="alerts" ordered="false"
-        unique="false" upperBound="-1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="monitoredResources" ordered="false"
-        unique="false" upperBound="-1" eType="#//CloudResource" changeable="false"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="metrics" upperBound="-1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="alerts" upperBound="-1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="monitoredResources" upperBound="-1"
+        eType="#//CloudResource"/>
   </eClassifiers>
 </ecore:EPackage>

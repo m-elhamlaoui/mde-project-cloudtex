@@ -76,26 +76,6 @@ public class CloudinfragenAdapterFactory extends AdapterFactoryImpl {
 				return createCloudResourceAdapter();
 			}
 			@Override
-			public Adapter caseComputeInstance(ComputeInstance object) {
-				return createComputeInstanceAdapter();
-			}
-			@Override
-			public Adapter caseAutoScalingGroup(AutoScalingGroup object) {
-				return createAutoScalingGroupAdapter();
-			}
-			@Override
-			public Adapter caseVolume(Volume object) {
-				return createVolumeAdapter();
-			}
-			@Override
-			public Adapter caseStorageBucket(StorageBucket object) {
-				return createStorageBucketAdapter();
-			}
-			@Override
-			public Adapter caseFileSystem(FileSystem object) {
-				return createFileSystemAdapter();
-			}
-			@Override
 			public Adapter caseVPC(VPC object) {
 				return createVPCAdapter();
 			}
@@ -112,44 +92,28 @@ public class CloudinfragenAdapterFactory extends AdapterFactoryImpl {
 				return createSecurityGroupAdapter();
 			}
 			@Override
+			public Adapter caseComputeInstance(ComputeInstance object) {
+				return createComputeInstanceAdapter();
+			}
+			@Override
+			public Adapter caseAutoScalingGroup(AutoScalingGroup object) {
+				return createAutoScalingGroupAdapter();
+			}
+			@Override
 			public Adapter caseLoadBalancer(LoadBalancer object) {
 				return createLoadBalancerAdapter();
 			}
 			@Override
-			public Adapter caseIAMEntity(IAMEntity object) {
-				return createIAMEntityAdapter();
+			public Adapter caseVolume(Volume object) {
+				return createVolumeAdapter();
 			}
 			@Override
-			public Adapter caseContainerService(ContainerService object) {
-				return createContainerServiceAdapter();
-			}
-			@Override
-			public Adapter caseFunction(Function object) {
-				return createFunctionAdapter();
+			public Adapter caseStorageBucket(StorageBucket object) {
+				return createStorageBucketAdapter();
 			}
 			@Override
 			public Adapter caseDatabaseInstance(DatabaseInstance object) {
 				return createDatabaseInstanceAdapter();
-			}
-			@Override
-			public Adapter caseNoSQLDatabase(NoSQLDatabase object) {
-				return createNoSQLDatabaseAdapter();
-			}
-			@Override
-			public Adapter caseNetworkInterface(NetworkInterface object) {
-				return createNetworkInterfaceAdapter();
-			}
-			@Override
-			public Adapter caseIAMRole(IAMRole object) {
-				return createIAMRoleAdapter();
-			}
-			@Override
-			public Adapter caseIAMPolicy(IAMPolicy object) {
-				return createIAMPolicyAdapter();
-			}
-			@Override
-			public Adapter caseSecret(Secret object) {
-				return createSecretAdapter();
 			}
 			@Override
 			public Adapter caseMonitoringService(MonitoringService object) {
@@ -200,76 +164,6 @@ public class CloudinfragenAdapterFactory extends AdapterFactoryImpl {
 	 * @generated
 	 */
 	public Adapter createCloudResourceAdapter() {
-		return null;
-	}
-
-	/**
-	 * Creates a new adapter for an object of class '{@link cloudinfragen.ComputeInstance <em>Compute Instance</em>}'.
-	 * <!-- begin-user-doc -->
-	 * This default implementation returns null so that we can easily ignore cases;
-	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
-	 * <!-- end-user-doc -->
-	 * @return the new adapter.
-	 * @see cloudinfragen.ComputeInstance
-	 * @generated
-	 */
-	public Adapter createComputeInstanceAdapter() {
-		return null;
-	}
-
-	/**
-	 * Creates a new adapter for an object of class '{@link cloudinfragen.AutoScalingGroup <em>Auto Scaling Group</em>}'.
-	 * <!-- begin-user-doc -->
-	 * This default implementation returns null so that we can easily ignore cases;
-	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
-	 * <!-- end-user-doc -->
-	 * @return the new adapter.
-	 * @see cloudinfragen.AutoScalingGroup
-	 * @generated
-	 */
-	public Adapter createAutoScalingGroupAdapter() {
-		return null;
-	}
-
-	/**
-	 * Creates a new adapter for an object of class '{@link cloudinfragen.Volume <em>Volume</em>}'.
-	 * <!-- begin-user-doc -->
-	 * This default implementation returns null so that we can easily ignore cases;
-	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
-	 * <!-- end-user-doc -->
-	 * @return the new adapter.
-	 * @see cloudinfragen.Volume
-	 * @generated
-	 */
-	public Adapter createVolumeAdapter() {
-		return null;
-	}
-
-	/**
-	 * Creates a new adapter for an object of class '{@link cloudinfragen.StorageBucket <em>Storage Bucket</em>}'.
-	 * <!-- begin-user-doc -->
-	 * This default implementation returns null so that we can easily ignore cases;
-	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
-	 * <!-- end-user-doc -->
-	 * @return the new adapter.
-	 * @see cloudinfragen.StorageBucket
-	 * @generated
-	 */
-	public Adapter createStorageBucketAdapter() {
-		return null;
-	}
-
-	/**
-	 * Creates a new adapter for an object of class '{@link cloudinfragen.FileSystem <em>File System</em>}'.
-	 * <!-- begin-user-doc -->
-	 * This default implementation returns null so that we can easily ignore cases;
-	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
-	 * <!-- end-user-doc -->
-	 * @return the new adapter.
-	 * @see cloudinfragen.FileSystem
-	 * @generated
-	 */
-	public Adapter createFileSystemAdapter() {
 		return null;
 	}
 
@@ -330,6 +224,34 @@ public class CloudinfragenAdapterFactory extends AdapterFactoryImpl {
 	}
 
 	/**
+	 * Creates a new adapter for an object of class '{@link cloudinfragen.ComputeInstance <em>Compute Instance</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see cloudinfragen.ComputeInstance
+	 * @generated
+	 */
+	public Adapter createComputeInstanceAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link cloudinfragen.AutoScalingGroup <em>Auto Scaling Group</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see cloudinfragen.AutoScalingGroup
+	 * @generated
+	 */
+	public Adapter createAutoScalingGroupAdapter() {
+		return null;
+	}
+
+	/**
 	 * Creates a new adapter for an object of class '{@link cloudinfragen.LoadBalancer <em>Load Balancer</em>}'.
 	 * <!-- begin-user-doc -->
 	 * This default implementation returns null so that we can easily ignore cases;
@@ -344,44 +266,30 @@ public class CloudinfragenAdapterFactory extends AdapterFactoryImpl {
 	}
 
 	/**
-	 * Creates a new adapter for an object of class '{@link cloudinfragen.IAMEntity <em>IAM Entity</em>}'.
+	 * Creates a new adapter for an object of class '{@link cloudinfragen.Volume <em>Volume</em>}'.
 	 * <!-- begin-user-doc -->
 	 * This default implementation returns null so that we can easily ignore cases;
 	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
 	 * <!-- end-user-doc -->
 	 * @return the new adapter.
-	 * @see cloudinfragen.IAMEntity
+	 * @see cloudinfragen.Volume
 	 * @generated
 	 */
-	public Adapter createIAMEntityAdapter() {
+	public Adapter createVolumeAdapter() {
 		return null;
 	}
 
 	/**
-	 * Creates a new adapter for an object of class '{@link cloudinfragen.ContainerService <em>Container Service</em>}'.
+	 * Creates a new adapter for an object of class '{@link cloudinfragen.StorageBucket <em>Storage Bucket</em>}'.
 	 * <!-- begin-user-doc -->
 	 * This default implementation returns null so that we can easily ignore cases;
 	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
 	 * <!-- end-user-doc -->
 	 * @return the new adapter.
-	 * @see cloudinfragen.ContainerService
+	 * @see cloudinfragen.StorageBucket
 	 * @generated
 	 */
-	public Adapter createContainerServiceAdapter() {
-		return null;
-	}
-
-	/**
-	 * Creates a new adapter for an object of class '{@link cloudinfragen.Function <em>Function</em>}'.
-	 * <!-- begin-user-doc -->
-	 * This default implementation returns null so that we can easily ignore cases;
-	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
-	 * <!-- end-user-doc -->
-	 * @return the new adapter.
-	 * @see cloudinfragen.Function
-	 * @generated
-	 */
-	public Adapter createFunctionAdapter() {
+	public Adapter createStorageBucketAdapter() {
 		return null;
 	}
 
@@ -396,76 +304,6 @@ public class CloudinfragenAdapterFactory extends AdapterFactoryImpl {
 	 * @generated
 	 */
 	public Adapter createDatabaseInstanceAdapter() {
-		return null;
-	}
-
-	/**
-	 * Creates a new adapter for an object of class '{@link cloudinfragen.NoSQLDatabase <em>No SQL Database</em>}'.
-	 * <!-- begin-user-doc -->
-	 * This default implementation returns null so that we can easily ignore cases;
-	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
-	 * <!-- end-user-doc -->
-	 * @return the new adapter.
-	 * @see cloudinfragen.NoSQLDatabase
-	 * @generated
-	 */
-	public Adapter createNoSQLDatabaseAdapter() {
-		return null;
-	}
-
-	/**
-	 * Creates a new adapter for an object of class '{@link cloudinfragen.NetworkInterface <em>Network Interface</em>}'.
-	 * <!-- begin-user-doc -->
-	 * This default implementation returns null so that we can easily ignore cases;
-	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
-	 * <!-- end-user-doc -->
-	 * @return the new adapter.
-	 * @see cloudinfragen.NetworkInterface
-	 * @generated
-	 */
-	public Adapter createNetworkInterfaceAdapter() {
-		return null;
-	}
-
-	/**
-	 * Creates a new adapter for an object of class '{@link cloudinfragen.IAMRole <em>IAM Role</em>}'.
-	 * <!-- begin-user-doc -->
-	 * This default implementation returns null so that we can easily ignore cases;
-	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
-	 * <!-- end-user-doc -->
-	 * @return the new adapter.
-	 * @see cloudinfragen.IAMRole
-	 * @generated
-	 */
-	public Adapter createIAMRoleAdapter() {
-		return null;
-	}
-
-	/**
-	 * Creates a new adapter for an object of class '{@link cloudinfragen.IAMPolicy <em>IAM Policy</em>}'.
-	 * <!-- begin-user-doc -->
-	 * This default implementation returns null so that we can easily ignore cases;
-	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
-	 * <!-- end-user-doc -->
-	 * @return the new adapter.
-	 * @see cloudinfragen.IAMPolicy
-	 * @generated
-	 */
-	public Adapter createIAMPolicyAdapter() {
-		return null;
-	}
-
-	/**
-	 * Creates a new adapter for an object of class '{@link cloudinfragen.Secret <em>Secret</em>}'.
-	 * <!-- begin-user-doc -->
-	 * This default implementation returns null so that we can easily ignore cases;
-	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
-	 * <!-- end-user-doc -->
-	 * @return the new adapter.
-	 * @see cloudinfragen.Secret
-	 * @generated
-	 */
-	public Adapter createSecretAdapter() {
 		return null;
 	}
 

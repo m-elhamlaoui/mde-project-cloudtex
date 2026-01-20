@@ -4,6 +4,7 @@ package cloudinfragen.impl;
 
 import cloudinfragen.CloudinfragenPackage;
 import cloudinfragen.RouteTable;
+import cloudinfragen.SecurityGroup;
 import cloudinfragen.Subnet;
 import cloudinfragen.VPC;
 
@@ -23,6 +24,7 @@ import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
 import org.eclipse.emf.ecore.util.EDataTypeUniqueEList;
 import org.eclipse.emf.ecore.util.EObjectContainmentEList;
 import org.eclipse.emf.ecore.util.EObjectContainmentWithInverseEList;
+import org.eclipse.emf.ecore.util.EObjectWithInverseResolvingEList;
 import org.eclipse.emf.ecore.util.InternalEList;
 
 /**
@@ -38,8 +40,11 @@ import org.eclipse.emf.ecore.util.InternalEList;
  *   <li>{@link cloudinfragen.impl.VPCImpl#getRegion <em>Region</em>}</li>
  *   <li>{@link cloudinfragen.impl.VPCImpl#getTags <em>Tags</em>}</li>
  *   <li>{@link cloudinfragen.impl.VPCImpl#getCidrBlock <em>Cidr Block</em>}</li>
+ *   <li>{@link cloudinfragen.impl.VPCImpl#isEnableDnsSupport <em>Enable Dns Support</em>}</li>
+ *   <li>{@link cloudinfragen.impl.VPCImpl#isEnableDnsHostnames <em>Enable Dns Hostnames</em>}</li>
  *   <li>{@link cloudinfragen.impl.VPCImpl#getSubnets <em>Subnets</em>}</li>
  *   <li>{@link cloudinfragen.impl.VPCImpl#getRouteTables <em>Route Tables</em>}</li>
+ *   <li>{@link cloudinfragen.impl.VPCImpl#getSecurityGroups <em>Security Groups</em>}</li>
  * </ul>
  *
  * @generated
@@ -136,6 +141,46 @@ public class VPCImpl extends MinimalEObjectImpl.Container implements VPC {
 	protected String cidrBlock = CIDR_BLOCK_EDEFAULT;
 
 	/**
+	 * The default value of the '{@link #isEnableDnsSupport() <em>Enable Dns Support</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #isEnableDnsSupport()
+	 * @generated
+	 * @ordered
+	 */
+	protected static final boolean ENABLE_DNS_SUPPORT_EDEFAULT = true;
+
+	/**
+	 * The cached value of the '{@link #isEnableDnsSupport() <em>Enable Dns Support</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #isEnableDnsSupport()
+	 * @generated
+	 * @ordered
+	 */
+	protected boolean enableDnsSupport = ENABLE_DNS_SUPPORT_EDEFAULT;
+
+	/**
+	 * The default value of the '{@link #isEnableDnsHostnames() <em>Enable Dns Hostnames</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #isEnableDnsHostnames()
+	 * @generated
+	 * @ordered
+	 */
+	protected static final boolean ENABLE_DNS_HOSTNAMES_EDEFAULT = true;
+
+	/**
+	 * The cached value of the '{@link #isEnableDnsHostnames() <em>Enable Dns Hostnames</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #isEnableDnsHostnames()
+	 * @generated
+	 * @ordered
+	 */
+	protected boolean enableDnsHostnames = ENABLE_DNS_HOSTNAMES_EDEFAULT;
+
+	/**
 	 * The cached value of the '{@link #getSubnets() <em>Subnets</em>}' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -154,6 +199,16 @@ public class VPCImpl extends MinimalEObjectImpl.Container implements VPC {
 	 * @ordered
 	 */
 	protected EList<RouteTable> routeTables;
+
+	/**
+	 * The cached value of the '{@link #getSecurityGroups() <em>Security Groups</em>}' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getSecurityGroups()
+	 * @generated
+	 * @ordered
+	 */
+	protected EList<SecurityGroup> securityGroups;
 
 	/**
 	 * <!-- begin-user-doc -->
@@ -285,6 +340,52 @@ public class VPCImpl extends MinimalEObjectImpl.Container implements VPC {
 	 * @generated
 	 */
 	@Override
+	public boolean isEnableDnsSupport() {
+		return enableDnsSupport;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void setEnableDnsSupport(boolean newEnableDnsSupport) {
+		boolean oldEnableDnsSupport = enableDnsSupport;
+		enableDnsSupport = newEnableDnsSupport;
+		if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, CloudinfragenPackage.VPC__ENABLE_DNS_SUPPORT, oldEnableDnsSupport, enableDnsSupport));
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public boolean isEnableDnsHostnames() {
+		return enableDnsHostnames;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void setEnableDnsHostnames(boolean newEnableDnsHostnames) {
+		boolean oldEnableDnsHostnames = enableDnsHostnames;
+		enableDnsHostnames = newEnableDnsHostnames;
+		if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, CloudinfragenPackage.VPC__ENABLE_DNS_HOSTNAMES, oldEnableDnsHostnames, enableDnsHostnames));
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public EList<Subnet> getSubnets() {
 		if (subnets == null) {
 			subnets = new EObjectContainmentWithInverseEList<Subnet>(Subnet.class, this, CloudinfragenPackage.VPC__SUBNETS, CloudinfragenPackage.SUBNET__VPC);
@@ -310,12 +411,27 @@ public class VPCImpl extends MinimalEObjectImpl.Container implements VPC {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
+	@Override
+	public EList<SecurityGroup> getSecurityGroups() {
+		if (securityGroups == null) {
+			securityGroups = new EObjectWithInverseResolvingEList<SecurityGroup>(SecurityGroup.class, this, CloudinfragenPackage.VPC__SECURITY_GROUPS, CloudinfragenPackage.SECURITY_GROUP__VPC);
+		}
+		return securityGroups;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
 	@SuppressWarnings("unchecked")
 	@Override
 	public NotificationChain eInverseAdd(InternalEObject otherEnd, int featureID, NotificationChain msgs) {
 		switch (featureID) {
 			case CloudinfragenPackage.VPC__SUBNETS:
 				return ((InternalEList<InternalEObject>)(InternalEList<?>)getSubnets()).basicAdd(otherEnd, msgs);
+			case CloudinfragenPackage.VPC__SECURITY_GROUPS:
+				return ((InternalEList<InternalEObject>)(InternalEList<?>)getSecurityGroups()).basicAdd(otherEnd, msgs);
 		}
 		return super.eInverseAdd(otherEnd, featureID, msgs);
 	}
@@ -332,6 +448,8 @@ public class VPCImpl extends MinimalEObjectImpl.Container implements VPC {
 				return ((InternalEList<?>)getSubnets()).basicRemove(otherEnd, msgs);
 			case CloudinfragenPackage.VPC__ROUTE_TABLES:
 				return ((InternalEList<?>)getRouteTables()).basicRemove(otherEnd, msgs);
+			case CloudinfragenPackage.VPC__SECURITY_GROUPS:
+				return ((InternalEList<?>)getSecurityGroups()).basicRemove(otherEnd, msgs);
 		}
 		return super.eInverseRemove(otherEnd, featureID, msgs);
 	}
@@ -354,10 +472,16 @@ public class VPCImpl extends MinimalEObjectImpl.Container implements VPC {
 				return getTags();
 			case CloudinfragenPackage.VPC__CIDR_BLOCK:
 				return getCidrBlock();
+			case CloudinfragenPackage.VPC__ENABLE_DNS_SUPPORT:
+				return isEnableDnsSupport();
+			case CloudinfragenPackage.VPC__ENABLE_DNS_HOSTNAMES:
+				return isEnableDnsHostnames();
 			case CloudinfragenPackage.VPC__SUBNETS:
 				return getSubnets();
 			case CloudinfragenPackage.VPC__ROUTE_TABLES:
 				return getRouteTables();
+			case CloudinfragenPackage.VPC__SECURITY_GROUPS:
+				return getSecurityGroups();
 		}
 		return super.eGet(featureID, resolve, coreType);
 	}
@@ -387,6 +511,12 @@ public class VPCImpl extends MinimalEObjectImpl.Container implements VPC {
 			case CloudinfragenPackage.VPC__CIDR_BLOCK:
 				setCidrBlock((String)newValue);
 				return;
+			case CloudinfragenPackage.VPC__ENABLE_DNS_SUPPORT:
+				setEnableDnsSupport((Boolean)newValue);
+				return;
+			case CloudinfragenPackage.VPC__ENABLE_DNS_HOSTNAMES:
+				setEnableDnsHostnames((Boolean)newValue);
+				return;
 			case CloudinfragenPackage.VPC__SUBNETS:
 				getSubnets().clear();
 				getSubnets().addAll((Collection<? extends Subnet>)newValue);
@@ -394,6 +524,10 @@ public class VPCImpl extends MinimalEObjectImpl.Container implements VPC {
 			case CloudinfragenPackage.VPC__ROUTE_TABLES:
 				getRouteTables().clear();
 				getRouteTables().addAll((Collection<? extends RouteTable>)newValue);
+				return;
+			case CloudinfragenPackage.VPC__SECURITY_GROUPS:
+				getSecurityGroups().clear();
+				getSecurityGroups().addAll((Collection<? extends SecurityGroup>)newValue);
 				return;
 		}
 		super.eSet(featureID, newValue);
@@ -422,11 +556,20 @@ public class VPCImpl extends MinimalEObjectImpl.Container implements VPC {
 			case CloudinfragenPackage.VPC__CIDR_BLOCK:
 				setCidrBlock(CIDR_BLOCK_EDEFAULT);
 				return;
+			case CloudinfragenPackage.VPC__ENABLE_DNS_SUPPORT:
+				setEnableDnsSupport(ENABLE_DNS_SUPPORT_EDEFAULT);
+				return;
+			case CloudinfragenPackage.VPC__ENABLE_DNS_HOSTNAMES:
+				setEnableDnsHostnames(ENABLE_DNS_HOSTNAMES_EDEFAULT);
+				return;
 			case CloudinfragenPackage.VPC__SUBNETS:
 				getSubnets().clear();
 				return;
 			case CloudinfragenPackage.VPC__ROUTE_TABLES:
 				getRouteTables().clear();
+				return;
+			case CloudinfragenPackage.VPC__SECURITY_GROUPS:
+				getSecurityGroups().clear();
 				return;
 		}
 		super.eUnset(featureID);
@@ -450,10 +593,16 @@ public class VPCImpl extends MinimalEObjectImpl.Container implements VPC {
 				return tags != null && !tags.isEmpty();
 			case CloudinfragenPackage.VPC__CIDR_BLOCK:
 				return CIDR_BLOCK_EDEFAULT == null ? cidrBlock != null : !CIDR_BLOCK_EDEFAULT.equals(cidrBlock);
+			case CloudinfragenPackage.VPC__ENABLE_DNS_SUPPORT:
+				return enableDnsSupport != ENABLE_DNS_SUPPORT_EDEFAULT;
+			case CloudinfragenPackage.VPC__ENABLE_DNS_HOSTNAMES:
+				return enableDnsHostnames != ENABLE_DNS_HOSTNAMES_EDEFAULT;
 			case CloudinfragenPackage.VPC__SUBNETS:
 				return subnets != null && !subnets.isEmpty();
 			case CloudinfragenPackage.VPC__ROUTE_TABLES:
 				return routeTables != null && !routeTables.isEmpty();
+			case CloudinfragenPackage.VPC__SECURITY_GROUPS:
+				return securityGroups != null && !securityGroups.isEmpty();
 		}
 		return super.eIsSet(featureID);
 	}
@@ -478,6 +627,10 @@ public class VPCImpl extends MinimalEObjectImpl.Container implements VPC {
 		result.append(tags);
 		result.append(", cidrBlock: ");
 		result.append(cidrBlock);
+		result.append(", enableDnsSupport: ");
+		result.append(enableDnsSupport);
+		result.append(", enableDnsHostnames: ");
+		result.append(enableDnsHostnames);
 		result.append(')');
 		return result.toString();
 	}

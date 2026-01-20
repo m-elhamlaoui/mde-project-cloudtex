@@ -16,113 +16,77 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//CloudResource/region"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//CloudResource/tags"/>
     </genClasses>
-    <genClasses ecoreClass="metamodel.ecore#//ComputeInstance">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//ComputeInstance/os"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//ComputeInstance/keypair"/>
-      <genFeatures property="Readonly" notify="false" createChild="false" ecoreFeature="ecore:EReference metamodel.ecore#//ComputeInstance/subnet"/>
-      <genFeatures property="Readonly" notify="false" createChild="false" ecoreFeature="ecore:EReference metamodel.ecore#//ComputeInstance/volumes"/>
-      <genFeatures property="Readonly" notify="false" createChild="false" ecoreFeature="ecore:EReference metamodel.ecore#//ComputeInstance/securityGroups"/>
-    </genClasses>
-    <genClasses ecoreClass="metamodel.ecore#//AutoScalingGroup">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//AutoScalingGroup/minSize"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//AutoScalingGroup/maxSize"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//AutoScalingGroup/desiredCapacity"/>
-      <genFeatures property="Readonly" notify="false" createChild="false" ecoreFeature="ecore:EReference metamodel.ecore#//AutoScalingGroup/template"/>
-      <genFeatures property="Readonly" notify="false" createChild="false" ecoreFeature="ecore:EReference metamodel.ecore#//AutoScalingGroup/instances"/>
-    </genClasses>
-    <genClasses ecoreClass="metamodel.ecore#//Volume">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//Volume/size"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//Volume/encrypted"/>
-      <genFeatures property="Readonly" notify="false" createChild="false" ecoreFeature="ecore:EReference metamodel.ecore#//Volume/attachedTo"/>
-    </genClasses>
-    <genClasses ecoreClass="metamodel.ecore#//StorageBucket">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//StorageBucket/versioning"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//StorageBucket/publicAccess"/>
-    </genClasses>
-    <genClasses ecoreClass="metamodel.ecore#//FileSystem">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//FileSystem/mountPoint"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//FileSystem/capacityGB"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//FileSystem/encrypted"/>
-    </genClasses>
     <genClasses ecoreClass="metamodel.ecore#//VPC">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//VPC/cidrBlock"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//VPC/enableDnsSupport"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//VPC/enableDnsHostnames"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference metamodel.ecore#//VPC/subnets"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference metamodel.ecore#//VPC/routeTables"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference metamodel.ecore#//VPC/securityGroups"/>
     </genClasses>
     <genClasses ecoreClass="metamodel.ecore#//Subnet">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//Subnet/cidr"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//Subnet/typeSubnet"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//Subnet/availabilityZone"/>
       <genFeatures property="None" notify="false" createChild="false" ecoreFeature="ecore:EReference metamodel.ecore#//Subnet/vpc"/>
-      <genFeatures property="Readonly" notify="false" createChild="false" ecoreFeature="ecore:EReference metamodel.ecore#//Subnet/routeTable"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference metamodel.ecore#//Subnet/routeTable"/>
     </genClasses>
     <genClasses ecoreClass="metamodel.ecore#//RouteTable">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//RouteTable/routes"/>
-      <genFeatures property="Readonly" notify="false" createChild="false" ecoreFeature="ecore:EReference metamodel.ecore#//RouteTable/subnets"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference metamodel.ecore#//RouteTable/subnets"/>
     </genClasses>
     <genClasses ecoreClass="metamodel.ecore#//SecurityGroup">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//SecurityGroup/inboundRules"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//SecurityGroup/outboundRules"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference metamodel.ecore#//SecurityGroup/vpc"/>
+    </genClasses>
+    <genClasses ecoreClass="metamodel.ecore#//ComputeInstance">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//ComputeInstance/os"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//ComputeInstance/keypair"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference metamodel.ecore#//ComputeInstance/subnet"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference metamodel.ecore#//ComputeInstance/securityGroups"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference metamodel.ecore#//ComputeInstance/volumes"/>
+    </genClasses>
+    <genClasses ecoreClass="metamodel.ecore#//AutoScalingGroup">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//AutoScalingGroup/minSize"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//AutoScalingGroup/maxSize"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//AutoScalingGroup/desiredCapacity"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference metamodel.ecore#//AutoScalingGroup/template"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference metamodel.ecore#//AutoScalingGroup/instances"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference metamodel.ecore#//AutoScalingGroup/subnets"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference metamodel.ecore#//AutoScalingGroup/securityGroups"/>
     </genClasses>
     <genClasses ecoreClass="metamodel.ecore#//LoadBalancer">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//LoadBalancer/type"/>
-      <genFeatures property="Readonly" notify="false" createChild="false" ecoreFeature="ecore:EReference metamodel.ecore#//LoadBalancer/autoScalingGroups"/>
-      <genFeatures property="Readonly" notify="false" createChild="false" ecoreFeature="ecore:EReference metamodel.ecore#//LoadBalancer/instances"/>
-      <genFeatures property="Readonly" notify="false" createChild="false" ecoreFeature="ecore:EReference metamodel.ecore#//LoadBalancer/subnets"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference metamodel.ecore#//LoadBalancer/vpc"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference metamodel.ecore#//LoadBalancer/subnets"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference metamodel.ecore#//LoadBalancer/securityGroups"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference metamodel.ecore#//LoadBalancer/instances"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference metamodel.ecore#//LoadBalancer/autoScalingGroups"/>
     </genClasses>
-    <genClasses ecoreClass="metamodel.ecore#//IAMEntity">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//IAMEntity/entityType"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//IAMEntity/actions"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//IAMEntity/resources"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//IAMEntity/assumeRolePolicy"/>
+    <genClasses ecoreClass="metamodel.ecore#//Volume">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//Volume/size"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//Volume/encrypted"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//Volume/volumeType"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference metamodel.ecore#//Volume/attachedTo"/>
     </genClasses>
-    <genClasses ecoreClass="metamodel.ecore#//ContainerService">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//ContainerService/clusterName"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//ContainerService/numberOfContainers"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//ContainerService/image"/>
-      <genFeatures property="Readonly" notify="false" createChild="false" ecoreFeature="ecore:EReference metamodel.ecore#//ContainerService/subnets"/>
-      <genFeatures property="Readonly" notify="false" createChild="false" ecoreFeature="ecore:EReference metamodel.ecore#//ContainerService/securityGroups"/>
-    </genClasses>
-    <genClasses ecoreClass="metamodel.ecore#//Function">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//Function/runtime"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//Function/trigger"/>
-      <genFeatures property="Readonly" notify="false" createChild="false" ecoreFeature="ecore:EReference metamodel.ecore#//Function/iamRole"/>
+    <genClasses ecoreClass="metamodel.ecore#//StorageBucket">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//StorageBucket/versioning"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//StorageBucket/publicAccess"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//StorageBucket/encrypted"/>
     </genClasses>
     <genClasses ecoreClass="metamodel.ecore#//DatabaseInstance">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//DatabaseInstance/engine"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//DatabaseInstance/version"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//DatabaseInstance/storageSize"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//DatabaseInstance/multiAZ"/>
-      <genFeatures property="Readonly" notify="false" createChild="false" ecoreFeature="ecore:EReference metamodel.ecore#//DatabaseInstance/subnet"/>
-      <genFeatures property="Readonly" notify="false" createChild="false" ecoreFeature="ecore:EReference metamodel.ecore#//DatabaseInstance/securityGroups"/>
-    </genClasses>
-    <genClasses ecoreClass="metamodel.ecore#//NoSQLDatabase">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//NoSQLDatabase/engine"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//NoSQLDatabase/throughputCapacity"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//NoSQLDatabase/replicaCount"/>
-    </genClasses>
-    <genClasses ecoreClass="metamodel.ecore#//NetworkInterface">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//NetworkInterface/privateIP"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//NetworkInterface/publicIP"/>
-      <genFeatures property="Readonly" notify="false" createChild="false" ecoreFeature="ecore:EReference metamodel.ecore#//NetworkInterface/subnet"/>
-      <genFeatures property="Readonly" notify="false" createChild="false" ecoreFeature="ecore:EReference metamodel.ecore#//NetworkInterface/securityGroups"/>
-    </genClasses>
-    <genClasses ecoreClass="metamodel.ecore#//IAMRole">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//IAMRole/assumeRolePolicy"/>
-      <genFeatures property="Readonly" notify="false" createChild="false" ecoreFeature="ecore:EReference metamodel.ecore#//IAMRole/policies"/>
-    </genClasses>
-    <genClasses ecoreClass="metamodel.ecore#//IAMPolicy">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//IAMPolicy/actions"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//IAMPolicy/resources"/>
-    </genClasses>
-    <genClasses ecoreClass="metamodel.ecore#//Secret">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//Secret/key"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//Secret/encrypted"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference metamodel.ecore#//DatabaseInstance/subnet"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference metamodel.ecore#//DatabaseInstance/securityGroups"/>
     </genClasses>
     <genClasses ecoreClass="metamodel.ecore#//MonitoringService">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//MonitoringService/metrics"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute metamodel.ecore#//MonitoringService/alerts"/>
-      <genFeatures property="Readonly" notify="false" createChild="false" ecoreFeature="ecore:EReference metamodel.ecore#//MonitoringService/monitoredResources"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference metamodel.ecore#//MonitoringService/monitoredResources"/>
     </genClasses>
   </genPackages>
 </genmodel:GenModel>

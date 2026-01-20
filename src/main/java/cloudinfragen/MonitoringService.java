@@ -30,7 +30,7 @@ public interface MonitoringService extends CloudResource {
 	 * <!-- end-user-doc -->
 	 * @return the value of the '<em>Metrics</em>' attribute list.
 	 * @see cloudinfragen.CloudinfragenPackage#getMonitoringService_Metrics()
-	 * @model unique="false" ordered="false"
+	 * @model
 	 * @generated
 	 */
 	EList<String> getMetrics();
@@ -42,7 +42,7 @@ public interface MonitoringService extends CloudResource {
 	 * <!-- end-user-doc -->
 	 * @return the value of the '<em>Alerts</em>' attribute list.
 	 * @see cloudinfragen.CloudinfragenPackage#getMonitoringService_Alerts()
-	 * @model unique="false" ordered="false"
+	 * @model
 	 * @generated
 	 */
 	EList<String> getAlerts();
@@ -54,7 +54,7 @@ public interface MonitoringService extends CloudResource {
 	 * <!-- end-user-doc -->
 	 * @return the value of the '<em>Monitored Resources</em>' reference list.
 	 * @see cloudinfragen.CloudinfragenPackage#getMonitoringService_MonitoredResources()
-	 * @model changeable="false" ordered="false"
+	 * @model
 	 * @generated
 	 */
 	EList<CloudResource> getMonitoredResources();

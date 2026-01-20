@@ -32,6 +32,7 @@ import org.eclipse.emf.ecore.util.EDataTypeUniqueEList;
  *   <li>{@link cloudinfragen.impl.StorageBucketImpl#getTags <em>Tags</em>}</li>
  *   <li>{@link cloudinfragen.impl.StorageBucketImpl#isVersioning <em>Versioning</em>}</li>
  *   <li>{@link cloudinfragen.impl.StorageBucketImpl#isPublicAccess <em>Public Access</em>}</li>
+ *   <li>{@link cloudinfragen.impl.StorageBucketImpl#isEncrypted <em>Encrypted</em>}</li>
  * </ul>
  *
  * @generated
@@ -146,6 +147,26 @@ public class StorageBucketImpl extends MinimalEObjectImpl.Container implements S
 	 * @ordered
 	 */
 	protected boolean publicAccess = PUBLIC_ACCESS_EDEFAULT;
+
+	/**
+	 * The default value of the '{@link #isEncrypted() <em>Encrypted</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #isEncrypted()
+	 * @generated
+	 * @ordered
+	 */
+	protected static final boolean ENCRYPTED_EDEFAULT = false;
+
+	/**
+	 * The cached value of the '{@link #isEncrypted() <em>Encrypted</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #isEncrypted()
+	 * @generated
+	 * @ordered
+	 */
+	protected boolean encrypted = ENCRYPTED_EDEFAULT;
 
 	/**
 	 * <!-- begin-user-doc -->
@@ -300,6 +321,29 @@ public class StorageBucketImpl extends MinimalEObjectImpl.Container implements S
 	 * @generated
 	 */
 	@Override
+	public boolean isEncrypted() {
+		return encrypted;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void setEncrypted(boolean newEncrypted) {
+		boolean oldEncrypted = encrypted;
+		encrypted = newEncrypted;
+		if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, CloudinfragenPackage.STORAGE_BUCKET__ENCRYPTED, oldEncrypted, encrypted));
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public Object eGet(int featureID, boolean resolve, boolean coreType) {
 		switch (featureID) {
 			case CloudinfragenPackage.STORAGE_BUCKET__ID:
@@ -314,6 +358,8 @@ public class StorageBucketImpl extends MinimalEObjectImpl.Container implements S
 				return isVersioning();
 			case CloudinfragenPackage.STORAGE_BUCKET__PUBLIC_ACCESS:
 				return isPublicAccess();
+			case CloudinfragenPackage.STORAGE_BUCKET__ENCRYPTED:
+				return isEncrypted();
 		}
 		return super.eGet(featureID, resolve, coreType);
 	}
@@ -346,6 +392,9 @@ public class StorageBucketImpl extends MinimalEObjectImpl.Container implements S
 			case CloudinfragenPackage.STORAGE_BUCKET__PUBLIC_ACCESS:
 				setPublicAccess((Boolean)newValue);
 				return;
+			case CloudinfragenPackage.STORAGE_BUCKET__ENCRYPTED:
+				setEncrypted((Boolean)newValue);
+				return;
 		}
 		super.eSet(featureID, newValue);
 	}
@@ -376,6 +425,9 @@ public class StorageBucketImpl extends MinimalEObjectImpl.Container implements S
 			case CloudinfragenPackage.STORAGE_BUCKET__PUBLIC_ACCESS:
 				setPublicAccess(PUBLIC_ACCESS_EDEFAULT);
 				return;
+			case CloudinfragenPackage.STORAGE_BUCKET__ENCRYPTED:
+				setEncrypted(ENCRYPTED_EDEFAULT);
+				return;
 		}
 		super.eUnset(featureID);
 	}
@@ -400,6 +452,8 @@ public class StorageBucketImpl extends MinimalEObjectImpl.Container implements S
 				return versioning != VERSIONING_EDEFAULT;
 			case CloudinfragenPackage.STORAGE_BUCKET__PUBLIC_ACCESS:
 				return publicAccess != PUBLIC_ACCESS_EDEFAULT;
+			case CloudinfragenPackage.STORAGE_BUCKET__ENCRYPTED:
+				return encrypted != ENCRYPTED_EDEFAULT;
 		}
 		return super.eIsSet(featureID);
 	}
@@ -426,6 +480,8 @@ public class StorageBucketImpl extends MinimalEObjectImpl.Container implements S
 		result.append(versioning);
 		result.append(", publicAccess: ");
 		result.append(publicAccess);
+		result.append(", encrypted: ");
+		result.append(encrypted);
 		result.append(')');
 		return result.toString();
 	}

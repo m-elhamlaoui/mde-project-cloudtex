@@ -31,7 +31,7 @@ public interface Infrastructure extends EObject {
 	 * @return the value of the '<em>Provider</em>' attribute.
 	 * @see #setProvider(String)
 	 * @see cloudinfragen.CloudinfragenPackage#getInfrastructure_Provider()
-	 * @model unique="false" required="true" ordered="false"
+	 * @model required="true"
 	 * @generated
 	 */
 	String getProvider();
@@ -53,7 +53,7 @@ public interface Infrastructure extends EObject {
 	 * <!-- end-user-doc -->
 	 * @return the value of the '<em>Resources</em>' containment reference list.
 	 * @see cloudinfragen.CloudinfragenPackage#getInfrastructure_Resources()
-	 * @model containment="true" ordered="false"
+	 * @model containment="true"
 	 * @generated
 	 */
 	EList<CloudResource> getResources();

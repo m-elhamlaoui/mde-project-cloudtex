@@ -4,19 +4,21 @@ package cloudinfragen.impl;
 
 import cloudinfragen.CloudinfragenPackage;
 import cloudinfragen.SecurityGroup;
+import cloudinfragen.VPC;
 
 import java.util.Collection;
 
 import org.eclipse.emf.common.notify.Notification;
+import org.eclipse.emf.common.notify.NotificationChain;
 
 import org.eclipse.emf.common.util.EList;
 
 import org.eclipse.emf.ecore.EClass;
+import org.eclipse.emf.ecore.InternalEObject;
 
 import org.eclipse.emf.ecore.impl.ENotificationImpl;
 import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
 
-import org.eclipse.emf.ecore.util.EDataTypeEList;
 import org.eclipse.emf.ecore.util.EDataTypeUniqueEList;
 
 /**
@@ -33,6 +35,7 @@ import org.eclipse.emf.ecore.util.EDataTypeUniqueEList;
  *   <li>{@link cloudinfragen.impl.SecurityGroupImpl#getTags <em>Tags</em>}</li>
  *   <li>{@link cloudinfragen.impl.SecurityGroupImpl#getInboundRules <em>Inbound Rules</em>}</li>
  *   <li>{@link cloudinfragen.impl.SecurityGroupImpl#getOutboundRules <em>Outbound Rules</em>}</li>
+ *   <li>{@link cloudinfragen.impl.SecurityGroupImpl#getVpc <em>Vpc</em>}</li>
  * </ul>
  *
  * @generated
@@ -127,6 +130,16 @@ public class SecurityGroupImpl extends MinimalEObjectImpl.Container implements S
 	 * @ordered
 	 */
 	protected EList<String> outboundRules;
+
+	/**
+	 * The cached value of the '{@link #getVpc() <em>Vpc</em>}' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getVpc()
+	 * @generated
+	 * @ordered
+	 */
+	protected VPC vpc;
 
 	/**
 	 * <!-- begin-user-doc -->
@@ -237,7 +250,7 @@ public class SecurityGroupImpl extends MinimalEObjectImpl.Container implements S
 	@Override
 	public EList<String> getInboundRules() {
 		if (inboundRules == null) {
-			inboundRules = new EDataTypeEList<String>(String.class, this, CloudinfragenPackage.SECURITY_GROUP__INBOUND_RULES);
+			inboundRules = new EDataTypeUniqueEList<String>(String.class, this, CloudinfragenPackage.SECURITY_GROUP__INBOUND_RULES);
 		}
 		return inboundRules;
 	}
@@ -250,9 +263,101 @@ public class SecurityGroupImpl extends MinimalEObjectImpl.Container implements S
 	@Override
 	public EList<String> getOutboundRules() {
 		if (outboundRules == null) {
-			outboundRules = new EDataTypeEList<String>(String.class, this, CloudinfragenPackage.SECURITY_GROUP__OUTBOUND_RULES);
+			outboundRules = new EDataTypeUniqueEList<String>(String.class, this, CloudinfragenPackage.SECURITY_GROUP__OUTBOUND_RULES);
 		}
 		return outboundRules;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public VPC getVpc() {
+		if (vpc != null && vpc.eIsProxy()) {
+			InternalEObject oldVpc = (InternalEObject)vpc;
+			vpc = (VPC)eResolveProxy(oldVpc);
+			if (vpc != oldVpc) {
+				if (eNotificationRequired())
+					eNotify(new ENotificationImpl(this, Notification.RESOLVE, CloudinfragenPackage.SECURITY_GROUP__VPC, oldVpc, vpc));
+			}
+		}
+		return vpc;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public VPC basicGetVpc() {
+		return vpc;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public NotificationChain basicSetVpc(VPC newVpc, NotificationChain msgs) {
+		VPC oldVpc = vpc;
+		vpc = newVpc;
+		if (eNotificationRequired()) {
+			ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, CloudinfragenPackage.SECURITY_GROUP__VPC, oldVpc, newVpc);
+			if (msgs == null) msgs = notification; else msgs.add(notification);
+		}
+		return msgs;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void setVpc(VPC newVpc) {
+		if (newVpc != vpc) {
+			NotificationChain msgs = null;
+			if (vpc != null)
+				msgs = ((InternalEObject)vpc).eInverseRemove(this, CloudinfragenPackage.VPC__SECURITY_GROUPS, VPC.class, msgs);
+			if (newVpc != null)
+				msgs = ((InternalEObject)newVpc).eInverseAdd(this, CloudinfragenPackage.VPC__SECURITY_GROUPS, VPC.class, msgs);
+			msgs = basicSetVpc(newVpc, msgs);
+			if (msgs != null) msgs.dispatch();
+		}
+		else if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, CloudinfragenPackage.SECURITY_GROUP__VPC, newVpc, newVpc));
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public NotificationChain eInverseAdd(InternalEObject otherEnd, int featureID, NotificationChain msgs) {
+		switch (featureID) {
+			case CloudinfragenPackage.SECURITY_GROUP__VPC:
+				if (vpc != null)
+					msgs = ((InternalEObject)vpc).eInverseRemove(this, CloudinfragenPackage.VPC__SECURITY_GROUPS, VPC.class, msgs);
+				return basicSetVpc((VPC)otherEnd, msgs);
+		}
+		return super.eInverseAdd(otherEnd, featureID, msgs);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public NotificationChain eInverseRemove(InternalEObject otherEnd, int featureID, NotificationChain msgs) {
+		switch (featureID) {
+			case CloudinfragenPackage.SECURITY_GROUP__VPC:
+				return basicSetVpc(null, msgs);
+		}
+		return super.eInverseRemove(otherEnd, featureID, msgs);
 	}
 
 	/**
@@ -275,6 +380,9 @@ public class SecurityGroupImpl extends MinimalEObjectImpl.Container implements S
 				return getInboundRules();
 			case CloudinfragenPackage.SECURITY_GROUP__OUTBOUND_RULES:
 				return getOutboundRules();
+			case CloudinfragenPackage.SECURITY_GROUP__VPC:
+				if (resolve) return getVpc();
+				return basicGetVpc();
 		}
 		return super.eGet(featureID, resolve, coreType);
 	}
@@ -309,6 +417,9 @@ public class SecurityGroupImpl extends MinimalEObjectImpl.Container implements S
 				getOutboundRules().clear();
 				getOutboundRules().addAll((Collection<? extends String>)newValue);
 				return;
+			case CloudinfragenPackage.SECURITY_GROUP__VPC:
+				setVpc((VPC)newValue);
+				return;
 		}
 		super.eSet(featureID, newValue);
 	}
@@ -339,6 +450,9 @@ public class SecurityGroupImpl extends MinimalEObjectImpl.Container implements S
 			case CloudinfragenPackage.SECURITY_GROUP__OUTBOUND_RULES:
 				getOutboundRules().clear();
 				return;
+			case CloudinfragenPackage.SECURITY_GROUP__VPC:
+				setVpc((VPC)null);
+				return;
 		}
 		super.eUnset(featureID);
 	}
@@ -363,6 +477,8 @@ public class SecurityGroupImpl extends MinimalEObjectImpl.Container implements S
 				return inboundRules != null && !inboundRules.isEmpty();
 			case CloudinfragenPackage.SECURITY_GROUP__OUTBOUND_RULES:
 				return outboundRules != null && !outboundRules.isEmpty();
+			case CloudinfragenPackage.SECURITY_GROUP__VPC:
+				return vpc != null;
 		}
 		return super.eIsSet(featureID);
 	}

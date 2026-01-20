@@ -441,6 +441,19 @@ public class DatabaseInstanceImpl extends MinimalEObjectImpl.Container implement
 	 * @generated
 	 */
 	@Override
+	public void setSubnet(Subnet newSubnet) {
+		Subnet oldSubnet = subnet;
+		subnet = newSubnet;
+		if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, CloudinfragenPackage.DATABASE_INSTANCE__SUBNET, oldSubnet, subnet));
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public EList<SecurityGroup> getSecurityGroups() {
 		if (securityGroups == null) {
 			securityGroups = new EObjectResolvingEList<SecurityGroup>(SecurityGroup.class, this, CloudinfragenPackage.DATABASE_INSTANCE__SECURITY_GROUPS);
@@ -515,6 +528,13 @@ public class DatabaseInstanceImpl extends MinimalEObjectImpl.Container implement
 			case CloudinfragenPackage.DATABASE_INSTANCE__MULTI_AZ:
 				setMultiAZ((Boolean)newValue);
 				return;
+			case CloudinfragenPackage.DATABASE_INSTANCE__SUBNET:
+				setSubnet((Subnet)newValue);
+				return;
+			case CloudinfragenPackage.DATABASE_INSTANCE__SECURITY_GROUPS:
+				getSecurityGroups().clear();
+				getSecurityGroups().addAll((Collection<? extends SecurityGroup>)newValue);
+				return;
 		}
 		super.eSet(featureID, newValue);
 	}
@@ -550,6 +570,12 @@ public class DatabaseInstanceImpl extends MinimalEObjectImpl.Container implement
 				return;
 			case CloudinfragenPackage.DATABASE_INSTANCE__MULTI_AZ:
 				setMultiAZ(MULTI_AZ_EDEFAULT);
+				return;
+			case CloudinfragenPackage.DATABASE_INSTANCE__SUBNET:
+				setSubnet((Subnet)null);
+				return;
+			case CloudinfragenPackage.DATABASE_INSTANCE__SECURITY_GROUPS:
+				getSecurityGroups().clear();
 				return;
 		}
 		super.eUnset(featureID);

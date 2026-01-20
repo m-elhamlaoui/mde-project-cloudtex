@@ -16,8 +16,8 @@ import org.eclipse.emf.common.util.EList;
  *   <li>{@link cloudinfragen.ComputeInstance#getOs <em>Os</em>}</li>
  *   <li>{@link cloudinfragen.ComputeInstance#getKeypair <em>Keypair</em>}</li>
  *   <li>{@link cloudinfragen.ComputeInstance#getSubnet <em>Subnet</em>}</li>
- *   <li>{@link cloudinfragen.ComputeInstance#getVolumes <em>Volumes</em>}</li>
  *   <li>{@link cloudinfragen.ComputeInstance#getSecurityGroups <em>Security Groups</em>}</li>
+ *   <li>{@link cloudinfragen.ComputeInstance#getVolumes <em>Volumes</em>}</li>
  * </ul>
  *
  * @see cloudinfragen.CloudinfragenPackage#getComputeInstance()
@@ -32,7 +32,7 @@ public interface ComputeInstance extends CloudResource {
 	 * @return the value of the '<em>Os</em>' attribute.
 	 * @see #setOs(String)
 	 * @see cloudinfragen.CloudinfragenPackage#getComputeInstance_Os()
-	 * @model unique="false" ordered="false"
+	 * @model
 	 * @generated
 	 */
 	String getOs();
@@ -54,7 +54,7 @@ public interface ComputeInstance extends CloudResource {
 	 * @return the value of the '<em>Keypair</em>' attribute.
 	 * @see #setKeypair(String)
 	 * @see cloudinfragen.CloudinfragenPackage#getComputeInstance_Keypair()
-	 * @model unique="false" ordered="false"
+	 * @model
 	 * @generated
 	 */
 	String getKeypair();
@@ -74,11 +74,34 @@ public interface ComputeInstance extends CloudResource {
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @return the value of the '<em>Subnet</em>' reference.
+	 * @see #setSubnet(Subnet)
 	 * @see cloudinfragen.CloudinfragenPackage#getComputeInstance_Subnet()
-	 * @model changeable="false" ordered="false"
+	 * @model required="true"
 	 * @generated
 	 */
 	Subnet getSubnet();
+
+	/**
+	 * Sets the value of the '{@link cloudinfragen.ComputeInstance#getSubnet <em>Subnet</em>}' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @param value the new value of the '<em>Subnet</em>' reference.
+	 * @see #getSubnet()
+	 * @generated
+	 */
+	void setSubnet(Subnet value);
+
+	/**
+	 * Returns the value of the '<em><b>Security Groups</b></em>' reference list.
+	 * The list contents are of type {@link cloudinfragen.SecurityGroup}.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the value of the '<em>Security Groups</em>' reference list.
+	 * @see cloudinfragen.CloudinfragenPackage#getComputeInstance_SecurityGroups()
+	 * @model required="true"
+	 * @generated
+	 */
+	EList<SecurityGroup> getSecurityGroups();
 
 	/**
 	 * Returns the value of the '<em><b>Volumes</b></em>' reference list.
@@ -89,21 +112,9 @@ public interface ComputeInstance extends CloudResource {
 	 * @return the value of the '<em>Volumes</em>' reference list.
 	 * @see cloudinfragen.CloudinfragenPackage#getComputeInstance_Volumes()
 	 * @see cloudinfragen.Volume#getAttachedTo
-	 * @model opposite="attachedTo" changeable="false" ordered="false"
+	 * @model opposite="attachedTo"
 	 * @generated
 	 */
 	EList<Volume> getVolumes();
-
-	/**
-	 * Returns the value of the '<em><b>Security Groups</b></em>' reference list.
-	 * The list contents are of type {@link cloudinfragen.SecurityGroup}.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @return the value of the '<em>Security Groups</em>' reference list.
-	 * @see cloudinfragen.CloudinfragenPackage#getComputeInstance_SecurityGroups()
-	 * @model required="true" changeable="false" ordered="false"
-	 * @generated
-	 */
-	EList<SecurityGroup> getSecurityGroups();
 
 } // ComputeInstance

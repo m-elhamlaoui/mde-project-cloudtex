@@ -21,6 +21,7 @@ import org.eclipse.emf.ecore.impl.ENotificationImpl;
 import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
 
 import org.eclipse.emf.ecore.util.EDataTypeUniqueEList;
+import org.eclipse.emf.ecore.util.EcoreUtil;
 
 /**
  * <!-- begin-user-doc -->
@@ -370,6 +371,38 @@ public class SubnetImpl extends MinimalEObjectImpl.Container implements Subnet {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
+	public NotificationChain basicSetVpc(VPC newVpc, NotificationChain msgs) {
+		msgs = eBasicSetContainer((InternalEObject)newVpc, CloudinfragenPackage.SUBNET__VPC, msgs);
+		return msgs;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void setVpc(VPC newVpc) {
+		if (newVpc != eInternalContainer() || (eContainerFeatureID() != CloudinfragenPackage.SUBNET__VPC && newVpc != null)) {
+			if (EcoreUtil.isAncestor(this, newVpc))
+				throw new IllegalArgumentException("Recursive containment not allowed for " + toString());
+			NotificationChain msgs = null;
+			if (eInternalContainer() != null)
+				msgs = eBasicRemoveFromContainer(msgs);
+			if (newVpc != null)
+				msgs = ((InternalEObject)newVpc).eInverseAdd(this, CloudinfragenPackage.VPC__SUBNETS, VPC.class, msgs);
+			msgs = basicSetVpc(newVpc, msgs);
+			if (msgs != null) msgs.dispatch();
+		}
+		else if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, CloudinfragenPackage.SUBNET__VPC, newVpc, newVpc));
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
 	@Override
 	public RouteTable getRouteTable() {
 		if (routeTable != null && routeTable.eIsProxy()) {
@@ -413,12 +446,32 @@ public class SubnetImpl extends MinimalEObjectImpl.Container implements Subnet {
 	 * @generated
 	 */
 	@Override
+	public void setRouteTable(RouteTable newRouteTable) {
+		if (newRouteTable != routeTable) {
+			NotificationChain msgs = null;
+			if (routeTable != null)
+				msgs = ((InternalEObject)routeTable).eInverseRemove(this, CloudinfragenPackage.ROUTE_TABLE__SUBNETS, RouteTable.class, msgs);
+			if (newRouteTable != null)
+				msgs = ((InternalEObject)newRouteTable).eInverseAdd(this, CloudinfragenPackage.ROUTE_TABLE__SUBNETS, RouteTable.class, msgs);
+			msgs = basicSetRouteTable(newRouteTable, msgs);
+			if (msgs != null) msgs.dispatch();
+		}
+		else if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, CloudinfragenPackage.SUBNET__ROUTE_TABLE, newRouteTable, newRouteTable));
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public NotificationChain eInverseAdd(InternalEObject otherEnd, int featureID, NotificationChain msgs) {
 		switch (featureID) {
 			case CloudinfragenPackage.SUBNET__VPC:
 				if (eInternalContainer() != null)
 					msgs = eBasicRemoveFromContainer(msgs);
-				return eBasicSetContainer(otherEnd, CloudinfragenPackage.SUBNET__VPC, msgs);
+				return basicSetVpc((VPC)otherEnd, msgs);
 			case CloudinfragenPackage.SUBNET__ROUTE_TABLE:
 				if (routeTable != null)
 					msgs = ((InternalEObject)routeTable).eInverseRemove(this, CloudinfragenPackage.ROUTE_TABLE__SUBNETS, RouteTable.class, msgs);
@@ -436,7 +489,7 @@ public class SubnetImpl extends MinimalEObjectImpl.Container implements Subnet {
 	public NotificationChain eInverseRemove(InternalEObject otherEnd, int featureID, NotificationChain msgs) {
 		switch (featureID) {
 			case CloudinfragenPackage.SUBNET__VPC:
-				return eBasicSetContainer(null, CloudinfragenPackage.SUBNET__VPC, msgs);
+				return basicSetVpc(null, msgs);
 			case CloudinfragenPackage.SUBNET__ROUTE_TABLE:
 				return basicSetRouteTable(null, msgs);
 		}
@@ -519,6 +572,12 @@ public class SubnetImpl extends MinimalEObjectImpl.Container implements Subnet {
 			case CloudinfragenPackage.SUBNET__AVAILABILITY_ZONE:
 				setAvailabilityZone((String)newValue);
 				return;
+			case CloudinfragenPackage.SUBNET__VPC:
+				setVpc((VPC)newValue);
+				return;
+			case CloudinfragenPackage.SUBNET__ROUTE_TABLE:
+				setRouteTable((RouteTable)newValue);
+				return;
 		}
 		super.eSet(featureID, newValue);
 	}
@@ -551,6 +610,12 @@ public class SubnetImpl extends MinimalEObjectImpl.Container implements Subnet {
 				return;
 			case CloudinfragenPackage.SUBNET__AVAILABILITY_ZONE:
 				setAvailabilityZone(AVAILABILITY_ZONE_EDEFAULT);
+				return;
+			case CloudinfragenPackage.SUBNET__VPC:
+				setVpc((VPC)null);
+				return;
+			case CloudinfragenPackage.SUBNET__ROUTE_TABLE:
+				setRouteTable((RouteTable)null);
 				return;
 		}
 		super.eUnset(featureID);

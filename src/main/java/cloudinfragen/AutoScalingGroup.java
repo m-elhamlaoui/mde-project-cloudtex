@@ -18,6 +18,8 @@ import org.eclipse.emf.common.util.EList;
  *   <li>{@link cloudinfragen.AutoScalingGroup#getDesiredCapacity <em>Desired Capacity</em>}</li>
  *   <li>{@link cloudinfragen.AutoScalingGroup#getTemplate <em>Template</em>}</li>
  *   <li>{@link cloudinfragen.AutoScalingGroup#getInstances <em>Instances</em>}</li>
+ *   <li>{@link cloudinfragen.AutoScalingGroup#getSubnets <em>Subnets</em>}</li>
+ *   <li>{@link cloudinfragen.AutoScalingGroup#getSecurityGroups <em>Security Groups</em>}</li>
  * </ul>
  *
  * @see cloudinfragen.CloudinfragenPackage#getAutoScalingGroup()
@@ -27,13 +29,12 @@ import org.eclipse.emf.common.util.EList;
 public interface AutoScalingGroup extends CloudResource {
 	/**
 	 * Returns the value of the '<em><b>Min Size</b></em>' attribute.
-	 * The default value is <code>"1"</code>.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @return the value of the '<em>Min Size</em>' attribute.
 	 * @see #setMinSize(int)
 	 * @see cloudinfragen.CloudinfragenPackage#getAutoScalingGroup_MinSize()
-	 * @model default="1" unique="false" required="true" ordered="false"
+	 * @model required="true"
 	 * @generated
 	 */
 	int getMinSize();
@@ -50,13 +51,12 @@ public interface AutoScalingGroup extends CloudResource {
 
 	/**
 	 * Returns the value of the '<em><b>Max Size</b></em>' attribute.
-	 * The default value is <code>"1"</code>.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @return the value of the '<em>Max Size</em>' attribute.
 	 * @see #setMaxSize(int)
 	 * @see cloudinfragen.CloudinfragenPackage#getAutoScalingGroup_MaxSize()
-	 * @model default="1" unique="false" required="true" ordered="false"
+	 * @model required="true"
 	 * @generated
 	 */
 	int getMaxSize();
@@ -78,7 +78,7 @@ public interface AutoScalingGroup extends CloudResource {
 	 * @return the value of the '<em>Desired Capacity</em>' attribute.
 	 * @see #setDesiredCapacity(int)
 	 * @see cloudinfragen.CloudinfragenPackage#getAutoScalingGroup_DesiredCapacity()
-	 * @model unique="false" ordered="false"
+	 * @model
 	 * @generated
 	 */
 	int getDesiredCapacity();
@@ -100,7 +100,7 @@ public interface AutoScalingGroup extends CloudResource {
 	 * @return the value of the '<em>Template</em>' reference.
 	 * @see #setTemplate(ComputeInstance)
 	 * @see cloudinfragen.CloudinfragenPackage#getAutoScalingGroup_Template()
-	 * @model required="true" ordered="false"
+	 * @model required="true"
 	 * @generated
 	 */
 	ComputeInstance getTemplate();
@@ -122,9 +122,33 @@ public interface AutoScalingGroup extends CloudResource {
 	 * <!-- end-user-doc -->
 	 * @return the value of the '<em>Instances</em>' reference list.
 	 * @see cloudinfragen.CloudinfragenPackage#getAutoScalingGroup_Instances()
-	 * @model changeable="false" ordered="false"
+	 * @model
 	 * @generated
 	 */
 	EList<ComputeInstance> getInstances();
+
+	/**
+	 * Returns the value of the '<em><b>Subnets</b></em>' reference list.
+	 * The list contents are of type {@link cloudinfragen.Subnet}.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the value of the '<em>Subnets</em>' reference list.
+	 * @see cloudinfragen.CloudinfragenPackage#getAutoScalingGroup_Subnets()
+	 * @model required="true"
+	 * @generated
+	 */
+	EList<Subnet> getSubnets();
+
+	/**
+	 * Returns the value of the '<em><b>Security Groups</b></em>' reference list.
+	 * The list contents are of type {@link cloudinfragen.SecurityGroup}.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the value of the '<em>Security Groups</em>' reference list.
+	 * @see cloudinfragen.CloudinfragenPackage#getAutoScalingGroup_SecurityGroups()
+	 * @model required="true"
+	 * @generated
+	 */
+	EList<SecurityGroup> getSecurityGroups();
 
 } // AutoScalingGroup

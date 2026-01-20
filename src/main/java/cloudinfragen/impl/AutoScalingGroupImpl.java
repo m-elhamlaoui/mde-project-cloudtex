@@ -5,6 +5,8 @@ package cloudinfragen.impl;
 import cloudinfragen.AutoScalingGroup;
 import cloudinfragen.CloudinfragenPackage;
 import cloudinfragen.ComputeInstance;
+import cloudinfragen.SecurityGroup;
+import cloudinfragen.Subnet;
 
 import java.util.Collection;
 
@@ -38,6 +40,8 @@ import org.eclipse.emf.ecore.util.EObjectResolvingEList;
  *   <li>{@link cloudinfragen.impl.AutoScalingGroupImpl#getDesiredCapacity <em>Desired Capacity</em>}</li>
  *   <li>{@link cloudinfragen.impl.AutoScalingGroupImpl#getTemplate <em>Template</em>}</li>
  *   <li>{@link cloudinfragen.impl.AutoScalingGroupImpl#getInstances <em>Instances</em>}</li>
+ *   <li>{@link cloudinfragen.impl.AutoScalingGroupImpl#getSubnets <em>Subnets</em>}</li>
+ *   <li>{@link cloudinfragen.impl.AutoScalingGroupImpl#getSecurityGroups <em>Security Groups</em>}</li>
  * </ul>
  *
  * @generated
@@ -121,7 +125,7 @@ public class AutoScalingGroupImpl extends MinimalEObjectImpl.Container implement
 	 * @generated
 	 * @ordered
 	 */
-	protected static final int MIN_SIZE_EDEFAULT = 1;
+	protected static final int MIN_SIZE_EDEFAULT = 0;
 
 	/**
 	 * The cached value of the '{@link #getMinSize() <em>Min Size</em>}' attribute.
@@ -141,7 +145,7 @@ public class AutoScalingGroupImpl extends MinimalEObjectImpl.Container implement
 	 * @generated
 	 * @ordered
 	 */
-	protected static final int MAX_SIZE_EDEFAULT = 1;
+	protected static final int MAX_SIZE_EDEFAULT = 0;
 
 	/**
 	 * The cached value of the '{@link #getMaxSize() <em>Max Size</em>}' attribute.
@@ -192,6 +196,26 @@ public class AutoScalingGroupImpl extends MinimalEObjectImpl.Container implement
 	 * @ordered
 	 */
 	protected EList<ComputeInstance> instances;
+
+	/**
+	 * The cached value of the '{@link #getSubnets() <em>Subnets</em>}' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getSubnets()
+	 * @generated
+	 * @ordered
+	 */
+	protected EList<Subnet> subnets;
+
+	/**
+	 * The cached value of the '{@link #getSecurityGroups() <em>Security Groups</em>}' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getSecurityGroups()
+	 * @generated
+	 * @ordered
+	 */
+	protected EList<SecurityGroup> securityGroups;
 
 	/**
 	 * <!-- begin-user-doc -->
@@ -422,6 +446,32 @@ public class AutoScalingGroupImpl extends MinimalEObjectImpl.Container implement
 	 * @generated
 	 */
 	@Override
+	public EList<Subnet> getSubnets() {
+		if (subnets == null) {
+			subnets = new EObjectResolvingEList<Subnet>(Subnet.class, this, CloudinfragenPackage.AUTO_SCALING_GROUP__SUBNETS);
+		}
+		return subnets;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EList<SecurityGroup> getSecurityGroups() {
+		if (securityGroups == null) {
+			securityGroups = new EObjectResolvingEList<SecurityGroup>(SecurityGroup.class, this, CloudinfragenPackage.AUTO_SCALING_GROUP__SECURITY_GROUPS);
+		}
+		return securityGroups;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public Object eGet(int featureID, boolean resolve, boolean coreType) {
 		switch (featureID) {
 			case CloudinfragenPackage.AUTO_SCALING_GROUP__ID:
@@ -443,6 +493,10 @@ public class AutoScalingGroupImpl extends MinimalEObjectImpl.Container implement
 				return basicGetTemplate();
 			case CloudinfragenPackage.AUTO_SCALING_GROUP__INSTANCES:
 				return getInstances();
+			case CloudinfragenPackage.AUTO_SCALING_GROUP__SUBNETS:
+				return getSubnets();
+			case CloudinfragenPackage.AUTO_SCALING_GROUP__SECURITY_GROUPS:
+				return getSecurityGroups();
 		}
 		return super.eGet(featureID, resolve, coreType);
 	}
@@ -481,6 +535,18 @@ public class AutoScalingGroupImpl extends MinimalEObjectImpl.Container implement
 			case CloudinfragenPackage.AUTO_SCALING_GROUP__TEMPLATE:
 				setTemplate((ComputeInstance)newValue);
 				return;
+			case CloudinfragenPackage.AUTO_SCALING_GROUP__INSTANCES:
+				getInstances().clear();
+				getInstances().addAll((Collection<? extends ComputeInstance>)newValue);
+				return;
+			case CloudinfragenPackage.AUTO_SCALING_GROUP__SUBNETS:
+				getSubnets().clear();
+				getSubnets().addAll((Collection<? extends Subnet>)newValue);
+				return;
+			case CloudinfragenPackage.AUTO_SCALING_GROUP__SECURITY_GROUPS:
+				getSecurityGroups().clear();
+				getSecurityGroups().addAll((Collection<? extends SecurityGroup>)newValue);
+				return;
 		}
 		super.eSet(featureID, newValue);
 	}
@@ -517,6 +583,15 @@ public class AutoScalingGroupImpl extends MinimalEObjectImpl.Container implement
 			case CloudinfragenPackage.AUTO_SCALING_GROUP__TEMPLATE:
 				setTemplate((ComputeInstance)null);
 				return;
+			case CloudinfragenPackage.AUTO_SCALING_GROUP__INSTANCES:
+				getInstances().clear();
+				return;
+			case CloudinfragenPackage.AUTO_SCALING_GROUP__SUBNETS:
+				getSubnets().clear();
+				return;
+			case CloudinfragenPackage.AUTO_SCALING_GROUP__SECURITY_GROUPS:
+				getSecurityGroups().clear();
+				return;
 		}
 		super.eUnset(featureID);
 	}
@@ -547,6 +622,10 @@ public class AutoScalingGroupImpl extends MinimalEObjectImpl.Container implement
 				return template != null;
 			case CloudinfragenPackage.AUTO_SCALING_GROUP__INSTANCES:
 				return instances != null && !instances.isEmpty();
+			case CloudinfragenPackage.AUTO_SCALING_GROUP__SUBNETS:
+				return subnets != null && !subnets.isEmpty();
+			case CloudinfragenPackage.AUTO_SCALING_GROUP__SECURITY_GROUPS:
+				return securityGroups != null && !securityGroups.isEmpty();
 		}
 		return super.eIsSet(featureID);
 	}

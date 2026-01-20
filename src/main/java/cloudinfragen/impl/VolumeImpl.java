@@ -35,6 +35,7 @@ import org.eclipse.emf.ecore.util.EDataTypeUniqueEList;
  *   <li>{@link cloudinfragen.impl.VolumeImpl#getTags <em>Tags</em>}</li>
  *   <li>{@link cloudinfragen.impl.VolumeImpl#getSize <em>Size</em>}</li>
  *   <li>{@link cloudinfragen.impl.VolumeImpl#isEncrypted <em>Encrypted</em>}</li>
+ *   <li>{@link cloudinfragen.impl.VolumeImpl#getVolumeType <em>Volume Type</em>}</li>
  *   <li>{@link cloudinfragen.impl.VolumeImpl#getAttachedTo <em>Attached To</em>}</li>
  * </ul>
  *
@@ -150,6 +151,26 @@ public class VolumeImpl extends MinimalEObjectImpl.Container implements Volume {
 	 * @ordered
 	 */
 	protected boolean encrypted = ENCRYPTED_EDEFAULT;
+
+	/**
+	 * The default value of the '{@link #getVolumeType() <em>Volume Type</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getVolumeType()
+	 * @generated
+	 * @ordered
+	 */
+	protected static final String VOLUME_TYPE_EDEFAULT = null;
+
+	/**
+	 * The cached value of the '{@link #getVolumeType() <em>Volume Type</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getVolumeType()
+	 * @generated
+	 * @ordered
+	 */
+	protected String volumeType = VOLUME_TYPE_EDEFAULT;
 
 	/**
 	 * The cached value of the '{@link #getAttachedTo() <em>Attached To</em>}' reference.
@@ -314,6 +335,29 @@ public class VolumeImpl extends MinimalEObjectImpl.Container implements Volume {
 	 * @generated
 	 */
 	@Override
+	public String getVolumeType() {
+		return volumeType;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void setVolumeType(String newVolumeType) {
+		String oldVolumeType = volumeType;
+		volumeType = newVolumeType;
+		if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, CloudinfragenPackage.VOLUME__VOLUME_TYPE, oldVolumeType, volumeType));
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public ComputeInstance getAttachedTo() {
 		if (attachedTo != null && attachedTo.eIsProxy()) {
 			InternalEObject oldAttachedTo = (InternalEObject)attachedTo;
@@ -348,6 +392,26 @@ public class VolumeImpl extends MinimalEObjectImpl.Container implements Volume {
 			if (msgs == null) msgs = notification; else msgs.add(notification);
 		}
 		return msgs;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void setAttachedTo(ComputeInstance newAttachedTo) {
+		if (newAttachedTo != attachedTo) {
+			NotificationChain msgs = null;
+			if (attachedTo != null)
+				msgs = ((InternalEObject)attachedTo).eInverseRemove(this, CloudinfragenPackage.COMPUTE_INSTANCE__VOLUMES, ComputeInstance.class, msgs);
+			if (newAttachedTo != null)
+				msgs = ((InternalEObject)newAttachedTo).eInverseAdd(this, CloudinfragenPackage.COMPUTE_INSTANCE__VOLUMES, ComputeInstance.class, msgs);
+			msgs = basicSetAttachedTo(newAttachedTo, msgs);
+			if (msgs != null) msgs.dispatch();
+		}
+		else if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, CloudinfragenPackage.VOLUME__ATTACHED_TO, newAttachedTo, newAttachedTo));
 	}
 
 	/**
@@ -400,6 +464,8 @@ public class VolumeImpl extends MinimalEObjectImpl.Container implements Volume {
 				return getSize();
 			case CloudinfragenPackage.VOLUME__ENCRYPTED:
 				return isEncrypted();
+			case CloudinfragenPackage.VOLUME__VOLUME_TYPE:
+				return getVolumeType();
 			case CloudinfragenPackage.VOLUME__ATTACHED_TO:
 				if (resolve) return getAttachedTo();
 				return basicGetAttachedTo();
@@ -435,6 +501,12 @@ public class VolumeImpl extends MinimalEObjectImpl.Container implements Volume {
 			case CloudinfragenPackage.VOLUME__ENCRYPTED:
 				setEncrypted((Boolean)newValue);
 				return;
+			case CloudinfragenPackage.VOLUME__VOLUME_TYPE:
+				setVolumeType((String)newValue);
+				return;
+			case CloudinfragenPackage.VOLUME__ATTACHED_TO:
+				setAttachedTo((ComputeInstance)newValue);
+				return;
 		}
 		super.eSet(featureID, newValue);
 	}
@@ -465,6 +537,12 @@ public class VolumeImpl extends MinimalEObjectImpl.Container implements Volume {
 			case CloudinfragenPackage.VOLUME__ENCRYPTED:
 				setEncrypted(ENCRYPTED_EDEFAULT);
 				return;
+			case CloudinfragenPackage.VOLUME__VOLUME_TYPE:
+				setVolumeType(VOLUME_TYPE_EDEFAULT);
+				return;
+			case CloudinfragenPackage.VOLUME__ATTACHED_TO:
+				setAttachedTo((ComputeInstance)null);
+				return;
 		}
 		super.eUnset(featureID);
 	}
@@ -489,6 +567,8 @@ public class VolumeImpl extends MinimalEObjectImpl.Container implements Volume {
 				return size != SIZE_EDEFAULT;
 			case CloudinfragenPackage.VOLUME__ENCRYPTED:
 				return encrypted != ENCRYPTED_EDEFAULT;
+			case CloudinfragenPackage.VOLUME__VOLUME_TYPE:
+				return VOLUME_TYPE_EDEFAULT == null ? volumeType != null : !VOLUME_TYPE_EDEFAULT.equals(volumeType);
 			case CloudinfragenPackage.VOLUME__ATTACHED_TO:
 				return attachedTo != null;
 		}
@@ -517,6 +597,8 @@ public class VolumeImpl extends MinimalEObjectImpl.Container implements Volume {
 		result.append(size);
 		result.append(", encrypted: ");
 		result.append(encrypted);
+		result.append(", volumeType: ");
+		result.append(volumeType);
 		result.append(')');
 		return result.toString();
 	}

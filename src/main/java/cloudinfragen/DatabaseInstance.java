@@ -33,7 +33,7 @@ public interface DatabaseInstance extends CloudResource {
 	 * @return the value of the '<em>Engine</em>' attribute.
 	 * @see #setEngine(String)
 	 * @see cloudinfragen.CloudinfragenPackage#getDatabaseInstance_Engine()
-	 * @model unique="false" required="true" ordered="false"
+	 * @model required="true"
 	 * @generated
 	 */
 	String getEngine();
@@ -55,7 +55,7 @@ public interface DatabaseInstance extends CloudResource {
 	 * @return the value of the '<em>Version</em>' attribute.
 	 * @see #setVersion(String)
 	 * @see cloudinfragen.CloudinfragenPackage#getDatabaseInstance_Version()
-	 * @model unique="false" ordered="false"
+	 * @model
 	 * @generated
 	 */
 	String getVersion();
@@ -77,7 +77,7 @@ public interface DatabaseInstance extends CloudResource {
 	 * @return the value of the '<em>Storage Size</em>' attribute.
 	 * @see #setStorageSize(int)
 	 * @see cloudinfragen.CloudinfragenPackage#getDatabaseInstance_StorageSize()
-	 * @model unique="false" required="true" ordered="false"
+	 * @model required="true"
 	 * @generated
 	 */
 	int getStorageSize();
@@ -94,13 +94,12 @@ public interface DatabaseInstance extends CloudResource {
 
 	/**
 	 * Returns the value of the '<em><b>Multi AZ</b></em>' attribute.
-	 * The default value is <code>"false"</code>.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @return the value of the '<em>Multi AZ</em>' attribute.
 	 * @see #setMultiAZ(boolean)
 	 * @see cloudinfragen.CloudinfragenPackage#getDatabaseInstance_MultiAZ()
-	 * @model default="false" unique="false" ordered="false"
+	 * @model
 	 * @generated
 	 */
 	boolean isMultiAZ();
@@ -120,11 +119,22 @@ public interface DatabaseInstance extends CloudResource {
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @return the value of the '<em>Subnet</em>' reference.
+	 * @see #setSubnet(Subnet)
 	 * @see cloudinfragen.CloudinfragenPackage#getDatabaseInstance_Subnet()
-	 * @model changeable="false" ordered="false"
+	 * @model
 	 * @generated
 	 */
 	Subnet getSubnet();
+
+	/**
+	 * Sets the value of the '{@link cloudinfragen.DatabaseInstance#getSubnet <em>Subnet</em>}' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @param value the new value of the '<em>Subnet</em>' reference.
+	 * @see #getSubnet()
+	 * @generated
+	 */
+	void setSubnet(Subnet value);
 
 	/**
 	 * Returns the value of the '<em><b>Security Groups</b></em>' reference list.
@@ -133,7 +143,7 @@ public interface DatabaseInstance extends CloudResource {
 	 * <!-- end-user-doc -->
 	 * @return the value of the '<em>Security Groups</em>' reference list.
 	 * @see cloudinfragen.CloudinfragenPackage#getDatabaseInstance_SecurityGroups()
-	 * @model changeable="false" ordered="false"
+	 * @model
 	 * @generated
 	 */
 	EList<SecurityGroup> getSecurityGroups();

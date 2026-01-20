@@ -17,7 +17,6 @@ import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.impl.ENotificationImpl;
 import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
 
-import org.eclipse.emf.ecore.util.EDataTypeEList;
 import org.eclipse.emf.ecore.util.EDataTypeUniqueEList;
 import org.eclipse.emf.ecore.util.EObjectResolvingEList;
 
@@ -250,7 +249,7 @@ public class MonitoringServiceImpl extends MinimalEObjectImpl.Container implemen
 	@Override
 	public EList<String> getMetrics() {
 		if (metrics == null) {
-			metrics = new EDataTypeEList<String>(String.class, this, CloudinfragenPackage.MONITORING_SERVICE__METRICS);
+			metrics = new EDataTypeUniqueEList<String>(String.class, this, CloudinfragenPackage.MONITORING_SERVICE__METRICS);
 		}
 		return metrics;
 	}
@@ -263,7 +262,7 @@ public class MonitoringServiceImpl extends MinimalEObjectImpl.Container implemen
 	@Override
 	public EList<String> getAlerts() {
 		if (alerts == null) {
-			alerts = new EDataTypeEList<String>(String.class, this, CloudinfragenPackage.MONITORING_SERVICE__ALERTS);
+			alerts = new EDataTypeUniqueEList<String>(String.class, this, CloudinfragenPackage.MONITORING_SERVICE__ALERTS);
 		}
 		return alerts;
 	}
@@ -337,6 +336,10 @@ public class MonitoringServiceImpl extends MinimalEObjectImpl.Container implemen
 				getAlerts().clear();
 				getAlerts().addAll((Collection<? extends String>)newValue);
 				return;
+			case CloudinfragenPackage.MONITORING_SERVICE__MONITORED_RESOURCES:
+				getMonitoredResources().clear();
+				getMonitoredResources().addAll((Collection<? extends CloudResource>)newValue);
+				return;
 		}
 		super.eSet(featureID, newValue);
 	}
@@ -366,6 +369,9 @@ public class MonitoringServiceImpl extends MinimalEObjectImpl.Container implemen
 				return;
 			case CloudinfragenPackage.MONITORING_SERVICE__ALERTS:
 				getAlerts().clear();
+				return;
+			case CloudinfragenPackage.MONITORING_SERVICE__MONITORED_RESOURCES:
+				getMonitoredResources().clear();
 				return;
 		}
 		super.eUnset(featureID);

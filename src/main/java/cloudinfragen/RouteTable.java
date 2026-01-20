@@ -29,7 +29,7 @@ public interface RouteTable extends CloudResource {
 	 * <!-- end-user-doc -->
 	 * @return the value of the '<em>Routes</em>' attribute list.
 	 * @see cloudinfragen.CloudinfragenPackage#getRouteTable_Routes()
-	 * @model unique="false" ordered="false"
+	 * @model
 	 * @generated
 	 */
 	EList<String> getRoutes();
@@ -43,7 +43,7 @@ public interface RouteTable extends CloudResource {
 	 * @return the value of the '<em>Subnets</em>' reference list.
 	 * @see cloudinfragen.CloudinfragenPackage#getRouteTable_Subnets()
 	 * @see cloudinfragen.Subnet#getRouteTable
-	 * @model opposite="routeTable" changeable="false" ordered="false"
+	 * @model opposite="routeTable"
 	 * @generated
 	 */
 	EList<Subnet> getSubnets();

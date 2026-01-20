@@ -33,7 +33,7 @@ public interface CloudResource extends EObject {
 	 * @return the value of the '<em>Id</em>' attribute.
 	 * @see #setId(String)
 	 * @see cloudinfragen.CloudinfragenPackage#getCloudResource_Id()
-	 * @model id="true" required="true" ordered="false"
+	 * @model id="true" required="true"
 	 * @generated
 	 */
 	String getId();
@@ -55,7 +55,7 @@ public interface CloudResource extends EObject {
 	 * @return the value of the '<em>Name</em>' attribute.
 	 * @see #setName(String)
 	 * @see cloudinfragen.CloudinfragenPackage#getCloudResource_Name()
-	 * @model unique="false" required="true" ordered="false"
+	 * @model required="true"
 	 * @generated
 	 */
 	String getName();
@@ -77,7 +77,7 @@ public interface CloudResource extends EObject {
 	 * @return the value of the '<em>Region</em>' attribute.
 	 * @see #setRegion(String)
 	 * @see cloudinfragen.CloudinfragenPackage#getCloudResource_Region()
-	 * @model unique="false" ordered="false"
+	 * @model
 	 * @generated
 	 */
 	String getRegion();
@@ -99,7 +99,7 @@ public interface CloudResource extends EObject {
 	 * <!-- end-user-doc -->
 	 * @return the value of the '<em>Tags</em>' attribute list.
 	 * @see cloudinfragen.CloudinfragenPackage#getCloudResource_Tags()
-	 * @model ordered="false"
+	 * @model
 	 * @generated
 	 */
 	EList<String> getTags();

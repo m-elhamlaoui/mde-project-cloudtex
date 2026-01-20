@@ -19,7 +19,6 @@ import org.eclipse.emf.ecore.InternalEObject;
 import org.eclipse.emf.ecore.impl.ENotificationImpl;
 import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
 
-import org.eclipse.emf.ecore.util.EDataTypeEList;
 import org.eclipse.emf.ecore.util.EDataTypeUniqueEList;
 import org.eclipse.emf.ecore.util.EObjectWithInverseResolvingEList;
 import org.eclipse.emf.ecore.util.InternalEList;
@@ -242,7 +241,7 @@ public class RouteTableImpl extends MinimalEObjectImpl.Container implements Rout
 	@Override
 	public EList<String> getRoutes() {
 		if (routes == null) {
-			routes = new EDataTypeEList<String>(String.class, this, CloudinfragenPackage.ROUTE_TABLE__ROUTES);
+			routes = new EDataTypeUniqueEList<String>(String.class, this, CloudinfragenPackage.ROUTE_TABLE__ROUTES);
 		}
 		return routes;
 	}
@@ -339,6 +338,10 @@ public class RouteTableImpl extends MinimalEObjectImpl.Container implements Rout
 				getRoutes().clear();
 				getRoutes().addAll((Collection<? extends String>)newValue);
 				return;
+			case CloudinfragenPackage.ROUTE_TABLE__SUBNETS:
+				getSubnets().clear();
+				getSubnets().addAll((Collection<? extends Subnet>)newValue);
+				return;
 		}
 		super.eSet(featureID, newValue);
 	}
@@ -365,6 +368,9 @@ public class RouteTableImpl extends MinimalEObjectImpl.Container implements Rout
 				return;
 			case CloudinfragenPackage.ROUTE_TABLE__ROUTES:
 				getRoutes().clear();
+				return;
+			case CloudinfragenPackage.ROUTE_TABLE__SUBNETS:
+				getSubnets().clear();
 				return;
 		}
 		super.eUnset(featureID);

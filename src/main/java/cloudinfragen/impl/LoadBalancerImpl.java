@@ -6,7 +6,9 @@ import cloudinfragen.AutoScalingGroup;
 import cloudinfragen.CloudinfragenPackage;
 import cloudinfragen.ComputeInstance;
 import cloudinfragen.LoadBalancer;
+import cloudinfragen.SecurityGroup;
 import cloudinfragen.Subnet;
+import cloudinfragen.VPC;
 
 import java.util.Collection;
 
@@ -15,6 +17,7 @@ import org.eclipse.emf.common.notify.Notification;
 import org.eclipse.emf.common.util.EList;
 
 import org.eclipse.emf.ecore.EClass;
+import org.eclipse.emf.ecore.InternalEObject;
 
 import org.eclipse.emf.ecore.impl.ENotificationImpl;
 import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
@@ -35,9 +38,11 @@ import org.eclipse.emf.ecore.util.EObjectResolvingEList;
  *   <li>{@link cloudinfragen.impl.LoadBalancerImpl#getRegion <em>Region</em>}</li>
  *   <li>{@link cloudinfragen.impl.LoadBalancerImpl#getTags <em>Tags</em>}</li>
  *   <li>{@link cloudinfragen.impl.LoadBalancerImpl#getType <em>Type</em>}</li>
- *   <li>{@link cloudinfragen.impl.LoadBalancerImpl#getAutoScalingGroups <em>Auto Scaling Groups</em>}</li>
- *   <li>{@link cloudinfragen.impl.LoadBalancerImpl#getInstances <em>Instances</em>}</li>
+ *   <li>{@link cloudinfragen.impl.LoadBalancerImpl#getVpc <em>Vpc</em>}</li>
  *   <li>{@link cloudinfragen.impl.LoadBalancerImpl#getSubnets <em>Subnets</em>}</li>
+ *   <li>{@link cloudinfragen.impl.LoadBalancerImpl#getSecurityGroups <em>Security Groups</em>}</li>
+ *   <li>{@link cloudinfragen.impl.LoadBalancerImpl#getInstances <em>Instances</em>}</li>
+ *   <li>{@link cloudinfragen.impl.LoadBalancerImpl#getAutoScalingGroups <em>Auto Scaling Groups</em>}</li>
  * </ul>
  *
  * @generated
@@ -134,14 +139,34 @@ public class LoadBalancerImpl extends MinimalEObjectImpl.Container implements Lo
 	protected String type = TYPE_EDEFAULT;
 
 	/**
-	 * The cached value of the '{@link #getAutoScalingGroups() <em>Auto Scaling Groups</em>}' reference list.
+	 * The cached value of the '{@link #getVpc() <em>Vpc</em>}' reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @see #getAutoScalingGroups()
+	 * @see #getVpc()
 	 * @generated
 	 * @ordered
 	 */
-	protected EList<AutoScalingGroup> autoScalingGroups;
+	protected VPC vpc;
+
+	/**
+	 * The cached value of the '{@link #getSubnets() <em>Subnets</em>}' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getSubnets()
+	 * @generated
+	 * @ordered
+	 */
+	protected EList<Subnet> subnets;
+
+	/**
+	 * The cached value of the '{@link #getSecurityGroups() <em>Security Groups</em>}' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getSecurityGroups()
+	 * @generated
+	 * @ordered
+	 */
+	protected EList<SecurityGroup> securityGroups;
 
 	/**
 	 * The cached value of the '{@link #getInstances() <em>Instances</em>}' reference list.
@@ -154,14 +179,14 @@ public class LoadBalancerImpl extends MinimalEObjectImpl.Container implements Lo
 	protected EList<ComputeInstance> instances;
 
 	/**
-	 * The cached value of the '{@link #getSubnets() <em>Subnets</em>}' reference list.
+	 * The cached value of the '{@link #getAutoScalingGroups() <em>Auto Scaling Groups</em>}' reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @see #getSubnets()
+	 * @see #getAutoScalingGroups()
 	 * @generated
 	 * @ordered
 	 */
-	protected EList<Subnet> subnets;
+	protected EList<AutoScalingGroup> autoScalingGroups;
 
 	/**
 	 * <!-- begin-user-doc -->
@@ -293,11 +318,25 @@ public class LoadBalancerImpl extends MinimalEObjectImpl.Container implements Lo
 	 * @generated
 	 */
 	@Override
-	public EList<AutoScalingGroup> getAutoScalingGroups() {
-		if (autoScalingGroups == null) {
-			autoScalingGroups = new EObjectResolvingEList<AutoScalingGroup>(AutoScalingGroup.class, this, CloudinfragenPackage.LOAD_BALANCER__AUTO_SCALING_GROUPS);
+	public VPC getVpc() {
+		if (vpc != null && vpc.eIsProxy()) {
+			InternalEObject oldVpc = (InternalEObject)vpc;
+			vpc = (VPC)eResolveProxy(oldVpc);
+			if (vpc != oldVpc) {
+				if (eNotificationRequired())
+					eNotify(new ENotificationImpl(this, Notification.RESOLVE, CloudinfragenPackage.LOAD_BALANCER__VPC, oldVpc, vpc));
+			}
 		}
-		return autoScalingGroups;
+		return vpc;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public VPC basicGetVpc() {
+		return vpc;
 	}
 
 	/**
@@ -306,11 +345,11 @@ public class LoadBalancerImpl extends MinimalEObjectImpl.Container implements Lo
 	 * @generated
 	 */
 	@Override
-	public EList<ComputeInstance> getInstances() {
-		if (instances == null) {
-			instances = new EObjectResolvingEList<ComputeInstance>(ComputeInstance.class, this, CloudinfragenPackage.LOAD_BALANCER__INSTANCES);
-		}
-		return instances;
+	public void setVpc(VPC newVpc) {
+		VPC oldVpc = vpc;
+		vpc = newVpc;
+		if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, CloudinfragenPackage.LOAD_BALANCER__VPC, oldVpc, vpc));
 	}
 
 	/**
@@ -332,6 +371,45 @@ public class LoadBalancerImpl extends MinimalEObjectImpl.Container implements Lo
 	 * @generated
 	 */
 	@Override
+	public EList<SecurityGroup> getSecurityGroups() {
+		if (securityGroups == null) {
+			securityGroups = new EObjectResolvingEList<SecurityGroup>(SecurityGroup.class, this, CloudinfragenPackage.LOAD_BALANCER__SECURITY_GROUPS);
+		}
+		return securityGroups;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EList<ComputeInstance> getInstances() {
+		if (instances == null) {
+			instances = new EObjectResolvingEList<ComputeInstance>(ComputeInstance.class, this, CloudinfragenPackage.LOAD_BALANCER__INSTANCES);
+		}
+		return instances;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EList<AutoScalingGroup> getAutoScalingGroups() {
+		if (autoScalingGroups == null) {
+			autoScalingGroups = new EObjectResolvingEList<AutoScalingGroup>(AutoScalingGroup.class, this, CloudinfragenPackage.LOAD_BALANCER__AUTO_SCALING_GROUPS);
+		}
+		return autoScalingGroups;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public Object eGet(int featureID, boolean resolve, boolean coreType) {
 		switch (featureID) {
 			case CloudinfragenPackage.LOAD_BALANCER__ID:
@@ -344,12 +422,17 @@ public class LoadBalancerImpl extends MinimalEObjectImpl.Container implements Lo
 				return getTags();
 			case CloudinfragenPackage.LOAD_BALANCER__TYPE:
 				return getType();
-			case CloudinfragenPackage.LOAD_BALANCER__AUTO_SCALING_GROUPS:
-				return getAutoScalingGroups();
-			case CloudinfragenPackage.LOAD_BALANCER__INSTANCES:
-				return getInstances();
+			case CloudinfragenPackage.LOAD_BALANCER__VPC:
+				if (resolve) return getVpc();
+				return basicGetVpc();
 			case CloudinfragenPackage.LOAD_BALANCER__SUBNETS:
 				return getSubnets();
+			case CloudinfragenPackage.LOAD_BALANCER__SECURITY_GROUPS:
+				return getSecurityGroups();
+			case CloudinfragenPackage.LOAD_BALANCER__INSTANCES:
+				return getInstances();
+			case CloudinfragenPackage.LOAD_BALANCER__AUTO_SCALING_GROUPS:
+				return getAutoScalingGroups();
 		}
 		return super.eGet(featureID, resolve, coreType);
 	}
@@ -379,6 +462,25 @@ public class LoadBalancerImpl extends MinimalEObjectImpl.Container implements Lo
 			case CloudinfragenPackage.LOAD_BALANCER__TYPE:
 				setType((String)newValue);
 				return;
+			case CloudinfragenPackage.LOAD_BALANCER__VPC:
+				setVpc((VPC)newValue);
+				return;
+			case CloudinfragenPackage.LOAD_BALANCER__SUBNETS:
+				getSubnets().clear();
+				getSubnets().addAll((Collection<? extends Subnet>)newValue);
+				return;
+			case CloudinfragenPackage.LOAD_BALANCER__SECURITY_GROUPS:
+				getSecurityGroups().clear();
+				getSecurityGroups().addAll((Collection<? extends SecurityGroup>)newValue);
+				return;
+			case CloudinfragenPackage.LOAD_BALANCER__INSTANCES:
+				getInstances().clear();
+				getInstances().addAll((Collection<? extends ComputeInstance>)newValue);
+				return;
+			case CloudinfragenPackage.LOAD_BALANCER__AUTO_SCALING_GROUPS:
+				getAutoScalingGroups().clear();
+				getAutoScalingGroups().addAll((Collection<? extends AutoScalingGroup>)newValue);
+				return;
 		}
 		super.eSet(featureID, newValue);
 	}
@@ -406,6 +508,21 @@ public class LoadBalancerImpl extends MinimalEObjectImpl.Container implements Lo
 			case CloudinfragenPackage.LOAD_BALANCER__TYPE:
 				setType(TYPE_EDEFAULT);
 				return;
+			case CloudinfragenPackage.LOAD_BALANCER__VPC:
+				setVpc((VPC)null);
+				return;
+			case CloudinfragenPackage.LOAD_BALANCER__SUBNETS:
+				getSubnets().clear();
+				return;
+			case CloudinfragenPackage.LOAD_BALANCER__SECURITY_GROUPS:
+				getSecurityGroups().clear();
+				return;
+			case CloudinfragenPackage.LOAD_BALANCER__INSTANCES:
+				getInstances().clear();
+				return;
+			case CloudinfragenPackage.LOAD_BALANCER__AUTO_SCALING_GROUPS:
+				getAutoScalingGroups().clear();
+				return;
 		}
 		super.eUnset(featureID);
 	}
@@ -428,12 +545,16 @@ public class LoadBalancerImpl extends MinimalEObjectImpl.Container implements Lo
 				return tags != null && !tags.isEmpty();
 			case CloudinfragenPackage.LOAD_BALANCER__TYPE:
 				return TYPE_EDEFAULT == null ? type != null : !TYPE_EDEFAULT.equals(type);
-			case CloudinfragenPackage.LOAD_BALANCER__AUTO_SCALING_GROUPS:
-				return autoScalingGroups != null && !autoScalingGroups.isEmpty();
-			case CloudinfragenPackage.LOAD_BALANCER__INSTANCES:
-				return instances != null && !instances.isEmpty();
+			case CloudinfragenPackage.LOAD_BALANCER__VPC:
+				return vpc != null;
 			case CloudinfragenPackage.LOAD_BALANCER__SUBNETS:
 				return subnets != null && !subnets.isEmpty();
+			case CloudinfragenPackage.LOAD_BALANCER__SECURITY_GROUPS:
+				return securityGroups != null && !securityGroups.isEmpty();
+			case CloudinfragenPackage.LOAD_BALANCER__INSTANCES:
+				return instances != null && !instances.isEmpty();
+			case CloudinfragenPackage.LOAD_BALANCER__AUTO_SCALING_GROUPS:
+				return autoScalingGroups != null && !autoScalingGroups.isEmpty();
 		}
 		return super.eIsSet(featureID);
 	}

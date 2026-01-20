@@ -14,6 +14,7 @@ package cloudinfragen;
  * <ul>
  *   <li>{@link cloudinfragen.StorageBucket#isVersioning <em>Versioning</em>}</li>
  *   <li>{@link cloudinfragen.StorageBucket#isPublicAccess <em>Public Access</em>}</li>
+ *   <li>{@link cloudinfragen.StorageBucket#isEncrypted <em>Encrypted</em>}</li>
  * </ul>
  *
  * @see cloudinfragen.CloudinfragenPackage#getStorageBucket()
@@ -23,13 +24,12 @@ package cloudinfragen;
 public interface StorageBucket extends CloudResource {
 	/**
 	 * Returns the value of the '<em><b>Versioning</b></em>' attribute.
-	 * The default value is <code>"false"</code>.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @return the value of the '<em>Versioning</em>' attribute.
 	 * @see #setVersioning(boolean)
 	 * @see cloudinfragen.CloudinfragenPackage#getStorageBucket_Versioning()
-	 * @model default="false" unique="false" ordered="false"
+	 * @model
 	 * @generated
 	 */
 	boolean isVersioning();
@@ -46,13 +46,12 @@ public interface StorageBucket extends CloudResource {
 
 	/**
 	 * Returns the value of the '<em><b>Public Access</b></em>' attribute.
-	 * The default value is <code>"false"</code>.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @return the value of the '<em>Public Access</em>' attribute.
 	 * @see #setPublicAccess(boolean)
 	 * @see cloudinfragen.CloudinfragenPackage#getStorageBucket_PublicAccess()
-	 * @model default="false" unique="false" ordered="false"
+	 * @model
 	 * @generated
 	 */
 	boolean isPublicAccess();
@@ -66,5 +65,27 @@ public interface StorageBucket extends CloudResource {
 	 * @generated
 	 */
 	void setPublicAccess(boolean value);
+
+	/**
+	 * Returns the value of the '<em><b>Encrypted</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the value of the '<em>Encrypted</em>' attribute.
+	 * @see #setEncrypted(boolean)
+	 * @see cloudinfragen.CloudinfragenPackage#getStorageBucket_Encrypted()
+	 * @model
+	 * @generated
+	 */
+	boolean isEncrypted();
+
+	/**
+	 * Sets the value of the '{@link cloudinfragen.StorageBucket#isEncrypted <em>Encrypted</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @param value the new value of the '<em>Encrypted</em>' attribute.
+	 * @see #isEncrypted()
+	 * @generated
+	 */
+	void setEncrypted(boolean value);
 
 } // StorageBucket
