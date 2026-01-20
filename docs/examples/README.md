@@ -10,11 +10,11 @@ Ce dossier contient des exemples d'infrastructures cloud pour tester CloudInfraG
 
 ## 🚀 Utilisation
 
-### Méthode 1 : Via le Demo Java (modifier le code)
+### Méthode 1 : Via JsonFileDemo (recommandé)
 
-1. Ouvrez `src/main/java/generator/CloudInfraGenDemo.java`
-2. Remplacez le contenu de `nlpOutput` par le JSON de l'exemple
-3. Exécutez : `mvn exec:java -Dexec.mainClass="generator.CloudInfraGenDemo"`
+1. Utilisez un fichier JSON d'exemple (ex: `docs/examples/example1.json`)
+2. Exécutez : `mvn exec:java -Dexec.mainClass="generator.JsonFileDemo" -Dexec.args="docs/examples/example1.json output/example1.tf"`
+3. Le fichier Terraform sera généré dans `output/example1.tf`
 
 ### Méthode 2 : Créer un test JUnit
 
@@ -38,14 +38,11 @@ public void testProductionInfra() {
 }
 ```
 
-### Méthode 3 : Script Python → Java
+### Méthode 3 : Via l'extension VS Code
 
-```bash
-# 1. Générer JSON avec le parser NLP
-python nlp/nlp_parser.py < input.txt > input.json
-
-# 2. Utiliser le JSON dans votre code Java
-```
+1. Créez un fichier `.nlp` avec votre description d'infrastructure
+2. Utilisez l'extension VS Code pour générer le Terraform automatiquement
+3. Le parser NLP TypeScript intégré convertit le texte en JSON, puis génère le Terraform
 
 ## 📝 Structure des Exemples
 
