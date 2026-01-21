@@ -315,19 +315,3 @@ cd llm-server && python server.py
 - [ ] Templates d'entreprise
 - [ ] CI/CD intégré
 
-## 📞 Support et contact
-
-- **📧 Email** : mohamed.elhamlaoui@etu.univ-lille.fr
-- **🐙 GitHub** : [@m-elhamlaoui](https://github.com/m-elhamlaoui)
-- **📚 Docs** : [Documentation complète](docs/)
-- **🐛 Issues** : [Signaler un bug](https://github.com/m-elhamlaoui/mde-project-cloudtex/issues)
-
-## 📄 Licence
-
-**MIT License** - Libre pour utilisation académique et commerciale.
-
----
-
-**🎓 Projet académique** - Réalisé dans le cadre du Master Informatique à l'Université de Lille.
-
-**⭐ Si ce projet vous plaît, n'hésitez pas à laisser une étoile !**
