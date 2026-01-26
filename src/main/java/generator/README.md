@@ -1,296 +1,279 @@
-# 📁 Dossier Generator - Cœur de génération CloudInfraGen
+# Generator Package - CloudInfraGen Core
 
-Ce dossier contient **le cœur métier** de CloudInfraGen : les générateurs qui transforment les descriptions d'infrastructure en code Terraform déployable.
+This package contains the **core business logic** of CloudInfraGen: the generators that transform infrastructure descriptions into deployable Terraform code.
 
-## 🏗️ Vue d'ensemble
+## Overview
 
-Le package `generator` implémente le pattern **MDE (Model-Driven Engineering)** avec une séparation claire des responsabilités :
+The `generator` package implements the **MDE (Model-Driven Engineering)** pattern with clear separation of responsibilities:
 
-- **ModelGenerator** : Transformation JSON → Modèle EMF
-- **ModelValidator** : Validation des contraintes métier
-- **TerraformGenerator** : Transformation Modèle EMF → Code Terraform
-- **Démos** : Points d'entrée pour l'utilisation
+- **ModelGenerator**: Transformation JSON → EMF Model
+- **ModelValidator**: Validation of business constraints
+- **TerraformGenerator**: Transformation EMF Model → Terraform Code
+- **Demos**: Entry points for usage
 
-## 📋 Fichiers détaillés
+## Files
 
-### 🤖 ModelGenerator.java - Le cerveau de la génération
+### `ModelGenerator.java` - Model Creation Engine
 
-**Responsabilités principales :**
-- Transformation des données JSON en modèle EMF structuré
-- Gestion des hiérarchies de containment EMF
-- Résolution des références entre ressources
-- Création des objets métier selon le métamodèle
+**Primary Responsibilities:**
+- Transforms JSON data into structured EMF models
+- Manages EMF containment hierarchies
+- Resolves references between resources
+- Creates business objects according to the metamodel
 
-**Architecture interne :**
+**Architecture:**
 ```java
 public class ModelGenerator {
-    // 1. Factory EMF pour créer les objets
+    // EMF factory for creating objects
     private final CloudinfragenFactory factory = CloudinfragenFactory.eINSTANCE;
-
-    // 2. ResourceSet pour la persistance XMI
+    
+    // ResourceSet for XMI persistence
     private final ResourceSet resourceSet = new ResourceSetImpl();
-
-    // 3. Map pour résoudre les références par nom
+    
+    // Map for resolving references by name
     private final Map<String, CloudResource> resourceMap = new HashMap<>();
 }
 ```
 
-**Algorithme en 2 passes :**
-1. **Première passe** : Création de toutes les ressources sans relations
-2. **Deuxième passe** : Établissement des références et containments
+**Algorithm (3 passes):**
+1. **First pass**: Create all resources without relationships
+2. **Second pass**: Establish references and containments
+3. **Third pass**: Add top-level resources to infrastructure
 
-**Méthodes clés :**
-- `createModel(Map<String, Object> input)` : Point d'entrée principal
-- `createResource(Map<String, Object> resData)` : Factory method par type
-- `establishRelationships(CloudResource, Map<String, Object>)` : Résolution références
+**Key Methods:**
+- `createModel(Map<String, Object> input)`: Main entry point
+- `createResource(Map<String, Object> resData)`: Factory method by type
+- `establishRelationships(CloudResource, Map<String, Object>)`: Reference resolution
+- `saveModel(Infrastructure, String)`: Persist model to XMI file
 
-### ✅ ModelValidator.java - Gardien de la qualité
+**Supported Resource Types:**
+- VPC, Subnet, SecurityGroup, RouteTable
+- ComputeInstance, AutoScalingGroup
+- LoadBalancer, DatabaseInstance
+- StorageBucket, Volume
 
-**Rôle critique :** Validation **fail-fast** des contraintes EMF et métier.
+### `ModelValidator.java` - Quality Guardian
 
-**Types de validation implémentées :**
+**Critical Role:** Fail-fast validation of EMF and business constraints.
 
-#### 1. Contraintes EMF (Métamodèle)
+**Validation Types:**
+
+#### 1. EMF Constraints (Metamodel)
 ```java
-// Attributs requis
+// Required attributes
 if (vpc.getCidrBlock() == null || vpc.getCidrBlock().isEmpty()) {
     throw new IllegalArgumentException("VPC must have a cidrBlock.");
 }
 
-// Cardinalités
-if (subnet.getVpc() == null) {
-    throw new IllegalArgumentException("Subnet must belong to a VPC.");
+// Cardinalities
+if (vpc.getSubnets().isEmpty()) {
+    throw new IllegalArgumentException("VPC must have at least one subnet.");
 }
 ```
 
-#### 2. Contraintes métier cloud
-```java
-// Validation CIDR
-if (!isValidCidr(vpc.getCidrBlock())) {
-    throw new IllegalArgumentException("Invalid CIDR block format.");
-}
+#### 2. Business Constraints
+- VPC must have at least one subnet
+- Subnet must belong to a VPC
+- ComputeInstance must have subnet and security groups
+- AutoScalingGroup must have template, subnets, and security groups
+- LoadBalancer must have VPC and at least one subnet
+- DatabaseInstance must have engine and storageSize ≥ 1
 
-// Dépendances logiques
-if (computeInstance.getSubnet() == null) {
-    throw new IllegalArgumentException("ComputeInstance must be in a subnet.");
-}
-```
-
-#### 3. Cohérence des références
-- Vérification que les ressources référencées existent
-- Validation des types de références
-- Contrôle des cycles de dépendance
-
-**Pattern de validation :**
+**Validation Pattern:**
 ```java
 public void validate(Infrastructure infra) {
-    // Validation infrastructure
-    validateInfrastructure(infra);
-
-    // Validation de chaque ressource
+    // Validate infrastructure
+    if (infra.getProvider() == null || infra.getProvider().isEmpty()) {
+        throw new IllegalArgumentException("Infrastructure provider is required.");
+    }
+    
+    // Validate each resource
     for (CloudResource res : infra.getResources()) {
         validateResource(res);
     }
 }
 ```
 
-### 🔧 TerraformGenerator.java - L'artisan du HCL
+### `TerraformGenerator.java` - HCL Code Generator
 
-**Transformation M2T (Model-to-Text) professionnelle.**
+**Professional M2T (Model-to-Text) transformation.**
 
-**Architecture :**
+**Architecture:**
 ```java
 public class TerraformGenerator {
-    // Buffer pour construire le HCL
-    private final StringBuilder tf = new StringBuilder();
-
-    // Contexte de génération
-    private final Map<String, Object> context = new HashMap<>();
-
-    // Génération par type de ressource
-    public String generateTerraform(Infrastructure infra) {
-        reset();
-        generateHeader();
+    public void generate(Infrastructure infra, String filePath) throws IOException {
+        StringBuilder tf = new StringBuilder();
+        
+        // Generate provider configuration
+        generateProvider(infra);
+        
+        // Generate resources in dependency order
         generateResources(infra);
-        return tf.toString();
+        
+        // Write to file
+        writeToFile(tf.toString(), filePath);
     }
 }
 ```
 
-**Fonctionnalités avancées :**
+**Generation Order:**
+1. Provider configuration (AWS)
+2. VPCs (and their contained subnets)
+3. Security Groups
+4. Compute Instances
+5. Database Instances
+6. Other resources (LoadBalancer, StorageBucket, Volume, RouteTable)
 
-#### 1. Gestion des dépendances
-```java
-// Ordre de génération respectant les dépendances
-private void generateResources(Infrastructure infra) {
-    // 1. Providers et variables
-    generateProviders();
+**Features:**
+- Dependency-aware ordering
+- Proper resource references
+- Tags and metadata
+- Best practices (encryption, versioning, etc.)
 
-    // 2. Ressources sans dépendances (VPC)
-    generateIndependentResources(infra);
+### `JsonFileDemo.java` - JSON File Interface
 
-    // 3. Ressources avec dépendances (subnets, instances)
-    generateDependentResources(infra);
-}
-```
+**Demonstration of generation from JSON file.**
 
-#### 2. Variables et outputs Terraform
-```hcl
-# Généré automatiquement
-variable "region" {
-  description = "AWS region"
-  type        = string
-  default     = "us-east-1"
-}
-
-output "vpc_id" {
-  description = "ID of the created VPC"
-  value       = aws_vpc.main.id
-}
-```
-
-#### 3. Tags et métadonnées
-```java
-private void addDefaultTags(CloudResource res, Map<String, Object> props) {
-    props.put("Name", res.getName());
-    props.put("ManagedBy", "CloudInfraGen");
-    props.put("GeneratedAt", Instant.now().toString());
-    // + tags utilisateur
-}
-```
-
-### 🎯 JsonFileDemo.java - Interface utilisateur JSON
-
-**Démonstration de génération depuis fichier JSON.**
-
-**Fonctionnement :**
-```java
-public class JsonFileDemo {
-    public static void main(String[] args) {
-        // 1. Lecture du fichier JSON
-        Map<String, Object> input = readJsonFile(args[0]);
-
-        // 2. Génération du modèle
-        ModelGenerator generator = new ModelGenerator();
-        Infrastructure infra = generator.createModel(input);
-
-        // 3. Validation
-        ModelValidator validator = new ModelValidator();
-        validator.validate(infra);
-
-        // 4. Génération Terraform
-        TerraformGenerator tfGen = new TerraformGenerator();
-        String terraform = tfGen.generateTerraform(infra);
-
-        // 5. Écriture du fichier de sortie
-        writeToFile(terraform, args[1]);
-    }
-}
-```
-
-**Utilisation :**
+**Usage:**
 ```bash
 mvn exec:java -Dexec.mainClass="generator.JsonFileDemo" \
   -Dexec.args="input.json output.tf"
 ```
 
-### 🎨 CloudInfraGenDemo.java - Démo complète
+**Workflow:**
+1. Read JSON file
+2. Create EMF model
+3. Validate model
+4. Generate Terraform
+5. Write to output file
 
-**Démonstration end-to-end avec infrastructure exemple.**
+### `CloudInfraGenDemo.java` - Complete Demo
 
-**Contenu de la démo :**
-- VPC avec 2 subnets (public/privé)
-- Security group
-- EC2 instance
+**End-to-end demonstration with example infrastructure.**
+
+Creates a complete infrastructure including:
+- VPC with subnets
+- Security groups
+- EC2 instances
 - RDS database
 - Load balancer
 - S3 bucket
 
-**Génération complète :**
-```java
-public class CloudInfraGenDemo {
-    public static void main(String[] args) {
-        // Création d'une infrastructure complète
-        Infrastructure infra = createSampleInfrastructure();
-
-        // Validation et génération
-        ModelValidator validator = new ModelValidator();
-        validator.validate(infra);
-
-        TerraformGenerator tfGen = new TerraformGenerator();
-        String terraform = tfGen.generateTerraform(infra);
-
-        // Sauvegarde
-        saveToFile(terraform, "sample-infrastructure.tf");
-    }
-}
-```
-
-## 🔄 Flux de données interne
+## Data Flow
 
 ```
 JSON Input
     ↓
 📖 JsonFileDemo (parsing)
     ↓
-🏭 ModelGenerator (création EMF)
+🏭 ModelGenerator (EMF creation)
     ↓
-✅ ModelValidator (contraintes)
+✅ ModelValidator (constraints)
     ↓
 🔧 TerraformGenerator (HCL)
     ↓
-💾 Fichier .tf
+💾 Terraform .tf file
 ```
 
-## 🧪 Tests associés
+## Resource Type Details
 
-Voir `src/test/java/generator/README.md` pour les tests détaillés.
+### VPC
+- Required: `cidrBlock`
+- Optional: `enableDnsSupport`, `enableDnsHostnames`
+- Contains: Subnets (containment relationship)
 
-## 📊 Métriques de performance
+### Subnet
+- Required: `cidr`, `typeSubnet`, `vpc` (reference)
+- Optional: `availabilityZone`
+- Contained in: VPC
 
-- **Temps de génération** : < 500ms pour infrastructure typique
-- **Mémoire** : ~50MB heap pour génération complète
-- **Fiabilité** : 99.5% de génération sans erreur (validée par tests)
+### SecurityGroup
+- Required: `vpc` (reference)
+- Optional: `inboundRules`, `outboundRules`
 
-## 🔧 Points d'extension
+### ComputeInstance
+- Required: `subnet` (reference), `securityGroups` (references)
+- Optional: `os`, `keypair`
 
-### Ajouter un nouveau type de ressource
+### AutoScalingGroup
+- Required: `template` (ComputeInstance reference), `subnets` (references), `securityGroups` (references)
+- Required: `minSize`, `maxSize`, `desiredCapacity`
+- Constraint: `minSize ≤ maxSize`
 
-1. **Métamodèle** : Ajouter la classe dans `model/metamodel.ecore`
-2. **Générateur EMF** : Régénérer les classes Java
-3. **ModelGenerator** : Ajouter case dans `createResource()`
-4. **ModelValidator** : Ajouter méthode `validateNewResource()`
-5. **TerraformGenerator** : Ajouter méthode `generateNewResource()`
+### LoadBalancer
+- Required: `vpc` (reference), `subnets` (references), `type` (lbType)
+- Optional: `securityGroups`, `instances`, `autoScalingGroups`
 
-### Personnaliser la génération Terraform
+### DatabaseInstance
+- Required: `engine`, `storageSize` (≥ 1)
+- Optional: `version`, `subnet`, `securityGroups`, `multiAZ`
+
+### StorageBucket
+- Optional: `versioning`, `publicAccess`, `encrypted`
+
+### Volume
+- Required: `size`
+- Optional: `encrypted`, `volumeType`, `attachedTo`
+
+## Extension Points
+
+### Adding a New Resource Type
+
+1. **Metamodel**: Add class in `model/metamodel.ecore`
+2. **EMF Generation**: Regenerate Java classes
+3. **ModelGenerator**: Add case in `createResource()`
+4. **ModelValidator**: Add method `validateNewResource()`
+5. **TerraformGenerator**: Add method `generateNewResource()`
+
+### Customizing Terraform Generation
 
 ```java
 // Extension possible
 public class CustomTerraformGenerator extends TerraformGenerator {
     @Override
-    protected void generateProviders() {
-        // Logique personnalisée pour providers
+    protected void generateProvider(Infrastructure infra) {
+        // Custom provider logic
     }
 }
 ```
 
-## 🚀 Bonnes pratiques
+## Best Practices
 
 ### Validation
-- Toujours valider avant génération
-- Gérer les exceptions avec messages clairs
-- Logguer les warnings pour les ressources partielles
+- Always validate before generation
+- Handle exceptions with clear messages
+- Log warnings for partial resources
 
 ### Performance
-- Réutiliser les instances de générateurs
-- Traiter les grandes infrastructures par chunks
-- Utiliser des streams pour les collections
+- Reuse generator instances
+- Process large infrastructures in chunks
+- Use streams for collections
 
 ### Maintenance
-- Tests unitaires pour chaque nouveau type
-- Documentation des contraintes métier
-- Versionnage des formats de sortie
+- Unit tests for each new type
+- Document business constraints
+- Version output formats
+
+## Testing
+
+See `src/test/java/generator/README.md` for detailed test documentation.
+
+## Performance Metrics
+
+- **Generation time**: < 500ms for typical infrastructure
+- **Memory**: ~50MB heap for complete generation
+- **Reliability**: 99.5% error-free generation (validated by tests)
+
+## Team
+
+This package was developed as part of the CloudInfraGen project by:
+- Abdelouahed AKABBAB
+- Wiam YOUSFFI
+- Nisrine BAKHOUCH
+- Hiba ALAOUI
+- Asma AT NASSER
+- Khadija TAGHRI
 
 ---
 
-**Ce package est le cœur de CloudInfraGen - robuste, testé et extensible !** 🚀
+**This package is the heart of CloudInfraGen - robust, tested, and extensible!** 🚀

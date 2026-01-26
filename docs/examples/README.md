@@ -1,74 +1,108 @@
-# Exemples d'Infrastructure
+# Infrastructure Examples
 
-Ce dossier contient des exemples d'infrastructures cloud pour tester CloudInfraGen.
+This directory contains example cloud infrastructure definitions for testing CloudInfraGen.
 
-## 📁 Fichiers
+## Files
 
-- **example1.json** : Infrastructure simple avec VPC, subnet, serveur web, base de données et bucket S3
-- **example1.tf** : Code Terraform généré correspondant
-- **production-infra.json** : Infrastructure de production avec haute disponibilité
+- **example1.json**: Simple infrastructure with VPC, subnet, web server, database, and S3 bucket
+- **example1.tf**: Corresponding generated Terraform code
+- **production-infra.json**: Production-ready infrastructure with high availability
 
-## 🚀 Utilisation
+## Usage
 
-### Méthode 1 : Via JsonFileDemo (recommandé)
+### Method 1: Using JsonFileDemo (Recommended)
 
-1. Utilisez un fichier JSON d'exemple (ex: `docs/examples/example1.json`)
-2. Exécutez : `mvn exec:java -Dexec.mainClass="generator.JsonFileDemo" -Dexec.args="docs/examples/example1.json output/example1.tf"`
-3. Le fichier Terraform sera généré dans `output/example1.tf`
+1. Use an example JSON file (e.g., `docs/examples/example1.json`)
+2. Run:
+   ```bash
+   mvn exec:java -Dexec.mainClass="generator.JsonFileDemo" \
+     -Dexec.args="docs/examples/example1.json output/example1.tf"
+   ```
+3. The Terraform file will be generated in `output/example1.tf`
 
-### Méthode 2 : Créer un test JUnit
+### Method 2: Create a JUnit Test
 
 ```java
 @Test
-public void testProductionInfra() {
+public void testProductionInfra() throws Exception {
     ObjectMapper mapper = new ObjectMapper();
-    Map<String, Object> nlpOutput = mapper.readValue(
+    Map<String, Object> inputJson = mapper.readValue(
         new File("docs/examples/production-infra.json"),
         Map.class
     );
     
     ModelGenerator modelGen = new ModelGenerator();
-    Infrastructure infra = modelGen.createModel(nlpOutput);
+    Infrastructure infra = modelGen.createModel(inputJson);
+    
+    ModelValidator validator = new ModelValidator();
+    validator.validate(infra);
     
     TerraformGenerator tfGen = new TerraformGenerator();
-    String terraform = tfGen.generate(infra);
-    
-    // Vérifier et sauvegarder
-    Files.write(Paths.get("output/production.tf"), terraform.getBytes());
+    tfGen.generate(infra, "output/production.tf");
 }
 ```
 
-### Méthode 3 : Via l'extension VS Code
+### Method 3: Using VS Code Extension
 
-1. Créez un fichier `.nlp` avec votre description d'infrastructure
-2. Utilisez l'extension VS Code pour générer le Terraform automatiquement
-3. Le parser NLP TypeScript intégré convertit le texte en JSON, puis génère le Terraform
+1. Create a `.nlp` file with your infrastructure description
+2. Use the VS Code extension CodeLens button to generate Terraform automatically
+3. The extension calls the LLM server to convert NLP to JSON, then generates Terraform
 
-## 📝 Structure des Exemples
+## JSON Structure
 
-Chaque exemple JSON suit cette structure :
+Each example JSON follows this structure:
 
 ```json
 {
-  "provider": "AWS|Azure|GCP",
+  "provider": "AWS",
   "resources": [
     {
       "type": "ResourceType",
       "name": "resource-name",
-      // Propriétés spécifiques au type
+      // Type-specific properties
     }
   ]
 }
 ```
 
-## ✅ Validation
+## Supported Resource Types
 
-Avant d'utiliser le code Terraform généré :
+- **VPC**: Virtual Private Cloud
+- **Subnet**: Public/private subnets
+- **SecurityGroup**: Security groups with inbound/outbound rules
+- **ComputeInstance**: EC2 instances
+- **AutoScalingGroup**: Auto-scaling groups
+- **LoadBalancer**: Application/Network/Gateway load balancers
+- **DatabaseInstance**: RDS databases
+- **StorageBucket**: S3 buckets
+- **Volume**: EBS volumes
+- **RouteTable**: Route tables
 
-1. Vérifiez la syntaxe : `terraform fmt`
-2. Validez le code : `terraform validate`
-3. Planifiez l'infrastructure : `terraform plan`
-4. Appliquez avec précaution : `terraform apply`
+## Validation
 
-**⚠️ Attention :** Les exemples sont à des fins de démonstration. Adaptez-les à vos besoins avant de les utiliser en production.
+Before using the generated Terraform code:
 
+1. **Check syntax**: `terraform fmt`
+2. **Validate code**: `terraform validate`
+3. **Plan infrastructure**: `terraform plan`
+4. **Apply carefully**: `terraform apply`
+
+**⚠️ Warning:** These examples are for demonstration purposes. Adapt them to your needs before using in production.
+
+## Example: Basic Web Application
+
+See `example1.json` for a complete example including:
+- VPC with public subnet
+- Security group for web access
+- EC2 instance
+- RDS database
+- S3 bucket for static assets
+
+## Example: Production Infrastructure
+
+See `production-infra.json` for a production-ready setup with:
+- Multi-AZ deployment
+- Load balancer
+- Auto-scaling groups
+- Database with backup
+- Monitoring and logging
